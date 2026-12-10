@@ -19,9 +19,9 @@ const notoSansKR = Noto_Sans_KR({
 });
 
 export const metadata: Metadata = {
-  title: 'Học Tiếng Hàn — Lộ trình TOPIK I',
+  title: 'HLFlashTopik — Học Tiếng Hàn thông minh',
   description:
-    'Ứng dụng tự học tiếng Hàn từ bảng chữ cái Hangul đến TOPIK I theo lộ trình, thẻ ghi nhớ lặp lại ngắt quãng và luyện tập tương tác.',
+    'HLFlashTopik: Ứng dụng tự học tiếng Hàn từ bảng chữ cái Hangul đến TOPIK theo lộ trình, thẻ ghi nhớ lặp lại ngắt quãng, luyện tập AI và phiếu bài tập PDF.',
 };
 
 export default function RootLayout({

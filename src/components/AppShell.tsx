@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import type { ReactNode } from 'react';
+import { BrandLogo } from './BrandLogo';
 import { PasswordDialog } from './PasswordDialog';
 import { useSettings } from './SettingsProvider';
 
@@ -162,15 +163,13 @@ export function AppShell({ children }: { children: ReactNode }) {
       {/* Mobile top bar */}
       <header className="sticky top-0 z-30 flex items-center justify-between border-b border-slate-200/80 bg-white/90 px-4 py-3 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/90 md:hidden print:hidden">
         <Link href="/" className="flex items-center gap-2.5">
-          <span className="font-kr flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-teal-500 text-lg font-bold text-white shadow-sm">
-            한
-          </span>
+          <BrandLogo size={36} className="rounded-xl" />
           <div className="leading-tight">
-            <span className="block text-sm font-bold text-slate-900 dark:text-white">
-              Học Tiếng Hàn
+            <span className="block text-sm font-extrabold tracking-tight text-slate-900 dark:text-white">
+              HLFlashTopik
             </span>
-            <span className="block text-[11px] font-medium text-slate-500 dark:text-slate-400">
-              Lộ trình TOPIK I
+            <span className="block text-[11px] font-medium text-teal-600 dark:text-teal-400">
+              Học Tiếng Hàn · TOPIK
             </span>
           </div>
         </Link>
@@ -196,15 +195,13 @@ export function AppShell({ children }: { children: ReactNode }) {
               href="/"
               className="mb-8 flex items-center gap-3 rounded-2xl px-2 py-1"
             >
-              <span className="font-kr flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-500 via-indigo-600 to-teal-500 text-xl font-bold text-white shadow-md shadow-indigo-500/20">
-                한
-              </span>
+              <BrandLogo size={44} />
               <div className="leading-tight">
-                <span className="block text-base font-bold text-slate-900 dark:text-white">
-                  Học Tiếng Hàn
+                <span className="block text-base font-extrabold tracking-tight text-slate-900 dark:text-white">
+                  HLFlashTopik
                 </span>
                 <span className="block text-xs font-medium text-teal-600 dark:text-teal-400">
-                  Lộ trình TOPIK I
+                  Học Tiếng Hàn · TOPIK
                 </span>
               </div>
             </Link>

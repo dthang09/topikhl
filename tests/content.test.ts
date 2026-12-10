@@ -50,12 +50,11 @@ describe('built-in curriculum content', () => {
     }
   });
 
-  it('has 10-15 words per vocab unit and >= 300 words each in levels 1 and 2', () => {
+  it('has 10-15 words per vocab unit and >= 300 words each in levels 1 through 6', () => {
     const vocabUnits = UNITS.filter((u) => u.kind === 'vocab');
     expect(vocabUnits.length).toBeGreaterThan(0);
 
-    let level1Count = 0;
-    let level2Count = 0;
+    const levelCounts = new Map<number, number>();
     for (const unit of vocabUnits) {
       const deck = getDeck(unit.deckId)!;
       expect(
@@ -73,15 +72,18 @@ describe('built-in curriculum content', () => {
         expect(word.exampleVi?.trim().length, `Missing exampleVi on ${word.id}`).toBeGreaterThan(0);
       }
 
-      if (unit.level === 1) {
-        level1Count += deck.words.length;
-      } else if (unit.level === 2) {
-        level2Count += deck.words.length;
-      }
+      levelCounts.set(
+        unit.level,
+        (levelCounts.get(unit.level) ?? 0) + deck.words.length,
+      );
     }
 
-    expect(level1Count).toBeGreaterThanOrEqual(300);
-    expect(level2Count).toBeGreaterThanOrEqual(300);
+    for (const level of [1, 2, 3, 4, 5, 6]) {
+      expect(
+        levelCounts.get(level) ?? 0,
+        `Level ${level} word count`,
+      ).toBeGreaterThanOrEqual(300);
+    }
   });
 
   describe('getDeckAsync', () => {

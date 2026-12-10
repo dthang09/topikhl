@@ -148,7 +148,7 @@ export async function aiEnrich(
 }
 
 export async function aiGenerateVocab(opts: {
-  level: 1 | 2 | 3 | 4;
+  level: 1 | 2 | 3 | 4 | 5 | 6;
   count: number;
   topic?: string;
   exclude?: string[];
@@ -243,7 +243,7 @@ export async function enrichDeck(deckId: string): Promise<Deck | null> {
 
 export async function aiReading(
   words: string[],
-  level: 1 | 2 | 3 | 4,
+  level: 1 | 2 | 3 | 4 | 5 | 6,
 ): Promise<ReadingResult> {
   const data = await aiFetch<ReadingResult>('/api/ai/reading', { words, level });
   if (!data || typeof data.passage !== 'string' || !Array.isArray(data.questions)) {

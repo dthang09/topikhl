@@ -31,11 +31,13 @@ const DIRECTION_OPTIONS: { value: Direction | 'mixed'; label: string }[] = [
   { value: 'mixed', label: 'Trộn lẫn' },
 ];
 
-const LEVEL_OPTIONS: { value: 1 | 2 | 3 | 4; label: string }[] = [
+const LEVEL_OPTIONS: { value: 1 | 2 | 3 | 4 | 5 | 6; label: string }[] = [
   { value: 1, label: 'TOPIK 1 (Sơ cấp 1)' },
   { value: 2, label: 'TOPIK 2 (Sơ cấp 2)' },
   { value: 3, label: 'TOPIK 3 (Trung cấp 1)' },
   { value: 4, label: 'TOPIK 4 (Trung cấp 2)' },
+  { value: 5, label: 'TOPIK 5 (Cao cấp 1)' },
+  { value: 6, label: 'TOPIK 6 (Cao cấp 2)' },
 ];
 
 const COUNT_OPTIONS = [8, 12, 15, 20] as const;
@@ -82,7 +84,7 @@ function WorksheetBuilderContent() {
   const [sourceTab, setSourceTab] = useState<'ai' | 'deck'>(
     deckIdParam ? 'deck' : 'ai',
   );
-  const [aiLevel, setAiLevel] = useState<1 | 2 | 3 | 4>(1);
+  const [aiLevel, setAiLevel] = useState<1 | 2 | 3 | 4 | 5 | 6>(1);
   const [aiCount, setAiCount] = useState<number>(12);
   const [aiTopic, setAiTopic] = useState('');
   const [avoidLearned, setAvoidLearned] = useState(true);
@@ -488,7 +490,13 @@ function WorksheetBuilderContent() {
           try {
             const unit = getUnit(workingDeck.id);
             const rawLevel = unit?.level ?? 1;
-            const level = Math.min(4, Math.max(1, rawLevel)) as 1 | 2 | 3 | 4;
+            const level = Math.min(6, Math.max(1, rawLevel)) as
+              | 1
+              | 2
+              | 3
+              | 4
+              | 5
+              | 6;
             const allowedIds = customWordIds ? new Set(customWordIds) : null;
             const activeWords = allowedIds
               ? workingDeck.words.filter((w) => allowedIds.has(w.id))
@@ -774,7 +782,9 @@ function WorksheetBuilderContent() {
                           value={aiLevel}
                           disabled={generating}
                           onChange={(e) =>
-                            setAiLevel(Number(e.target.value) as 1 | 2 | 3 | 4)
+                            setAiLevel(
+                              Number(e.target.value) as 1 | 2 | 3 | 4 | 5 | 6,
+                            )
                           }
                           className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-900 outline-none focus:border-indigo-500 disabled:opacity-60 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                         >

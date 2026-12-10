@@ -184,14 +184,14 @@ function validateGeneratedWords(data: unknown): GeneratedWord[] | null {
 }
 
 export async function generateVocab(opts: {
-  level: 1 | 2 | 3 | 4;
+  level: 1 | 2 | 3 | 4 | 5 | 6;
   count: number;
   topic?: string;
   exclude?: string[];
 }): Promise<GeneratedWord[]> {
   const { level, count, topic, exclude } = opts;
   if (
-    ![1, 2, 3, 4].includes(level) ||
+    ![1, 2, 3, 4, 5, 6].includes(level) ||
     !Number.isInteger(count) ||
     count < 4 ||
     count > 30
@@ -229,9 +229,13 @@ Return ONLY a JSON array of ${count} objects, each with exact non-empty string k
 
 export async function generateReading(
   words: string[],
-  level: 1 | 2 | 3 | 4,
+  level: 1 | 2 | 3 | 4 | 5 | 6,
 ): Promise<ReadingResult> {
-  if (words.length === 0 || words.length > 20 || ![1, 2, 3, 4].includes(level)) {
+  if (
+    words.length === 0 ||
+    words.length > 20 ||
+    ![1, 2, 3, 4, 5, 6].includes(level)
+  ) {
     throw new AiError(400, 'bad_request');
   }
 

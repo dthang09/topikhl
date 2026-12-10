@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { useState } from 'react';
 import { getDeck, UNITS } from '@/data/roadmap';
 import { isUnlocked, orderedUnits, UNLOCK_THRESHOLD } from '@/lib/progress';
 import type { Unit, UnitProgress } from '@/lib/types';
@@ -46,6 +47,46 @@ const LEVEL_META: LevelMeta[] = [
     accentRing: 'ring-rose-200 dark:ring-rose-500/40',
     accentBg: 'bg-rose-500',
   },
+  {
+    level: 3,
+    badge: 'Cấp 3',
+    title: 'Cấp 3: Trung cấp 1 (TOPIK 3)',
+    subtitle: 'Giao tiếp công sở, xã hội và chủ đề thực tế nâng cao',
+    headerBg:
+      'from-amber-500 to-orange-500 dark:from-amber-600 dark:to-orange-600',
+    accentRing: 'ring-amber-200 dark:ring-amber-500/40',
+    accentBg: 'bg-amber-500',
+  },
+  {
+    level: 4,
+    badge: 'Cấp 4',
+    title: 'Cấp 4: Trung cấp 2 (TOPIK 4)',
+    subtitle: 'Kinh doanh, thời sự, học thuật cơ bản và văn viết TOPIK II',
+    headerBg:
+      'from-violet-500 to-purple-500 dark:from-violet-600 dark:to-purple-600',
+    accentRing: 'ring-violet-200 dark:ring-violet-500/40',
+    accentBg: 'bg-violet-500',
+  },
+  {
+    level: 5,
+    badge: 'Cấp 5',
+    title: 'Cấp 5: Cao cấp 1 (TOPIK 5)',
+    subtitle: 'Kinh tế, chính sách, nghị luận và thành ngữ tiếng Hàn',
+    headerBg:
+      'from-sky-500 to-cyan-500 dark:from-sky-600 dark:to-cyan-600',
+    accentRing: 'ring-sky-200 dark:ring-sky-500/40',
+    accentBg: 'bg-sky-500',
+  },
+  {
+    level: 6,
+    badge: 'Cấp 6',
+    title: 'Cấp 6: Cao cấp 2 (TOPIK 6)',
+    subtitle: 'Chuyên ngành cao cấp, học thuật và sắc thái bản ngữ',
+    headerBg:
+      'from-emerald-600 to-teal-700 dark:from-emerald-700 dark:to-teal-800',
+    accentRing: 'ring-emerald-200 dark:ring-emerald-500/40',
+    accentBg: 'bg-emerald-600',
+  },
 ];
 
 // Horizontal zig-zag offsets on the path (center -> right -> center -> left)
@@ -78,7 +119,15 @@ export function RoadmapMap({
   onUnlockLevel,
   units = UNITS,
 }: RoadmapMapProps) {
+  const [selectedLevel, setSelectedLevel] = useState<'all' | number>('all');
   const sorted = orderedUnits(units);
+  const availableLevels = LEVEL_META.filter((meta) =>
+    sorted.some((u) => u.level === meta.level),
+  );
+  const visibleLevels =
+    selectedLevel === 'all'
+      ? availableLevels
+      : availableLevels.filter((meta) => meta.level === selectedLevel);
   const level1FirstUnit = sorted.find((u) => u.level === 1);
   const level1Unlocked = level1FirstUnit
     ? isUnlocked(level1FirstUnit, progress, unlockAll, sorted, unlockedLevels)
@@ -103,8 +152,48 @@ export function RoadmapMap({
         )}
       </div>
 
+      {/* Level filter pill bar */}
+      <div
+        role="tablist"
+        aria-label="Lọc theo cấp độ"
+        className="flex flex-wrap gap-2"
+      >
+        <button
+          type="button"
+          role="tab"
+          aria-selected={selectedLevel === 'all'}
+          onClick={() => setSelectedLevel('all')}
+          className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-bold transition sm:text-sm ${
+            selectedLevel === 'all'
+              ? 'bg-slate-900 text-white shadow-xs dark:bg-white dark:text-slate-900'
+              : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800'
+          }`}
+        >
+          Tất cả
+        </button>
+        {availableLevels.map((meta) => {
+          const active = selectedLevel === meta.level;
+          return (
+            <button
+              key={meta.level}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              onClick={() => setSelectedLevel(meta.level)}
+              className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-bold transition sm:text-sm ${
+                active
+                  ? `${meta.accentBg} text-white shadow-xs`
+                  : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800'
+              }`}
+            >
+              {meta.badge}
+            </button>
+          );
+        })}
+      </div>
+
       <div className="space-y-8">
-        {LEVEL_META.map((meta) => {
+        {visibleLevels.map((meta) => {
           const levelUnits = sorted.filter((u) => u.level === meta.level);
           if (levelUnits.length === 0) return null;
 

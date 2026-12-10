@@ -334,7 +334,7 @@ describe('server AI APIs', () => {
 
     it('returns 400 on invalid level or invalid words count', async () => {
       const resBadLevel = await readingPost(
-        makeReq({ words: ['사과'], level: 5 }, 'secret-password'),
+        makeReq({ words: ['사과'], level: 7 }, 'secret-password'),
       );
       expect(resBadLevel.status).toBe(400);
       expect(await resBadLevel.json()).toEqual({ error: 'bad_request' });
@@ -405,7 +405,7 @@ describe('server AI APIs', () => {
 
     it('returns 400 on invalid level, count, topic, or exclude', async () => {
       const resBadLevel = await vocabPost(
-        makeReq({ level: 5, count: 8 }, 'secret-password'),
+        makeReq({ level: 7, count: 8 }, 'secret-password'),
       );
       expect(resBadLevel.status).toBe(400);
       expect(await resBadLevel.json()).toEqual({ error: 'bad_request' });

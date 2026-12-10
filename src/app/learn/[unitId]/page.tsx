@@ -330,7 +330,7 @@ function LearnContent() {
     }
 
     const rawLevel = unit?.level ?? 1;
-    const level = Math.min(4, Math.max(1, rawLevel)) as 1 | 2 | 3 | 4;
+    const level = Math.min(6, Math.max(1, rawLevel)) as 1 | 2 | 3 | 4 | 5 | 6;
 
     setReadingLoading(true);
     setReadingError(null);

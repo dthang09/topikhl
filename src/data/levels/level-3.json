@@ -1,0 +1,2958 @@
+{
+  "level": 3,
+  "kind": "vocab",
+  "units": [
+    {
+      "id": "u3-office-comm",
+      "title": "Giao tiếp nơi công sở",
+      "words": [
+        {
+          "id": "l3-office-comm-01",
+          "korean": "보고서",
+          "meaning": "báo cáo (văn bản)",
+          "romanization": "bogoseo",
+          "english": "written report",
+          "example": "오늘 오후까지 월간 보고서를 제출해야 합니다.",
+          "exampleVi": "Tôi phải nộp báo cáo hàng tháng trước chiều nay."
+        },
+        {
+          "id": "l3-office-comm-02",
+          "korean": "회의록",
+          "meaning": "biên bản cuộc họp",
+          "romanization": "hoeuirok",
+          "english": "meeting minutes",
+          "example": "신입사원이 회의 내용을 정리해서 회의록을 작성했어요.",
+          "exampleVi": "Nhân viên mới đã tổng hợp nội dung cuộc họp và viết biên bản."
+        },
+        {
+          "id": "l3-office-comm-03",
+          "korean": "결재",
+          "meaning": "sự phê duyệt (hồ sơ)",
+          "romanization": "gyeoljae",
+          "english": "official approval",
+          "example": "부장님께 휴가 신청서 결재를 받았습니다.",
+          "exampleVi": "Tôi đã nhận được phê duyệt đơn xin nghỉ phép từ trưởng phòng."
+        },
+        {
+          "id": "l3-office-comm-04",
+          "korean": "출장",
+          "meaning": "chuyến công tác",
+          "romanization": "chuljang",
+          "english": "business trip",
+          "example": "다음 주에 거래처를 만나러 부산으로 출장을 갑니다.",
+          "exampleVi": "Tuần sau tôi đi công tác Busan để gặp đối tác."
+        },
+        {
+          "id": "l3-office-comm-05",
+          "korean": "야근",
+          "meaning": "làm thêm giờ (ban đêm)",
+          "romanization": "yageun",
+          "english": "overtime night work",
+          "example": "프로젝트 마감일이라서 이번 주는 매일 야근을 했어요.",
+          "exampleVi": "Vì là hạn chót dự án nên tuần này ngày nào tôi cũng tăng ca."
+        },
+        {
+          "id": "l3-office-comm-06",
+          "korean": "퇴근",
+          "meaning": "tan làm",
+          "romanization": "toegeun",
+          "english": "leaving work",
+          "example": "퇴근 후에 동료들과 같이 저녁을 먹기로 했습니다.",
+          "exampleVi": "Tôi đã hẹn ăn tối cùng các đồng nghiệp sau khi tan làm."
+        },
+        {
+          "id": "l3-office-comm-07",
+          "korean": "상사",
+          "meaning": "cấp trên",
+          "romanization": "sangsa",
+          "english": "superior at work",
+          "example": "업무에 문제가 생기면 먼저 상사와 상의하는 것이 좋습니다.",
+          "exampleVi": "Khi công việc phát sinh vấn đề, tốt nhất nên bàn bạc trước với cấp trên."
+        },
+        {
+          "id": "l3-office-comm-08",
+          "korean": "부하직원",
+          "meaning": "nhân viên cấp dưới",
+          "romanization": "buhajigwon",
+          "english": "subordinate employee",
+          "example": "팀장님은 부하직원들의 의견을 항상 경청해 주십니다.",
+          "exampleVi": "Trưởng nhóm luôn lắng nghe ý kiến của các nhân viên cấp dưới."
+        },
+        {
+          "id": "l3-office-comm-09",
+          "korean": "동료",
+          "meaning": "đồng nghiệp",
+          "romanization": "dongnyo",
+          "english": "colleague",
+          "example": "힘든 일이 있을 때마다 동료가 큰 힘이 되어 주었습니다.",
+          "exampleVi": "Mỗi khi gặp chuyện khó khăn, đồng nghiệp lại là nguồn động viên lớn."
+        },
+        {
+          "id": "l3-office-comm-10",
+          "korean": "지시하다",
+          "meaning": "chỉ thị, hướng dẫn",
+          "romanization": "jisihada",
+          "english": "to instruct",
+          "example": "과장님께서 지시하신 대로 자료를 다시 수정했습니다.",
+          "exampleVi": "Tôi đã chỉnh sửa lại tài liệu đúng như trưởng ban chỉ thị."
+        },
+        {
+          "id": "l3-office-comm-11",
+          "korean": "보고하다",
+          "meaning": "báo cáo",
+          "romanization": "bogohada",
+          "english": "to report",
+          "example": "진행 상황을 매주 금요일마다 팀장님께 보고합니다.",
+          "exampleVi": "Tôi báo cáo tiến độ công việc cho trưởng nhóm vào mỗi thứ Sáu."
+        },
+        {
+          "id": "l3-office-comm-12",
+          "korean": "협의하다",
+          "meaning": "hiệp thương, bàn bạc thống nhất",
+          "romanization": "hyeobuihada",
+          "english": "to consult and negotiate",
+          "example": "두 부서가 일정을 맞추기 위해 직접 만나 협의했습니다.",
+          "exampleVi": "Hai phòng ban đã gặp trực tiếp để bàn bạc thống nhất lịch trình."
+        },
+        {
+          "id": "l3-office-comm-13",
+          "korean": "전달하다",
+          "meaning": "truyền đạt, chuyển lời",
+          "romanization": "jeondalhada",
+          "english": "to convey a message",
+          "example": "대표님께서 말씀하신 내용을 팀원들에게 정확히 전달했어요.",
+          "exampleVi": "Tôi đã truyền đạt chính xác nội dung giám đốc nói cho các thành viên nhóm."
+        }
+      ]
+    },
+    {
+      "id": "u3-job-interview",
+      "title": "Phỏng vấn & Xin việc",
+      "words": [
+        {
+          "id": "l3-job-interview-01",
+          "korean": "이력서",
+          "meaning": "sơ yếu lý lịch (CV)",
+          "romanization": "iryeokseo",
+          "english": "resume",
+          "example": "회사에 지원하기 전에 이력서에 오타가 없는지 확인했습니다.",
+          "exampleVi": "Trước khi ứng tuyển vào công ty, tôi đã kiểm tra xem CV có lỗi chính tả không."
+        },
+        {
+          "id": "l3-job-interview-02",
+          "korean": "자기소개서",
+          "meaning": "bản tự giới thiệu (xin việc)",
+          "romanization": "jagisogaeseo",
+          "english": "cover letter",
+          "example": "자기소개서에는 자신의 강점과 경험을 구체적으로 써야 해요.",
+          "exampleVi": "Trong bản tự giới thiệu cần viết cụ thể điểm mạnh và kinh nghiệm của bản thân."
+        },
+        {
+          "id": "l3-job-interview-03",
+          "korean": "면접",
+          "meaning": "phỏng vấn",
+          "romanization": "myeonjeop",
+          "english": "job interview",
+          "example": "내일 최종 면접이 있어서 예상 질문을 연습하고 있습니다.",
+          "exampleVi": "Ngày mai có buổi phỏng vấn vòng cuối nên tôi đang luyện các câu hỏi dự kiến."
+        },
+        {
+          "id": "l3-job-interview-04",
+          "korean": "지원하다",
+          "meaning": "ứng tuyển, nộp đơn",
+          "romanization": "jiwonhada",
+          "english": "to apply for a job",
+          "example": "졸업하기 전에 대기업 세 곳에 지원했습니다.",
+          "exampleVi": "Trước khi tốt nghiệp tôi đã ứng tuyển vào ba tập đoàn lớn."
+        },
+        {
+          "id": "l3-job-interview-05",
+          "korean": "합격하다",
+          "meaning": "trúng tuyển, thi đỗ",
+          "romanization": "hapgyeokada",
+          "english": "to pass an exam or interview",
+          "example": "오랫동안 가고 싶었던 회사에 드디어 합격했어요.",
+          "exampleVi": "Cuối cùng tôi đã trúng tuyển vào công ty mình muốn vào từ lâu."
+        },
+        {
+          "id": "l3-job-interview-06",
+          "korean": "불합격",
+          "meaning": "trượt, không trúng tuyển",
+          "romanization": "bulhapgyeok",
+          "english": "failure to pass",
+          "example": "서류 심사에서 불합격 통보를 받아서 많이 아쉬웠습니다.",
+          "exampleVi": "Tôi rất tiếc khi nhận được thông báo trượt vòng xét duyệt hồ sơ."
+        },
+        {
+          "id": "l3-job-interview-07",
+          "korean": "채용",
+          "meaning": "tuyển dụng",
+          "romanization": "chaeyong",
+          "english": "recruitment",
+          "example": "우리 회사는 매년 상반기와 하반기에 공개 채용을 진행합니다.",
+          "exampleVi": "Công ty chúng tôi tổ chức tuyển dụng công khai vào nửa đầu và nửa cuối mỗi năm."
+        },
+        {
+          "id": "l3-job-interview-08",
+          "korean": "경력",
+          "meaning": "kinh nghiệm làm việc",
+          "romanization": "gyeongnyeok",
+          "english": "work experience",
+          "example": "마케팅 분야에서 3년 이상의 경력이 있는 분을 찾고 있어요.",
+          "exampleVi": "Chúng tôi đang tìm người có trên 3 năm kinh nghiệm trong lĩnh vực marketing."
+        },
+        {
+          "id": "l3-job-interview-09",
+          "korean": "신입사원",
+          "meaning": "nhân viên mới",
+          "romanization": "sinipsawon",
+          "english": "new employee",
+          "example": "신입사원 교육은 다음 달 첫째 주부터 시작됩니다.",
+          "exampleVi": "Khóa đào tạo nhân viên mới sẽ bắt đầu từ tuần đầu tiên của tháng sau."
+        },
+        {
+          "id": "l3-job-interview-10",
+          "korean": "자격증",
+          "meaning": "chứng chỉ, bằng cấp nghề",
+          "romanization": "jagyeokjeung",
+          "english": "certificate or license",
+          "example": "취업에 도움이 될까 봐 컴퓨터 관련 자격증을 땄습니다.",
+          "exampleVi": "Vì nghĩ sẽ có ích cho việc xin việc nên tôi đã thi lấy chứng chỉ máy tính."
+        },
+        {
+          "id": "l3-job-interview-11",
+          "korean": "연봉",
+          "meaning": "lương năm",
+          "romanization": "yeonbong",
+          "english": "annual salary",
+          "example": "면접 마지막에 희망 연봉에 대한 질문을 받았습니다.",
+          "exampleVi": "Cuối buổi phỏng vấn tôi đã nhận được câu hỏi về mức lương năm mong muốn."
+        },
+        {
+          "id": "l3-job-interview-12",
+          "korean": "취업",
+          "meaning": "việc tìm việc làm, có việc làm",
+          "romanization": "chwieop",
+          "english": "employment",
+          "example": "요즘 청년 취업이 어려워서 대학생들이 걱정이 많습니다.",
+          "exampleVi": "Dạo này thanh niên khó tìm việc nên sinh viên đại học rất lo lắng."
+        },
+        {
+          "id": "l3-job-interview-13",
+          "korean": "지원서",
+          "meaning": "đơn đăng ký, đơn ứng tuyển",
+          "romanization": "jiwonseo",
+          "english": "application form",
+          "example": "온라인 홈페이지에서 지원서를 작성해 제출하시면 됩니다.",
+          "exampleVi": "Bạn chỉ cần điền đơn ứng tuyển trên trang web trực tuyến rồi nộp là được."
+        }
+      ]
+    },
+    {
+      "id": "u3-plans-goals",
+      "title": "Kế hoạch & Mục tiêu",
+      "words": [
+        {
+          "id": "l3-plans-goals-01",
+          "korean": "목표",
+          "meaning": "mục tiêu",
+          "romanization": "mokpyo",
+          "english": "goal",
+          "example": "올해 안에 토픽 4급을 따는 것이 제 목표입니다.",
+          "exampleVi": "Mục tiêu của tôi là đạt TOPIK cấp 4 trong năm nay."
+        },
+        {
+          "id": "l3-plans-goals-02",
+          "korean": "계획하다",
+          "meaning": "lập kế hoạch",
+          "romanization": "gyehoekada",
+          "english": "to plan",
+          "example": "방학 동안 유럽으로 배낭여행을 가려고 계획하고 있어요.",
+          "exampleVi": "Tôi đang lên kế hoạch đi du lịch bụi châu Âu trong kỳ nghỉ."
+        },
+        {
+          "id": "l3-plans-goals-03",
+          "korean": "실천하다",
+          "meaning": "thực hành, thực hiện",
+          "romanization": "silcheonhada",
+          "english": "to put into practice",
+          "example": "계획을 세우는 것보다 꾸준히 실천하는 것이 더 중요합니다.",
+          "exampleVi": "Việc kiên trì thực hiện quan trọng hơn là chỉ lập kế hoạch."
+        },
+        {
+          "id": "l3-plans-goals-04",
+          "korean": "달성하다",
+          "meaning": "đạt được (mục tiêu)",
+          "romanization": "dalseonghada",
+          "english": "to achieve",
+          "example": "팀원 모두가 협력한 덕분에 매출 목표를 달성했습니다.",
+          "exampleVi": "Nhờ tất cả thành viên hợp tác nên chúng tôi đã đạt được mục tiêu doanh số."
+        },
+        {
+          "id": "l3-plans-goals-05",
+          "korean": "준비하다",
+          "meaning": "chuẩn bị",
+          "romanization": "junbihada",
+          "english": "to prepare",
+          "example": "발표를 잘하기 위해 일주일 동안 자료를 꼼꼼히 준비했어요.",
+          "exampleVi": "Để thuyết trình tốt, tôi đã chuẩn bị tài liệu tỉ mỉ suốt một tuần."
+        },
+        {
+          "id": "l3-plans-goals-06",
+          "korean": "예정",
+          "meaning": "dự định, dự kiến",
+          "romanization": "yejeong",
+          "english": "schedule or plan",
+          "example": "이번 행사는 다음 주 토요일 오후 2시에 열릴 예정입니다.",
+          "exampleVi": "Sự kiện lần này dự kiến sẽ diễn ra vào 2 giờ chiều thứ Bảy tuần sau."
+        },
+        {
+          "id": "l3-plans-goals-07",
+          "korean": "일정",
+          "meaning": "lịch trình",
+          "romanization": "iljeong",
+          "english": "itinerary or timetable",
+          "example": "갑작스러운 회의가 생겨서 오후 일정을 모두 바꿨습니다.",
+          "exampleVi": "Vì có cuộc họp đột xuất nên tôi đã thay đổi toàn bộ lịch trình buổi chiều."
+        },
+        {
+          "id": "l3-plans-goals-08",
+          "korean": "추진하다",
+          "meaning": "xúc tiến, thúc đẩy",
+          "romanization": "chujinhada",
+          "english": "to push forward",
+          "example": "새로운 사업을 본격적으로 추진하기 시작했습니다.",
+          "exampleVi": "Chúng tôi đã bắt đầu thúc đẩy dự án kinh doanh mới một cách chính thức."
+        },
+        {
+          "id": "l3-plans-goals-09",
+          "korean": "노력하다",
+          "meaning": "nỗ lực, cố gắng",
+          "romanization": "noryeokada",
+          "english": "to make an effort",
+          "example": "한국어 발음을 자연스럽게 하려고 매일 녹음하며 노력해요.",
+          "exampleVi": "Để phát âm tiếng Hàn tự nhiên, ngày nào tôi cũng ghi âm và nỗ lực luyện tập."
+        },
+        {
+          "id": "l3-plans-goals-10",
+          "korean": "포기하다",
+          "meaning": "từ bỏ",
+          "romanization": "pogihada",
+          "english": "to give up",
+          "example": "중간에 어려운 일이 생겨도 끝까지 포기하지 마세요.",
+          "exampleVi": "Dù giữa chừng gặp chuyện khó khăn cũng đừng từ bỏ cho đến cùng."
+        },
+        {
+          "id": "l3-plans-goals-11",
+          "korean": "도전하다",
+          "meaning": "thử thách, mạnh dạn thử",
+          "romanization": "dojeonhada",
+          "english": "to challenge oneself",
+          "example": "실패할까 봐 두렵지만 새로운 분야에 도전해 보고 싶어요.",
+          "exampleVi": "Tuy sợ thất bại nhưng tôi vẫn muốn thử sức ở một lĩnh vực mới."
+        },
+        {
+          "id": "l3-plans-goals-12",
+          "korean": "성공하다",
+          "meaning": "thành công",
+          "romanization": "seonggonghada",
+          "english": "to succeed",
+          "example": "여러 번 시행착오를 겪은 끝에 마침내 실험에 성공했습니다.",
+          "exampleVi": "Sau nhiều lần thử và sai, cuối cùng chúng tôi đã thành công trong thí nghiệm."
+        },
+        {
+          "id": "l3-plans-goals-13",
+          "korean": "실패하다",
+          "meaning": "thất bại",
+          "romanization": "silpaehada",
+          "english": "to fail",
+          "example": "다이어트에 몇 번 실패했지만 다시 시작하기로 마음먹었어요.",
+          "exampleVi": "Tôi đã thất bại vài lần trong việc ăn kiêng nhưng vẫn quyết tâm bắt đầu lại."
+        }
+      ]
+    },
+    {
+      "id": "u3-social-relations",
+      "title": "Mối quan hệ xã hội",
+      "words": [
+        {
+          "id": "l3-social-relations-01",
+          "korean": "인간관계",
+          "meaning": "mối quan hệ giữa người với người",
+          "romanization": "ingangwangye",
+          "english": "human relationships",
+          "example": "사회생활을 하다 보면 인간관계가 가장 어렵게 느껴질 때가 많아요.",
+          "exampleVi": "Khi đi làm ngoài xã hội, nhiều lúc cảm thấy quan hệ giữa người với người là khó nhất."
+        },
+        {
+          "id": "l3-social-relations-02",
+          "korean": "신뢰",
+          "meaning": "sự tin tưởng, lòng tin",
+          "romanization": "silloe",
+          "english": "trust",
+          "example": "작은 약속이라도 잘 지켜야 사람들 사이에 신뢰가 쌓입니다.",
+          "exampleVi": "Phải giữ tốt cả những lời hứa nhỏ thì lòng tin giữa mọi người mới được xây đắp."
+        },
+        {
+          "id": "l3-social-relations-03",
+          "korean": "오해",
+          "meaning": "sự hiểu lầm",
+          "romanization": "ohae",
+          "english": "misunderstanding",
+          "example": "대화가 부족해서 친구와 작은 오해가 생겼습니다.",
+          "exampleVi": "Vì thiếu trò chuyện nên tôi và bạn đã nảy sinh hiểu lầm nhỏ."
+        },
+        {
+          "id": "l3-social-relations-04",
+          "korean": "화해하다",
+          "meaning": "làm hòa",
+          "romanization": "hwahaehada",
+          "english": "to reconcile",
+          "example": "서로 진심으로 사과하고 나서 금방 화해했어요.",
+          "exampleVi": "Sau khi chân thành xin lỗi nhau, chúng tôi đã nhanh chóng làm hòa."
+        },
+        {
+          "id": "l3-social-relations-05",
+          "korean": "배려하다",
+          "meaning": "quan tâm, chu đáo (nghĩ cho người khác)",
+          "romanization": "baeryeohada",
+          "english": "to be considerate",
+          "example": "상대방의 입장을 먼저 배려하는 태도가 필요합니다.",
+          "exampleVi": "Cần có thái độ nghĩ cho lập trường của đối phương trước."
+        },
+        {
+          "id": "l3-social-relations-06",
+          "korean": "존중하다",
+          "meaning": "tôn trọng",
+          "romanization": "jonjunghada",
+          "english": "to respect",
+          "example": "나와 생각이 다르더라도 다른 사람의 의견을 존중해야 합니다.",
+          "exampleVi": "Dù suy nghĩ khác mình nhưng vẫn phải tôn trọng ý kiến của người khác."
+        },
+        {
+          "id": "l3-social-relations-07",
+          "korean": "갈등",
+          "meaning": "mâu thuẫn, xung đột",
+          "romanization": "galdeung",
+          "english": "conflict",
+          "example": "세대 간의 갈등을 줄이기 위해 서로 소통하는 노력이 중요해요.",
+          "exampleVi": "Để giảm mâu thuẫn giữa các thế hệ, nỗ lực giao tiếp với nhau rất quan trọng."
+        },
+        {
+          "id": "l3-social-relations-08",
+          "korean": "소통",
+          "meaning": "sự giao tiếp, thông hiểu lẫn nhau",
+          "romanization": "sotong",
+          "english": "communication",
+          "example": "가족 사이에 원활한 소통이 이루어지면 다툼이 줄어듭니다.",
+          "exampleVi": "Nếu sự giao tiếp trong gia đình suôn sẻ thì cãi vã sẽ giảm đi."
+        },
+        {
+          "id": "l3-social-relations-09",
+          "korean": "친밀하다",
+          "meaning": "thân mật, gắn bó",
+          "romanization": "chinmilhada",
+          "english": "to be intimate or close",
+          "example": "자주 연락하고 만나다 보니 이웃과 아주 친밀해졌어요.",
+          "exampleVi": "Vì thường xuyên liên lạc và gặp gỡ nên tôi đã trở nên rất thân thiết với hàng xóm."
+        },
+        {
+          "id": "l3-social-relations-10",
+          "korean": "어색하다",
+          "meaning": "ngượng ngùng, gượng gạo",
+          "romanization": "eosaekada",
+          "english": "to be awkward",
+          "example": "처음 만나는 자리라서 처음에는 분위기가 조금 어색했습니다.",
+          "exampleVi": "Vì là buổi gặp mặt đầu tiên nên lúc đầu bầu không khí hơi ngượng ngùng."
+        },
+        {
+          "id": "l3-social-relations-11",
+          "korean": "사귀다",
+          "meaning": "kết bạn, hẹn hò",
+          "romanization": "sagwida",
+          "english": "to make friends or date",
+          "example": "동아리에 가입한 덕분에 좋은 친구들을 많이 사귀었어요.",
+          "exampleVi": "Nhờ tham gia câu lạc bộ mà tôi đã kết được rất nhiều bạn tốt."
+        },
+        {
+          "id": "l3-social-relations-12",
+          "korean": "의지하다",
+          "meaning": "dựa dẫm, nương tựa",
+          "romanization": "uijihada",
+          "english": "to rely on",
+          "example": "외국 생활을 할 때 서로 의지할 수 있는 친구가 있어 다행이에요.",
+          "exampleVi": "Thật may vì khi sống ở nước ngoài có người bạn để nương tựa lẫn nhau."
+        },
+        {
+          "id": "l3-social-relations-13",
+          "korean": "소개팅",
+          "meaning": "buổi hẹn gặp mặt qua mai mối",
+          "romanization": "sogaeting",
+          "english": "blind date",
+          "example": "주말에 친한 친구의 주선으로 소개팅을 하기로 했습니다.",
+          "exampleVi": "Cuối tuần tôi sẽ đi xem mắt do một người bạn thân giới thiệu."
+        }
+      ]
+    },
+    {
+      "id": "u3-problem-solving",
+      "title": "Giải quyết vấn đề",
+      "words": [
+        {
+          "id": "l3-problem-solving-01",
+          "korean": "해결하다",
+          "meaning": "giải quyết",
+          "romanization": "haegyeolhada",
+          "english": "to solve",
+          "example": "혼자 고민하지 말고 같이 모여서 문제를 해결해 봅시다.",
+          "exampleVi": "Đừng trăn trở một mình, hãy cùng ngồi lại giải quyết vấn đề nào."
+        },
+        {
+          "id": "l3-problem-solving-02",
+          "korean": "원인",
+          "meaning": "nguyên nhân",
+          "romanization": "wonin",
+          "english": "cause",
+          "example": "사고가 다시 일어나지 않도록 정확한 원인을 조사하고 있습니다.",
+          "exampleVi": "Đang điều tra nguyên nhân chính xác để tai nạn không tái diễn."
+        },
+        {
+          "id": "l3-problem-solving-03",
+          "korean": "대책",
+          "meaning": "biện pháp đối phó, giải pháp",
+          "romanization": "daechaek",
+          "english": "countermeasure",
+          "example": "미세먼지 문제를 줄이기 위한 정부의 대책이 필요합니다.",
+          "exampleVi": "Cần có biện pháp của chính phủ để giảm thiểu vấn đề bụi mịn."
+        },
+        {
+          "id": "l3-problem-solving-04",
+          "korean": "방법",
+          "meaning": "phương pháp, cách thức",
+          "romanization": "bangbeop",
+          "english": "method",
+          "example": "이 기계를 사용하는 더 간단한 방법을 알고 계신가요?",
+          "exampleVi": "Bạn có biết cách sử dụng chiếc máy này đơn giản hơn không?"
+        },
+        {
+          "id": "l3-problem-solving-05",
+          "korean": "분석하다",
+          "meaning": "phân tích",
+          "romanization": "bunseokada",
+          "english": "to analyze",
+          "example": "설문 조사 결과를 분석해 보니 흥미로운 사실이 드러났어요.",
+          "exampleVi": "Khi phân tích kết quả khảo sát thì phát hiện ra một sự thật thú vị."
+        },
+        {
+          "id": "l3-problem-solving-06",
+          "korean": "판단하다",
+          "meaning": "phán đoán, đánh giá",
+          "romanization": "pandanhada",
+          "english": "to judge",
+          "example": "겉모습만 보고 사람을 성급하게 판단해서는 안 됩니다.",
+          "exampleVi": "Không nên chỉ nhìn vẻ bề ngoài mà vội vàng đánh giá con người."
+        },
+        {
+          "id": "l3-problem-solving-07",
+          "korean": "선택하다",
+          "meaning": "lựa chọn",
+          "romanization": "seontaekada",
+          "english": "to choose",
+          "example": "여러 가지 옵션 중에서 가장 합리적인 방안을 선택했어요.",
+          "exampleVi": "Trong nhiều lựa chọn, tôi đã chọn phương án hợp lý nhất."
+        },
+        {
+          "id": "l3-problem-solving-08",
+          "korean": "결정하다",
+          "meaning": "quyết định",
+          "romanization": "gyeoljeonghada",
+          "english": "to decide",
+          "example": "가족들과 충분히 상의한 끝에 이사를 가기로 결정했습니다.",
+          "exampleVi": "Sau khi bàn bạc kỹ với gia đình, tôi đã quyết định chuyển nhà."
+        },
+        {
+          "id": "l3-problem-solving-09",
+          "korean": "제안하다",
+          "meaning": "đề xuất, đề nghị",
+          "romanization": "jeanhada",
+          "english": "to propose",
+          "example": "회의에서 비용을 절감할 수 있는 새로운 아이디어를 제안했어요.",
+          "exampleVi": "Trong cuộc họp tôi đã đề xuất ý tưởng mới giúp tiết kiệm chi phí."
+        },
+        {
+          "id": "l3-problem-solving-10",
+          "korean": "검토하다",
+          "meaning": "xem xét, rà soát",
+          "romanization": "geomtohada",
+          "english": "to review",
+          "example": "계약서에 서명하기 전에 세부 조건을 꼼꼼히 검토했습니다.",
+          "exampleVi": "Trước khi ký hợp đồng, tôi đã rà soát kỹ lưỡng các điều khoản chi tiết."
+        },
+        {
+          "id": "l3-problem-solving-11",
+          "korean": "개선하다",
+          "meaning": "cải thiện, cải tiến",
+          "romanization": "gaeseonhada",
+          "english": "to improve",
+          "example": "고객들의 불만을 반영해서 서비스 품질을 크게 개선했어요.",
+          "exampleVi": "Chúng tôi đã tiếp thu phàn nàn của khách hàng và cải thiện rõ rệt chất lượng dịch vụ."
+        },
+        {
+          "id": "l3-problem-solving-12",
+          "korean": "극복하다",
+          "meaning": "vượt qua, khắc phục",
+          "romanization": "geukbokada",
+          "english": "to overcome",
+          "example": "끊임없는 연습으로 무대 공포증을 완전히 극복했습니다.",
+          "exampleVi": "Nhờ luyện tập không ngừng, tôi đã hoàn toàn vượt qua nỗi sợ sân khấu."
+        },
+        {
+          "id": "l3-problem-solving-13",
+          "korean": "조정하다",
+          "meaning": "điều chỉnh",
+          "romanization": "jojeonghada",
+          "english": "to adjust",
+          "example": "양측의 입장을 고려하여 회의 시간을 다시 조정했습니다.",
+          "exampleVi": "Sau khi cân nhắc tình hình hai bên, chúng tôi đã điều chỉnh lại thời gian họp."
+        }
+      ]
+    },
+    {
+      "id": "u3-habits-lifestyle",
+      "title": "Thói quen & Lối sống",
+      "words": [
+        {
+          "id": "l3-habits-lifestyle-01",
+          "korean": "습관",
+          "meaning": "thói quen",
+          "romanization": "seupgwan",
+          "english": "habit",
+          "example": "아침에 일어나자마자 물 한 잔을 마시는 습관을 들였어요.",
+          "exampleVi": "Tôi đã tạo thói quen uống một cốc nước ngay khi thức dậy vào buổi sáng."
+        },
+        {
+          "id": "l3-habits-lifestyle-02",
+          "korean": "규칙적이다",
+          "meaning": "điều độ, có quy tắc",
+          "romanization": "gyuchikjeogida",
+          "english": "to be regular",
+          "example": "건강을 유지하려면 규칙적인 식사와 수면이 필수입니다.",
+          "exampleVi": "Để duy trì sức khỏe, ăn uống và ngủ nghỉ điều độ là điều thiết yếu."
+        },
+        {
+          "id": "l3-habits-lifestyle-03",
+          "korean": "불규칙하다",
+          "meaning": "không đều đặn, thất thường",
+          "romanization": "bulgyuchikada",
+          "english": "to be irregular",
+          "example": "최근에 생활이 불규칙해져서 피로가 쉽게 풀리지 않아요.",
+          "exampleVi": "Gần đây sinh hoạt thất thường nên sự mệt mỏi không dễ tan biến."
+        },
+        {
+          "id": "l3-habits-lifestyle-04",
+          "korean": "생활비",
+          "meaning": "chi phí sinh hoạt",
+          "romanization": "saenghwalbi",
+          "english": "living expenses",
+          "example": "물가가 많이 올라서 한 달 생활비 부담이 커졌습니다.",
+          "exampleVi": "Giá cả tăng cao khiến gánh nặng chi phí sinh hoạt mỗi tháng lớn hơn."
+        },
+        {
+          "id": "l3-habits-lifestyle-05",
+          "korean": "여유",
+          "meaning": "sự thảnh thơi, dư dả",
+          "romanization": "yeoyu",
+          "english": "leisure or room to spare",
+          "example": "아무리 바빠도 주말에는 마음의 여유를 가지려고 합니다.",
+          "exampleVi": "Dù bận đến mấy, cuối tuần tôi cũng cố gắng giữ tâm trạng thảnh thơi."
+        },
+        {
+          "id": "l3-habits-lifestyle-06",
+          "korean": "균형",
+          "meaning": "sự cân bằng",
+          "romanization": "gyunhyeong",
+          "english": "balance",
+          "example": "일과 개인 생활의 균형을 맞추는 것이 요즘 직장인들의 관심사예요.",
+          "exampleVi": "Cân bằng giữa công việc và cuộc sống cá nhân là mối quan tâm của dân văn phòng hiện nay."
+        },
+        {
+          "id": "l3-habits-lifestyle-07",
+          "korean": "절약하다",
+          "meaning": "tiết kiệm",
+          "romanization": "jeoryakada",
+          "english": "to save or economize",
+          "example": "외식을 줄이고 집에서 요리해서 식비를 절약하고 있습니다.",
+          "exampleVi": "Tôi giảm ăn ngoài và tự nấu ở nhà để tiết kiệm tiền ăn."
+        },
+        {
+          "id": "l3-habits-lifestyle-08",
+          "korean": "정리하다",
+          "meaning": "dọn dẹp, sắp xếp",
+          "romanization": "jeongnihada",
+          "english": "to tidy up",
+          "example": "주말마다 옷장을 정리하고 안 입는 옷은 기부합니다.",
+          "exampleVi": "Mỗi cuối tuần tôi dọn tủ quần áo và quyên góp đồ không mặc nữa."
+        },
+        {
+          "id": "l3-habits-lifestyle-09",
+          "korean": "꾸미다",
+          "meaning": "trang trí, làm đẹp",
+          "romanization": "kkumida",
+          "english": "to decorate",
+          "example": "작은 화분과 조명으로 방을 아늑하게 꾸몄어요.",
+          "exampleVi": "Tôi đã trang trí căn phòng thật ấm cúng bằng chậu cây nhỏ và đèn."
+        },
+        {
+          "id": "l3-habits-lifestyle-10",
+          "korean": "게으르다",
+          "meaning": "lười biếng",
+          "romanization": "geeureuda",
+          "english": "to be lazy",
+          "example": "주말에는 아무것도 안 하고 게으르게 쉬고 싶을 때도 있어요.",
+          "exampleVi": "Cũng có lúc cuối tuần tôi chẳng muốn làm gì, chỉ muốn lười biếng nghỉ ngơi."
+        },
+        {
+          "id": "l3-habits-lifestyle-11",
+          "korean": "부지런하다",
+          "meaning": "chăm chỉ, siêng năng",
+          "romanization": "bujireonhada",
+          "english": "to be diligent",
+          "example": "우리 할머니는 새벽마다 산책을 하실 정도로 부지런하세요.",
+          "exampleVi": "Bà tôi siêng năng đến mức sáng sớm nào cũng đi dạo."
+        },
+        {
+          "id": "l3-habits-lifestyle-12",
+          "korean": "취미생활",
+          "meaning": "hoạt động sở thích",
+          "romanization": "chwimisaenghwal",
+          "english": "hobby activities",
+          "example": "스트레스를 풀기 위해 등산 같은 취미생활을 시작했습니다.",
+          "exampleVi": "Để giải tỏa căng thẳng, tôi đã bắt đầu hoạt động sở thích như leo núi."
+        },
+        {
+          "id": "l3-habits-lifestyle-13",
+          "korean": "일상",
+          "meaning": "cuộc sống thường nhật",
+          "romanization": "ilsang",
+          "english": "daily life",
+          "example": "긴 휴가를 마치고 다시 평범한 일상으로 돌아왔습니다.",
+          "exampleVi": "Kết thúc kỳ nghỉ dài, tôi lại trở về với cuộc sống thường nhật bình dị."
+        }
+      ]
+    },
+    {
+      "id": "u3-korean-tradition",
+      "title": "Văn hoá truyền thống Hàn Quốc",
+      "words": [
+        {
+          "id": "l3-korean-tradition-01",
+          "korean": "명절",
+          "meaning": "ngày lễ truyền thống",
+          "romanization": "myeongjeol",
+          "english": "traditional holiday",
+          "example": "명절이 되면 온 가족이 고향에 모여 음식을 나눠 먹습니다.",
+          "exampleVi": "Đến ngày lễ truyền thống, cả gia đình lại tụ họp ở quê cùng ăn uống."
+        },
+        {
+          "id": "l3-korean-tradition-02",
+          "korean": "추석",
+          "meaning": "Tết Trung thu (Hàn Quốc)",
+          "romanization": "chuseok",
+          "english": "Korean Thanksgiving",
+          "example": "추석 연휴에는 기차표를 구하기가 하늘의 별 따기입니다.",
+          "exampleVi": "Vào kỳ nghỉ Chuseok, mua được vé tàu hỏa khó như hái sao trên trời."
+        },
+        {
+          "id": "l3-korean-tradition-03",
+          "korean": "설날",
+          "meaning": "Tết Nguyên đán",
+          "romanization": "seollal",
+          "english": "Lunar New Year",
+          "example": "설날 아침에는 한복을 곱게 차려입고 가족들과 인사를 나눕니다.",
+          "exampleVi": "Sáng mùng một Tết, mọi người mặc hanbok đẹp đẽ và chúc Tết gia đình."
+        },
+        {
+          "id": "l3-korean-tradition-04",
+          "korean": "세배",
+          "meaning": "lễ lạy chúc Tết đầu năm",
+          "romanization": "sebae",
+          "english": "New Year's bow",
+          "example": "아이들이 할아버지께 세배를 드리고 세뱃돈을 받았습니다.",
+          "exampleVi": "Bọn trẻ cúi lạy chúc Tết ông và nhận được tiền lì xì."
+        },
+        {
+          "id": "l3-korean-tradition-05",
+          "korean": "차례",
+          "meaning": "lễ cúng tổ tiên ngày lễ Tết",
+          "romanization": "charye",
+          "english": "ancestral memorial rite",
+          "example": "아침 일찍 정성스럽게 준비한 음식으로 차례를 지냈어요.",
+          "exampleVi": "Sáng sớm chúng tôi đã làm lễ cúng tổ tiên bằng những món ăn chuẩn bị chu đáo."
+        },
+        {
+          "id": "l3-korean-tradition-06",
+          "korean": "한옥",
+          "meaning": "nhà truyền thống Hàn Quốc",
+          "romanization": "hanok",
+          "english": "traditional Korean house",
+          "example": "전주 한옥 마을을 걸으면서 옛날 건축의 아름다움을 느꼈습니다.",
+          "exampleVi": "Đi dạo ở làng hanok Jeonju, tôi cảm nhận được vẻ đẹp của kiến trúc xưa."
+        },
+        {
+          "id": "l3-korean-tradition-07",
+          "korean": "풍습",
+          "meaning": "phong tục tập quán",
+          "romanization": "pungseup",
+          "english": "custom or tradition",
+          "example": "나라마다 결혼식과 관련된 고유한 풍습이 있습니다.",
+          "exampleVi": "Mỗi quốc gia đều có những phong tục riêng gắn liền với đám cưới."
+        },
+        {
+          "id": "l3-korean-tradition-08",
+          "korean": "예절",
+          "meaning": "lễ nghi, phép lịch sự",
+          "romanization": "yejeol",
+          "english": "etiquette",
+          "example": "한국에서는 어른께 물건을 드릴 때 두 손을 사용하는 것이 예절입니다.",
+          "exampleVi": "Ở Hàn Quốc, dùng hai tay khi đưa đồ cho người lớn tuổi là phép lịch sự."
+        },
+        {
+          "id": "l3-korean-tradition-09",
+          "korean": "어른",
+          "meaning": "người lớn, bậc trưởng bối",
+          "romanization": "eoreun",
+          "english": "adult or elder",
+          "example": "식사 자리에서는 어른이 먼저 숟가락을 드신 후에 먹기 시작해요.",
+          "exampleVi": "Trên bàn ăn, người lớn cầm thìa trước rồi mọi người mới bắt đầu ăn."
+        },
+        {
+          "id": "l3-korean-tradition-10",
+          "korean": "전통문화",
+          "meaning": "văn hóa truyền thống",
+          "romanization": "jeontongmunhwa",
+          "english": "traditional culture",
+          "example": "외국인 친구에게 한국의 전통문화를 소개해 주었습니다.",
+          "exampleVi": "Tôi đã giới thiệu văn hóa truyền thống Hàn Quốc cho người bạn nước ngoài."
+        },
+        {
+          "id": "l3-korean-tradition-11",
+          "korean": "떡국",
+          "meaning": "canh bánh gạo (ăn dịp Tết)",
+          "romanization": "tteokguk",
+          "english": "rice cake soup",
+          "example": "한국에서는 설날에 떡국을 한 그릇 먹어야 나이를 한 살 먹는다고 해요.",
+          "exampleVi": "Ở Hàn Quốc người ta bảo Tết ăn một bát canh bánh gạo thì mới thêm một tuổi."
+        },
+        {
+          "id": "l3-korean-tradition-12",
+          "korean": "송편",
+          "meaning": "bánh gạo hình bán nguyệt (ăn Trung thu)",
+          "romanization": "songpyeon",
+          "english": "half-moon rice cake",
+          "example": "추석 전날 저녁에 가족들이 둘러앉아 송편을 빚었습니다.",
+          "exampleVi": "Tối hôm trước Trung thu, cả gia đình ngồi quây quần nặn bánh songpyeon."
+        },
+        {
+          "id": "l3-korean-tradition-13",
+          "korean": "민속촌",
+          "meaning": "làng dân tộc truyền thống",
+          "romanization": "minsokchon",
+          "english": "folk village",
+          "example": "주말에 민속촌에 가서 전통 놀이를 직접 체험해 봤어요.",
+          "exampleVi": "Cuối tuần tôi đến làng dân tộc và trực tiếp trải nghiệm các trò chơi truyền thống."
+        }
+      ]
+    },
+    {
+      "id": "u3-education-univ",
+      "title": "Giáo dục & Đại học",
+      "words": [
+        {
+          "id": "l3-education-univ-01",
+          "korean": "전공",
+          "meaning": "chuyên ngành",
+          "romanization": "jeongong",
+          "english": "academic major",
+          "example": "대학교에서 경영학을 전공하고 부전공으로 심리학을 들었어요.",
+          "exampleVi": "Ở đại học tôi học chuyên ngành quản trị kinh doanh và học thêm tâm lý học."
+        },
+        {
+          "id": "l3-education-univ-02",
+          "korean": "교양",
+          "meaning": "môn đại cương, kiến thức phổ thông",
+          "romanization": "gyoyang",
+          "english": "liberal arts course",
+          "example": "이번 학기에는 전공 수업 외에 영화 감상 교양 과목을 신청했습니다.",
+          "exampleVi": "Học kỳ này ngoài môn chuyên ngành tôi đã đăng ký môn đại cương cảm thụ phim."
+        },
+        {
+          "id": "l3-education-univ-03",
+          "korean": "학점",
+          "meaning": "tín chỉ, điểm trung bình đại học",
+          "romanization": "hakjeom",
+          "english": "university credit or GPA",
+          "example": "장학금을 받으려면 이번 학기에 높은 학점을 유지해야 합니다.",
+          "exampleVi": "Để nhận học bổng, học kỳ này tôi phải duy trì điểm số cao."
+        },
+        {
+          "id": "l3-education-univ-04",
+          "korean": "수강신청",
+          "meaning": "đăng ký môn học",
+          "romanization": "sugangsincheong",
+          "english": "course registration",
+          "example": "인기 있는 수업은 수강신청이 시작되자마자 몇 초 만에 마감돼요.",
+          "exampleVi": "Các lớp học được ưa chuộng thường kín chỗ chỉ sau vài giây mở đăng ký."
+        },
+        {
+          "id": "l3-education-univ-05",
+          "korean": "과제",
+          "meaning": "bài tập lớn, bài tập về nhà",
+          "romanization": "gwaje",
+          "english": "assignment",
+          "example": "조별 과제를 완성하기 위해 도서관에서 밤을 새웠습니다.",
+          "exampleVi": "Để hoàn thành bài tập nhóm, chúng tôi đã thức trắng đêm ở thư viện."
+        },
+        {
+          "id": "l3-education-univ-06",
+          "korean": "논문",
+          "meaning": "luận văn, bài nghiên cứu",
+          "romanization": "nonmun",
+          "english": "thesis or paper",
+          "example": "졸업 논문을 쓰기 위해 관련 학술 자료를 많이 찾아보고 있어요.",
+          "exampleVi": "Để viết luận văn tốt nghiệp, tôi đang tìm đọc rất nhiều tài liệu học thuật liên quan."
+        },
+        {
+          "id": "l3-education-univ-07",
+          "korean": "장학금",
+          "meaning": "học bổng",
+          "romanization": "janghakgeum",
+          "english": "scholarship",
+          "example": "성적이 우수해서 다음 학기 등록금 전액을 장학금으로 받았습니다.",
+          "exampleVi": "Vì thành tích xuất sắc nên tôi nhận được học bổng toàn phần cho học kỳ tới."
+        },
+        {
+          "id": "l3-education-univ-08",
+          "korean": "휴학",
+          "meaning": "bảo lưu, tạm nghỉ học",
+          "romanization": "hyuhak",
+          "english": "leave of absence from school",
+          "example": "어학연수를 다녀오기 위해 1년 동안 휴학을 신청했어요.",
+          "exampleVi": "Tôi đã xin bảo lưu 1 năm để đi du học ngôn ngữ."
+        },
+        {
+          "id": "l3-education-univ-09",
+          "korean": "복학",
+          "meaning": "quay lại học (sau bảo lưu)",
+          "romanization": "bokak",
+          "english": "returning to school",
+          "example": "1년 만에 복학했더니 학교 캠퍼스 분위기가 많이 달라졌네요.",
+          "exampleVi": "Sau 1 năm quay lại học, không khí khuôn viên trường thay đổi nhiều quá."
+        },
+        {
+          "id": "l3-education-univ-10",
+          "korean": "졸업식",
+          "meaning": "lễ tốt nghiệp",
+          "romanization": "joreopsik",
+          "english": "graduation ceremony",
+          "example": "졸업식 날 가족들과 학교 정문 앞에서 기념사진을 찍었습니다.",
+          "exampleVi": "Ngày lễ tốt nghiệp tôi đã chụp ảnh kỷ niệm cùng gia đình trước cổng chính trường."
+        },
+        {
+          "id": "l3-education-univ-11",
+          "korean": "동아리",
+          "meaning": "câu lạc bộ (sinh viên)",
+          "romanization": "dongari",
+          "english": "student club",
+          "example": "사진 동아리에서 매달 한 번씩 야외 출사를 나갑니다.",
+          "exampleVi": "Câu lạc bộ nhiếp ảnh mỗi tháng đi chụp ngoại cảnh một lần."
+        },
+        {
+          "id": "l3-education-univ-12",
+          "korean": "강의실",
+          "meaning": "giảng đường, phòng học đại học",
+          "romanization": "ganguisil",
+          "english": "lecture hall",
+          "example": "수업 시작 10분 전에 미리 강의실에 도착해 앞자리에 앉았어요.",
+          "exampleVi": "Tôi đến giảng đường trước giờ học 10 phút và ngồi ở hàng ghế đầu."
+        },
+        {
+          "id": "l3-education-univ-13",
+          "korean": "교수님",
+          "meaning": "giáo sư",
+          "romanization": "gyosunim",
+          "english": "professor",
+          "example": "진로에 대해 고민이 있어서 지도 교수님께 상담을 요청했습니다.",
+          "exampleVi": "Vì băn khoăn về định hướng tương lai nên tôi đã xin gặp giáo sư hướng dẫn tư vấn."
+        }
+      ]
+    },
+    {
+      "id": "u3-personal-finance",
+      "title": "Kinh tế cá nhân & Tiết kiệm",
+      "words": [
+        {
+          "id": "l3-personal-finance-01",
+          "korean": "저축",
+          "meaning": "tiết kiệm tiền, gửi tiết kiệm",
+          "romanization": "jeochuk",
+          "english": "savings",
+          "example": "월급을 받으면 먼저 30퍼센트는 무조건 저축합니다.",
+          "exampleVi": "Mỗi khi nhận lương, trước tiên tôi luôn tiết kiệm 30 phần trăm."
+        },
+        {
+          "id": "l3-personal-finance-02",
+          "korean": "적금",
+          "meaning": "tiền gửi tiết kiệm định kỳ",
+          "romanization": "jeokgeum",
+          "english": "installment savings",
+          "example": "내 집 마련을 목표로 매달 일정 금액을 넣는 적금에 가입했어요.",
+          "exampleVi": "Với mục tiêu mua nhà, tôi đã mở sổ tiết kiệm gửi góp hàng tháng."
+        },
+        {
+          "id": "l3-personal-finance-03",
+          "korean": "이자",
+          "meaning": "tiền lãi",
+          "romanization": "ija",
+          "english": "interest",
+          "example": "금리가 높은 은행 상품을 비교해 보고 이자를 더 많이 받으려고 해요.",
+          "exampleVi": "Tôi đang so sánh các gói ngân hàng lãi suất cao để nhận được nhiều tiền lãi hơn."
+        },
+        {
+          "id": "l3-personal-finance-04",
+          "korean": "대출",
+          "meaning": "khoản vay (ngân hàng)",
+          "romanization": "daechul",
+          "english": "bank loan",
+          "example": "전세 보증금이 부족해서 은행에서 청년 대출을 받았습니다.",
+          "exampleVi": "Vì thiếu tiền cọc thuê nhà nên tôi đã vay gói vay thanh niên từ ngân hàng."
+        },
+        {
+          "id": "l3-personal-finance-05",
+          "korean": "신용카드",
+          "meaning": "thẻ tín dụng",
+          "romanization": "sinyongkadeu",
+          "english": "credit card",
+          "example": "신용카드는 편리하지만 계획 없이 쓰면 과소비하기 쉽습니다.",
+          "exampleVi": "Thẻ tín dụng tiện lợi nhưng nếu dùng không có kế hoạch rất dễ chi tiêu quá tay."
+        },
+        {
+          "id": "l3-personal-finance-06",
+          "korean": "계좌",
+          "meaning": "tài khoản ngân hàng",
+          "romanization": "gyejwa",
+          "english": "bank account",
+          "example": "생활비 계좌와 비상금 계좌를 따로 분리해서 관리하고 있어요.",
+          "exampleVi": "Tôi tách riêng tài khoản sinh hoạt phí và tài khoản dự phòng để quản lý."
+        },
+        {
+          "id": "l3-personal-finance-07",
+          "korean": "이체하다",
+          "meaning": "chuyển khoản",
+          "romanization": "ichehada",
+          "english": "to transfer money",
+          "example": "모바일 뱅킹 앱으로 집주인에게 월세를 이체했습니다.",
+          "exampleVi": "Tôi đã chuyển khoản tiền thuê nhà cho chủ nhà qua ứng dụng ngân hàng."
+        },
+        {
+          "id": "l3-personal-finance-08",
+          "korean": "지출",
+          "meaning": "chi tiêu, khoản chi",
+          "romanization": "jichul",
+          "english": "expenditure",
+          "example": "불필요한 지출을 줄이기 위해 이번 달부터 커피값을 아끼기로 했어요.",
+          "exampleVi": "Để giảm khoản chi không cần thiết, từ tháng này tôi quyết định tiết kiệm tiền cà phê."
+        },
+        {
+          "id": "l3-personal-finance-09",
+          "korean": "수입",
+          "meaning": "thu nhập",
+          "romanization": "suip",
+          "english": "income",
+          "example": "프리랜서로 일하다 보니 매달 수입이 일정하지 않습니다.",
+          "exampleVi": "Vì làm việc tự do nên thu nhập hàng tháng của tôi không cố định."
+        },
+        {
+          "id": "l3-personal-finance-10",
+          "korean": "가계부",
+          "meaning": "sổ chi tiêu gia đình",
+          "romanization": "gagyebu",
+          "english": "household account book",
+          "example": "매일 밤 가계부를 쓰면서 돈이 어디에 나갔는지 점검합니다.",
+          "exampleVi": "Mỗi tối tôi ghi sổ chi tiêu để kiểm tra xem tiền đã tiêu vào đâu."
+        },
+        {
+          "id": "l3-personal-finance-11",
+          "korean": "투자하다",
+          "meaning": "đầu tư",
+          "romanization": "tujahada",
+          "english": "to invest",
+          "example": "주식이나 부동산에 투자하기 전에 경제 공부를 먼저 하려고 합니다.",
+          "exampleVi": "Trước khi đầu tư vào chứng khoán hay bất động sản, tôi định học về kinh tế trước."
+        },
+        {
+          "id": "l3-personal-finance-12",
+          "korean": "환율",
+          "meaning": "tỷ giá hối đoái",
+          "romanization": "hwanyul",
+          "english": "exchange rate",
+          "example": "해외여행을 앞두고 매일 달러 환율 변동을 확인하고 있어요.",
+          "exampleVi": "Trước chuyến du lịch nước ngoài, ngày nào tôi cũng kiểm tra biến động tỷ giá đô la."
+        },
+        {
+          "id": "l3-personal-finance-13",
+          "korean": "수수료",
+          "meaning": "phí giao dịch, lệ phí",
+          "romanization": "susuryo",
+          "english": "service fee or commission",
+          "example": "온라인으로 송금하면 은행 창구보다 수수료를 아낄 수 있습니다.",
+          "exampleVi": "Chuyển tiền trực tuyến có thể tiết kiệm phí giao dịch hơn so với ra quầy ngân hàng."
+        }
+      ]
+    },
+    {
+      "id": "u3-media-sns",
+      "title": "Truyền thông & Mạng xã hội",
+      "words": [
+        {
+          "id": "l3-media-sns-01",
+          "korean": "기사",
+          "meaning": "bài báo",
+          "romanization": "gisa",
+          "english": "news article",
+          "example": "출근길에 스마트폰으로 오늘의 주요 경제 기사를 읽습니다.",
+          "exampleVi": "Trên đường đi làm tôi đọc các bài báo kinh tế nổi bật hôm nay trên điện thoại."
+        },
+        {
+          "id": "l3-media-sns-02",
+          "korean": "언론",
+          "meaning": "báo chí, giới truyền thông",
+          "romanization": "eollon",
+          "english": "the press or media",
+          "example": "언론은 객관적이고 정확한 사실을 국민에게 전달할 책임이 있습니다.",
+          "exampleVi": "Báo chí có trách nhiệm truyền tải sự thật khách quan và chính xác đến người dân."
+        },
+        {
+          "id": "l3-media-sns-03",
+          "korean": "방송",
+          "meaning": "phát sóng, chương trình truyền hình",
+          "romanization": "bangsong",
+          "english": "broadcast",
+          "example": "그 식당은 인기 예능 방송에 나온 뒤로 손님이 훨씬 많아졌어요.",
+          "exampleVi": "Quán ăn đó từ sau khi lên chương trình giải trí nổi tiếng thì đông khách hẳn."
+        },
+        {
+          "id": "l3-media-sns-04",
+          "korean": "댓글",
+          "meaning": "bình luận (trên mạng)",
+          "romanization": "daetgeul",
+          "english": "online comment",
+          "example": "인터넷에 댓글을 달 때는 다른 사람에게 상처 주지 않도록 조심해야 해요.",
+          "exampleVi": "Khi để lại bình luận trên mạng cần cẩn thận để không làm tổn thương người khác."
+        },
+        {
+          "id": "l3-media-sns-05",
+          "korean": "구독하다",
+          "meaning": "đăng ký theo dõi (kênh, báo)",
+          "romanization": "gudokada",
+          "english": "to subscribe",
+          "example": "요리 레시피를 쉽게 알려 주는 유튜브 채널을 구독하고 있습니다.",
+          "exampleVi": "Tôi đang đăng ký theo dõi một kênh YouTube hướng dẫn công thức nấu ăn dễ hiểu."
+        },
+        {
+          "id": "l3-media-sns-06",
+          "korean": "공유하다",
+          "meaning": "chia sẻ (thông tin, bài viết)",
+          "romanization": "gongyuhada",
+          "english": "to share",
+          "example": "유용한 여행 정보를 발견해서 친구들과 단체 채팅방에 공유했어요.",
+          "exampleVi": "Tôi tìm thấy thông tin du lịch hữu ích nên đã chia sẻ vào nhóm chat với bạn bè."
+        },
+        {
+          "id": "l3-media-sns-07",
+          "korean": "업로드하다",
+          "meaning": "tải lên, đăng tải",
+          "romanization": "eomnodeuhada",
+          "english": "to upload",
+          "example": "편집을 마친 여행 브이로그 영상을 오늘 저녁에 업로드할 예정입니다.",
+          "exampleVi": "Tôi dự định tối nay sẽ đăng tải video vlog du lịch vừa chỉnh sửa xong."
+        },
+        {
+          "id": "l3-media-sns-08",
+          "korean": "검색하다",
+          "meaning": "tìm kiếm (trên mạng)",
+          "romanization": "geomsaekada",
+          "english": "to search online",
+          "example": "모르는 단어가 나오면 바로 인터넷 사전에서 검색해 봅니다.",
+          "exampleVi": "Gặp từ nào không biết là tôi tra ngay trên từ điển trực tuyến."
+        },
+        {
+          "id": "l3-media-sns-09",
+          "korean": "홍보",
+          "meaning": "quảng bá, truyền thông",
+          "romanization": "hongbo",
+          "english": "promotion or PR",
+          "example": "새로 출시한 제품을 알리기 위해 SNS 홍보를 강화하고 있습니다.",
+          "exampleVi": "Để giới thiệu sản phẩm mới ra mắt, chúng tôi đang đẩy mạnh quảng bá trên mạng xã hội."
+        },
+        {
+          "id": "l3-media-sns-10",
+          "korean": "광고",
+          "meaning": "quảng cáo",
+          "romanization": "gwanggo",
+          "english": "advertisement",
+          "example": "유명 배우가 출연한 그 텔레비전 광고가 요즘 큰 화제예요.",
+          "exampleVi": "Đoạn quảng cáo truyền hình có diễn viên nổi tiếng đó đóng đang rất được chú ý."
+        },
+        {
+          "id": "l3-media-sns-11",
+          "korean": "영향력",
+          "meaning": "sức ảnh hưởng",
+          "romanization": "yeonghyangnyeok",
+          "english": "influence",
+          "example": "요즘은 인기 인플루언서들의 소비 영향력이 매우 큽니다.",
+          "exampleVi": "Ngày nay sức ảnh hưởng tới tiêu dùng của các người nổi tiếng trên mạng rất lớn."
+        },
+        {
+          "id": "l3-media-sns-12",
+          "korean": "개인정보",
+          "meaning": "thông tin cá nhân",
+          "romanization": "gaeinjeongbo",
+          "english": "personal information",
+          "example": "비밀번호를 주기적으로 바꿔서 개인정보가 유출되지 않게 보호해야 합니다.",
+          "exampleVi": "Cần đổi mật khẩu định kỳ để bảo vệ thông tin cá nhân không bị rò rỉ."
+        },
+        {
+          "id": "l3-media-sns-13",
+          "korean": "가짜뉴스",
+          "meaning": "tin giả",
+          "romanization": "gajjanyuseu",
+          "english": "fake news",
+          "example": "SNS에 떠도는 소문을 그대로 믿지 말고 가짜뉴스인지 확인하세요.",
+          "exampleVi": "Đừng tin ngay tin đồn lan truyền trên mạng xã hội, hãy kiểm chứng xem có phải tin giả không."
+        }
+      ]
+    },
+    {
+      "id": "u3-safety-emergency",
+      "title": "An toàn & Sự cố khẩn cấp",
+      "words": [
+        {
+          "id": "l3-safety-emergency-01",
+          "korean": "화재",
+          "meaning": "hỏa hoạn, vụ cháy",
+          "romanization": "hwajae",
+          "english": "fire disaster",
+          "example": "겨울철에는 건조해서 작은 불씨로도 큰 화재가 발생할 수 있습니다.",
+          "exampleVi": "Mùa đông hanh khô nên chỉ một tàn lửa nhỏ cũng có thể gây ra vụ cháy lớn."
+        },
+        {
+          "id": "l3-safety-emergency-02",
+          "korean": "지진",
+          "meaning": "động đất",
+          "romanization": "jijin",
+          "english": "earthquake",
+          "example": "지진이 발생하면 먼저 튼튼한 책상 아래로 들어가 머리를 보호하세요.",
+          "exampleVi": "Khi xảy ra động đất, trước tiên hãy chui xuống gầm bàn chắc chắn để bảo vệ đầu."
+        },
+        {
+          "id": "l3-safety-emergency-03",
+          "korean": "응급실",
+          "meaning": "phòng cấp cứu",
+          "romanization": "eunggeupsil",
+          "english": "emergency room",
+          "example": "새벽에 갑자기 열이 심하게 나서 병원 응급실에 다녀왔어요.",
+          "exampleVi": "Rạng sáng đột nhiên sốt cao quá nên tôi phải vào phòng cấp cứu bệnh viện."
+        },
+        {
+          "id": "l3-safety-emergency-04",
+          "korean": "구조하다",
+          "meaning": "cứu hộ, giải cứu",
+          "romanization": "gujohada",
+          "english": "to rescue",
+          "example": "소방대원들이 고립된 등산객을 무사히 구조했습니다.",
+          "exampleVi": "Các nhân viên cứu hỏa đã giải cứu an toàn người leo núi bị mắc kẹt."
+        },
+        {
+          "id": "l3-safety-emergency-05",
+          "korean": "대피하다",
+          "meaning": "sơ tán, lánh nạn",
+          "romanization": "daepihada",
+          "english": "to evacuate",
+          "example": "경보음이 울리자 건물 안의 사람들이 침착하게 밖으로 대피했어요.",
+          "exampleVi": "Khi còi báo động vang lên, mọi người trong tòa nhà đã bình tĩnh sơ tán ra ngoài."
+        },
+        {
+          "id": "l3-safety-emergency-06",
+          "korean": "신고하다",
+          "meaning": "khai báo, gọi báo (công an, cứu hỏa)",
+          "romanization": "singohada",
+          "english": "to report to authorities",
+          "example": "위급한 상황이 생기면 즉시 119나 112에 신고해야 합니다.",
+          "exampleVi": "Khi xảy ra tình huống khẩn cấp cần lập tức gọi báo cho 119 hoặc 112."
+        },
+        {
+          "id": "l3-safety-emergency-07",
+          "korean": "구급차",
+          "meaning": "xe cứu thương",
+          "romanization": "gugeupcha",
+          "english": "ambulance",
+          "example": "도로에서 구급차 사이렌 소리가 들리면 길을 비켜 주어야 합니다.",
+          "exampleVi": "Khi nghe thấy tiếng còi xe cứu thương trên đường, phải nhường đường ngay."
+        },
+        {
+          "id": "l3-safety-emergency-08",
+          "korean": "소화기",
+          "meaning": "bình chữa cháy",
+          "romanization": "sohwagi",
+          "english": "fire extinguisher",
+          "example": "평소에 집이나 사무실의 소화기 위치와 사용법을 익혀 두세요.",
+          "exampleVi": "Ngày thường hãy nắm rõ vị trí và cách sử dụng bình chữa cháy ở nhà hoặc văn phòng."
+        },
+        {
+          "id": "l3-safety-emergency-09",
+          "korean": "비상구",
+          "meaning": "lối thoát hiểm",
+          "romanization": "bisanggu",
+          "english": "emergency exit",
+          "example": "영화관에 들어가면 먼저 비상구가 어디에 있는지 확인하는 습관이 좋아요.",
+          "exampleVi": "Vào rạp chiếu phim nên có thói quen kiểm tra trước xem lối thoát hiểm ở đâu."
+        },
+        {
+          "id": "l3-safety-emergency-10",
+          "korean": "안전벨트",
+          "meaning": "dây an toàn",
+          "romanization": "anjeonbelteu",
+          "english": "seatbelt",
+          "example": "자동차 뒷좌석에 탈 때도 반드시 안전벨트를 매야 합니다.",
+          "exampleVi": "Khi ngồi ở ghế sau ô tô cũng nhất định phải thắt dây an toàn."
+        },
+        {
+          "id": "l3-safety-emergency-11",
+          "korean": "주의하다",
+          "meaning": "chú ý, cẩn trọng",
+          "romanization": "juuihada",
+          "english": "to be careful",
+          "example": "눈이 온 뒤에는 길이 매우 미끄러우니 걸을 때 주의하세요.",
+          "exampleVi": "Sau khi tuyết rơi đường rất trơn nên hãy cẩn thận khi đi bộ."
+        },
+        {
+          "id": "l3-safety-emergency-12",
+          "korean": "사고",
+          "meaning": "tai nạn, sự cố",
+          "romanization": "sago",
+          "english": "accident",
+          "example": "다행히 큰 사고로 이어지지 않고 가벼운 접촉만 있었습니다.",
+          "exampleVi": "May mắn là không dẫn đến tai nạn lớn mà chỉ va chạm nhẹ."
+        },
+        {
+          "id": "l3-safety-emergency-13",
+          "korean": "부상",
+          "meaning": "chấn thương, vết thương",
+          "romanization": "busang",
+          "english": "injury",
+          "example": "축구 경기 도중에 발목 부상을 당해서 한 달 동안 쉬어야 해요.",
+          "exampleVi": "Trong trận bóng đá tôi bị chấn thương mắt cá chân nên phải nghỉ một tháng."
+        }
+      ]
+    },
+    {
+      "id": "u3-independent-travel",
+      "title": "Du lịch tự túc & Khám phá",
+      "words": [
+        {
+          "id": "l3-independent-travel-01",
+          "korean": "배낭여행",
+          "meaning": "du lịch bụi, du lịch ba lô",
+          "romanization": "baenangyeohaeng",
+          "english": "backpacking trip",
+          "example": "대학교 마지막 방학에 친구와 한 달 동안 유럽 배낭여행을 떠났어요.",
+          "exampleVi": "Kỳ nghỉ cuối cùng thời đại học, tôi đã đi du lịch bụi châu Âu một tháng với bạn."
+        },
+        {
+          "id": "l3-independent-travel-02",
+          "korean": "숙소",
+          "meaning": "chỗ nghỉ, nơi lưu trú",
+          "romanization": "sukso",
+          "english": "accommodation",
+          "example": "지하철역에서 가깝고 후기가 좋은 숙소를 미리 잡아 두었습니다.",
+          "exampleVi": "Tôi đã đặt trước một chỗ nghỉ gần ga tàu điện ngầm và có đánh giá tốt."
+        },
+        {
+          "id": "l3-independent-travel-03",
+          "korean": "예약하다",
+          "meaning": "đặt trước",
+          "romanization": "yeyakada",
+          "english": "to make a reservation",
+          "example": "성수기에는 호텔 방이 빨리 차기 때문에 두 달 전에 예약했어요.",
+          "exampleVi": "Mùa cao điểm phòng khách sạn nhanh hết nên tôi đã đặt trước hai tháng."
+        },
+        {
+          "id": "l3-independent-travel-04",
+          "korean": "항공권",
+          "meaning": "vé máy bay",
+          "romanization": "hanggonggwon",
+          "english": "airline ticket",
+          "example": "특가 행사 기간에 저렴한 가격으로 왕복 항공권을 구매했습니다.",
+          "exampleVi": "Tôi đã mua được vé máy bay khứ hồi giá rẻ trong đợt khuyến mãi."
+        },
+        {
+          "id": "l3-independent-travel-05",
+          "korean": "여권",
+          "meaning": "hộ chiếu",
+          "romanization": "yeogwon",
+          "english": "passport",
+          "example": "출국하기 전에 여권의 유효 기간이 6개월 이상 남았는지 확인하세요.",
+          "exampleVi": "Trước khi xuất cảnh hãy kiểm tra xem hộ chiếu còn hạn trên 6 tháng không."
+        },
+        {
+          "id": "l3-independent-travel-06",
+          "korean": "비자",
+          "meaning": "thị thực, visa",
+          "romanization": "bija",
+          "english": "visa",
+          "example": "대사관에 필요한 서류를 제출하고 관광 비자를 발급받았습니다.",
+          "exampleVi": "Tôi đã nộp giấy tờ cần thiết cho đại sứ quán và được cấp visa du lịch."
+        },
+        {
+          "id": "l3-independent-travel-07",
+          "korean": "환전하다",
+          "meaning": "đổi tiền (ngoại tệ)",
+          "romanization": "hwanjeonhada",
+          "english": "to exchange currency",
+          "example": "공항보다 시내 은행에서 미리 환전하는 편이 수수료가 저렴해요.",
+          "exampleVi": "Đổi tiền trước ở ngân hàng trong thành phố thì phí rẻ hơn ở sân bay."
+        },
+        {
+          "id": "l3-independent-travel-08",
+          "korean": "관광지",
+          "meaning": "điểm du lịch",
+          "romanization": "gwangwangji",
+          "english": "tourist attraction",
+          "example": "유명한 관광지도 좋지만 현지인들이 자주 가는 골목길도 매력적이에요.",
+          "exampleVi": "Điểm du lịch nổi tiếng cũng thích nhưng mấy con ngõ người bản địa hay đi cũng rất cuốn hút."
+        },
+        {
+          "id": "l3-independent-travel-09",
+          "korean": "기념품",
+          "meaning": "quà lưu niệm",
+          "romanization": "ginyeompum",
+          "english": "souvenir",
+          "example": "가족들과 직장 동료들에게 줄 지역 특산물 기념품을 샀습니다.",
+          "exampleVi": "Tôi đã mua đặc sản địa phương làm quà lưu niệm cho gia đình và đồng nghiệp."
+        },
+        {
+          "id": "l3-independent-travel-10",
+          "korean": "안내소",
+          "meaning": "quầy thông tin, trung tâm hướng dẫn",
+          "romanization": "annaeso",
+          "english": "information center",
+          "example": "기차역에 도착하자마자 관광 안내소에서 무료 지도를 받아 왔어요.",
+          "exampleVi": "Vừa đến ga tàu tôi đã ghé quầy thông tin du lịch lấy bản đồ miễn phí."
+        },
+        {
+          "id": "l3-independent-travel-11",
+          "korean": "코스",
+          "meaning": "lộ trình, tuyến đường tham quan",
+          "romanization": "koseu",
+          "english": "route or course",
+          "example": "이동 시간을 줄이기 위해 효율적인 하루 여행 코스를 짰습니다.",
+          "exampleVi": "Để tiết kiệm thời gian di chuyển, tôi đã lên một lộ trình du lịch trong ngày hợp lý."
+        },
+        {
+          "id": "l3-independent-travel-12",
+          "korean": "야경",
+          "meaning": "cảnh đêm",
+          "romanization": "yagyeong",
+          "english": "night view",
+          "example": "남산 타워 전망대에 올라가서 서울의 화려한 야경을 감상했어요.",
+          "exampleVi": "Tôi lên đài quan sát tháp Namsan để ngắm cảnh đêm rực rỡ của Seoul."
+        },
+        {
+          "id": "l3-independent-travel-13",
+          "korean": "출발하다",
+          "meaning": "khởi hành, xuất phát",
+          "romanization": "chulbalhada",
+          "english": "to depart",
+          "example": "차가 막히기 전에 새벽 6시에 집에서 출발하기로 했습니다.",
+          "exampleVi": "Chúng tôi quyết định xuất phát từ nhà lúc 6 giờ sáng trước khi kẹt xe."
+        }
+      ]
+    },
+    {
+      "id": "u3-environment-recycle",
+      "title": "Môi trường & Tái chế",
+      "words": [
+        {
+          "id": "l3-environment-recycle-01",
+          "korean": "환경오염",
+          "meaning": "ô nhiễm môi trường",
+          "romanization": "hwangyeongoyeom",
+          "english": "environmental pollution",
+          "example": "플라스틱 사용량이 늘어나면서 환경오염 문제가 점점 심각해지고 있습니다.",
+          "exampleVi": "Lượng sử dụng nhựa tăng lên khiến vấn đề ô nhiễm môi trường ngày càng nghiêm trọng."
+        },
+        {
+          "id": "l3-environment-recycle-02",
+          "korean": "재활용",
+          "meaning": "tái chế",
+          "romanization": "jaehwaryong",
+          "english": "recycling",
+          "example": "페트병은 라벨을 떼고 깨끗이 씻어서 재활용 쓰레기로 버려야 해요.",
+          "exampleVi": "Chai nhựa cần bóc nhãn, rửa sạch rồi bỏ vào rác tái chế."
+        },
+        {
+          "id": "l3-environment-recycle-03",
+          "korean": "분리수거",
+          "meaning": "phân loại rác",
+          "romanization": "bullisugeo",
+          "english": "waste sorting",
+          "example": "우리 아파트에서는 매주 수요일마다 종이와 플라스틱 분리수거를 합니다.",
+          "exampleVi": "Chung cư chúng tôi phân loại giấy và nhựa vào thứ Tư hàng tuần."
+        },
+        {
+          "id": "l3-environment-recycle-04",
+          "korean": "쓰레기",
+          "meaning": "rác thải",
+          "romanization": "sseuregi",
+          "english": "trash or garbage",
+          "example": "음식물 쓰레기를 줄이기 위해 먹을 만큼만 적당히 요리합니다.",
+          "exampleVi": "Để giảm rác thải thực phẩm, tôi chỉ nấu lượng vừa đủ ăn."
+        },
+        {
+          "id": "l3-environment-recycle-05",
+          "korean": "일회용품",
+          "meaning": "đồ dùng một lần",
+          "romanization": "ilhoeyongpum",
+          "english": "disposable products",
+          "example": "카페 안에서 음료를 마실 때는 일회용품 대신 머그잔을 사용해요.",
+          "exampleVi": "Khi uống đồ trong quán cà phê, tôi dùng cốc sứ thay vì đồ dùng một lần."
+        },
+        {
+          "id": "l3-environment-recycle-06",
+          "korean": "미세먼지",
+          "meaning": "bụi mịn",
+          "romanization": "misemeonji",
+          "english": "fine dust",
+          "example": "오늘은 미세먼지 농도가 높아서 외출할 때 마스크를 꼭 써야 합니다.",
+          "exampleVi": "Hôm nay nồng độ bụi mịn cao nên ra ngoài nhất định phải đeo khẩu trang."
+        },
+        {
+          "id": "l3-environment-recycle-07",
+          "korean": "지구온난화",
+          "meaning": "sự nóng lên toàn cầu",
+          "romanization": "jiguonnanhwa",
+          "english": "global warming",
+          "example": "지구온난화 때문에 여름철 폭염과 집중 호우가 잦아지고 있습니다.",
+          "exampleVi": "Do sự nóng lên toàn cầu nên nắng nóng gay gắt và mưa lớn mùa hè xảy ra thường xuyên hơn."
+        },
+        {
+          "id": "l3-environment-recycle-08",
+          "korean": "보호하다",
+          "meaning": "bảo vệ",
+          "romanization": "bohohada",
+          "english": "to protect",
+          "example": "자연을 보호하기 위해 작은 습관부터 하나씩 바꿔 나가고 있어요.",
+          "exampleVi": "Để bảo vệ thiên nhiên, tôi đang thay đổi dần từ những thói quen nhỏ."
+        },
+        {
+          "id": "l3-environment-recycle-09",
+          "korean": "줄이다",
+          "meaning": "giảm bớt, cắt giảm",
+          "romanization": "jurida",
+          "english": "to reduce",
+          "example": "가까운 거리는 걸어 다니면서 탄소 배출을 줄이려고 노력합니다.",
+          "exampleVi": "Tôi cố gắng đi bộ những quãng đường gần để giảm lượng khí thải carbon."
+        },
+        {
+          "id": "l3-environment-recycle-10",
+          "korean": "텀블러",
+          "meaning": "bình giữ nhiệt cá nhân",
+          "romanization": "teombeulleo",
+          "english": "tumbler",
+          "example": "카페에 갈 때 개인 텀블러를 가져가면 음료 가격을 할인해 줍니다.",
+          "exampleVi": "Mang bình cá nhân khi đi quán cà phê sẽ được giảm giá đồ uống."
+        },
+        {
+          "id": "l3-environment-recycle-11",
+          "korean": "에너지",
+          "meaning": "năng lượng",
+          "romanization": "eneoji",
+          "english": "energy",
+          "example": "안 쓰는 전자제품의 플러그를 뽑으면 전기 에너지를 아낄 수 있어요.",
+          "exampleVi": "Rút phích cắm các thiết bị điện không dùng đến có thể tiết kiệm điện năng."
+        },
+        {
+          "id": "l3-environment-recycle-12",
+          "korean": "기후변화",
+          "meaning": "biến đổi khí hậu",
+          "romanization": "gihubyeonhwa",
+          "english": "climate change",
+          "example": "기후변화에 대응하기 위해 전 세계가 재생 에너지 개발에 힘쓰고 있습니다.",
+          "exampleVi": "Để ứng phó biến đổi khí hậu, toàn thế giới đang nỗ lực phát triển năng lượng tái tạo."
+        },
+        {
+          "id": "l3-environment-recycle-13",
+          "korean": "친환경",
+          "meaning": "thân thiện với môi trường",
+          "romanization": "chinhwangyeong",
+          "english": "eco-friendly",
+          "example": "요즘 소비자들은 가격이 조금 비싸더라도 친환경 제품을 선호합니다.",
+          "exampleVi": "Người tiêu dùng hiện nay chuộng sản phẩm thân thiện môi trường dù giá hơi cao một chút."
+        }
+      ]
+    },
+    {
+      "id": "u3-art-exhibition",
+      "title": "Nghệ thuật & Triển lãm",
+      "words": [
+        {
+          "id": "l3-art-exhibition-01",
+          "korean": "전시회",
+          "meaning": "buổi triển lãm",
+          "romanization": "jeonsihoe",
+          "english": "exhibition",
+          "example": "주말에 친구와 함께 유명한 현대 미술 전시회에 다녀왔습니다.",
+          "exampleVi": "Cuối tuần tôi đã đi xem buổi triển lãm nghệ thuật đương đại nổi tiếng cùng bạn."
+        },
+        {
+          "id": "l3-art-exhibition-02",
+          "korean": "미술관",
+          "meaning": "bảo tàng mỹ thuật",
+          "romanization": "misulgwan",
+          "english": "art museum",
+          "example": "조용한 미술관에서 그림을 천천히 구경하면 마음이 편안해져요.",
+          "exampleVi": "Ngắm tranh thong thả trong bảo tàng mỹ thuật yên tĩnh giúp lòng tôi thấy bình yên."
+        },
+        {
+          "id": "l3-art-exhibition-03",
+          "korean": "박물관",
+          "meaning": "bảo tàng",
+          "romanization": "bangmulgwan",
+          "english": "museum",
+          "example": "국립중앙박물관에서는 한국의 오랜 역사를 한눈에 볼 수 있습니다.",
+          "exampleVi": "Ở Bảo tàng Quốc gia Hàn Quốc có thể nhìn thấy toàn bộ lịch sử lâu đời của Hàn Quốc."
+        },
+        {
+          "id": "l3-art-exhibition-04",
+          "korean": "작품",
+          "meaning": "tác phẩm",
+          "romanization": "jakpum",
+          "english": "artwork or piece",
+          "example": "이 조각 작품은 인간의 자유를 상징적으로 담아냈습니다.",
+          "exampleVi": "Tác phẩm điêu khắc này thể hiện biểu tượng cho sự tự do của con người."
+        },
+        {
+          "id": "l3-art-exhibition-05",
+          "korean": "감상하다",
+          "meaning": "thưởng thức, cảm thụ",
+          "romanization": "gamsanghada",
+          "english": "to appreciate art or music",
+          "example": "해설사의 설명을 들으면서 작품을 감상하니 이해가 훨씬 쉬웠어요.",
+          "exampleVi": "Vừa nghe thuyết minh viên giải thích vừa cảm thụ tác phẩm nên dễ hiểu hơn nhiều."
+        },
+        {
+          "id": "l3-art-exhibition-06",
+          "korean": "공연",
+          "meaning": "buổi biểu diễn",
+          "romanization": "gongyeon",
+          "english": "live performance",
+          "example": "오케스트라 공연이 끝나자 관객들이 뜨거운 박수를 보냈습니다.",
+          "exampleVi": "Khi buổi biểu diễn dàn nhạc giao hưởng kết thúc, khán giả vỗ tay nồng nhiệt."
+        },
+        {
+          "id": "l3-art-exhibition-07",
+          "korean": "연극",
+          "meaning": "kịch nói",
+          "romanization": "yeongeuk",
+          "english": "stage play",
+          "example": "소극장에서 보는 연극은 배우들의 표정을 가까이서 볼 수 있어 생생해요.",
+          "exampleVi": "Xem kịch ở nhà hát nhỏ rất sống động vì có thể thấy rõ biểu cảm diễn viên ở cự ly gần."
+        },
+        {
+          "id": "l3-art-exhibition-08",
+          "korean": "뮤지컬",
+          "meaning": "nhạc kịch",
+          "romanization": "myujikeol",
+          "english": "musical",
+          "example": "화려한 무대 장치와 웅장한 노래 덕분에 뮤지컬에 푹 빠졌습니다.",
+          "exampleVi": "Nhờ sân khấu lộng lẫy và giọng hát hùng tráng nên tôi hoàn toàn bị cuốn vào vở nhạc kịch."
+        },
+        {
+          "id": "l3-art-exhibition-09",
+          "korean": "작가",
+          "meaning": "tác giả, nghệ sĩ sáng tác",
+          "romanization": "jakga",
+          "english": "author or artist",
+          "example": "제가 좋아하는 소설 작가가 이번에 새 책을 출간했습니다.",
+          "exampleVi": "Nhà văn tiểu thuyết tôi yêu thích vừa xuất bản cuốn sách mới."
+        },
+        {
+          "id": "l3-art-exhibition-10",
+          "korean": "감독",
+          "meaning": "đạo diễn",
+          "romanization": "gamdok",
+          "english": "film director",
+          "example": "그 영화감독은 섬세한 연출력으로 국제 영화제에서 상을 받았습니다.",
+          "exampleVi": "Vị đạo diễn phim đó đã đoạt giải tại liên hoan phim quốc tế nhờ tài dàn dựng tinh tế."
+        },
+        {
+          "id": "l3-art-exhibition-11",
+          "korean": "인상적이다",
+          "meaning": "ấn tượng",
+          "romanization": "insangjeogida",
+          "english": "to be impressive",
+          "example": "전시장 마지막 방에 걸려 있던 대형 풍경화가 가장 인상적이었어요.",
+          "exampleVi": "Bức tranh phong cảnh khổ lớn treo ở phòng cuối triển lãm là ấn tượng nhất."
+        },
+        {
+          "id": "l3-art-exhibition-12",
+          "korean": "표현하다",
+          "meaning": "biểu đạt, thể hiện",
+          "romanization": "pyohyeonhada",
+          "english": "to express",
+          "example": "화가는 강렬한 색채를 사용해 자신의 감정을 자유롭게 표현했습니다.",
+          "exampleVi": "Người họa sĩ đã dùng màu sắc mạnh mẽ để thể hiện tự do cảm xúc của mình."
+        },
+        {
+          "id": "l3-art-exhibition-13",
+          "korean": "관람객",
+          "meaning": "khách tham quan, khán giả",
+          "romanization": "gwallamgaek",
+          "english": "visitor or spectator",
+          "example": "개막 첫날이라서 전시장 입구에 관람객들이 길게 줄을 섰어요.",
+          "exampleVi": "Vì là ngày khai mạc đầu tiên nên khách tham quan xếp hàng dài ở cửa triển lãm."
+        }
+      ]
+    },
+    {
+      "id": "u3-food-nutrition",
+      "title": "Ẩm thực & Dinh dưỡng",
+      "words": [
+        {
+          "id": "l3-food-nutrition-01",
+          "korean": "영양소",
+          "meaning": "chất dinh dưỡng",
+          "romanization": "yeongyangso",
+          "english": "nutrient",
+          "example": "성장기 아이들은 여러 영양소를 골고루 섭취하는 것이 중요합니다.",
+          "exampleVi": "Trẻ đang lớn rất cần hấp thụ đầy đủ và cân đối các chất dinh dưỡng."
+        },
+        {
+          "id": "l3-food-nutrition-02",
+          "korean": "단백질",
+          "meaning": "chất đạm, protein",
+          "romanization": "danbaekjil",
+          "english": "protein",
+          "example": "운동을 한 뒤에는 근육 회복을 위해 닭가슴살이나 두부로 단백질을 보충해요.",
+          "exampleVi": "Sau khi tập thể dục tôi bổ sung đạm bằng ức gà hoặc đậu phụ để phục hồi cơ."
+        },
+        {
+          "id": "l3-food-nutrition-03",
+          "korean": "비타민",
+          "meaning": "vitamin",
+          "romanization": "bitamin",
+          "english": "vitamin",
+          "example": "피로가 쌓일 때는 비타민이 풍부한 제철 과일을 많이 먹습니다.",
+          "exampleVi": "Khi mệt mỏi tôi ăn nhiều trái cây theo mùa giàu vitamin."
+        },
+        {
+          "id": "l3-food-nutrition-04",
+          "korean": "칼로리",
+          "meaning": "calo, năng lượng thực phẩm",
+          "romanization": "kallori",
+          "english": "calorie",
+          "example": "다이어트 중이라서 음식을 사기 전에 포장지의 칼로리를 확인해요.",
+          "exampleVi": "Vì đang ăn kiêng nên trước khi mua đồ ăn tôi kiểm tra lượng calo trên bao bì."
+        },
+        {
+          "id": "l3-food-nutrition-05",
+          "korean": "식단",
+          "meaning": "thực đơn, chế độ ăn",
+          "romanization": "sikdan",
+          "english": "diet or meal plan",
+          "example": "건강 검진 결과를 보고 나트륨을 줄인 저염 식단으로 바꿨습니다.",
+          "exampleVi": "Xem kết quả khám sức khỏe xong tôi chuyển sang chế độ ăn ít muối giảm natri."
+        },
+        {
+          "id": "l3-food-nutrition-06",
+          "korean": "재료",
+          "meaning": "nguyên liệu",
+          "romanization": "jaeryo",
+          "english": "ingredient",
+          "example": "좋은 재료를 쓰면 복잡한 양념 없이도 음식이 맛있습니다.",
+          "exampleVi": "Dùng nguyên liệu ngon thì không cần gia vị cầu kỳ món ăn vẫn ngon."
+        },
+        {
+          "id": "l3-food-nutrition-07",
+          "korean": "조리법",
+          "meaning": "cách chế biến, công thức nấu ăn",
+          "romanization": "joribeop",
+          "english": "recipe or cooking method",
+          "example": "인터넷에서 간단한 김치찌개 조리법을 찾아서 따라 해 봤어요.",
+          "exampleVi": "Tôi tìm công thức nấu canh kim chi đơn giản trên mạng và làm theo thử."
+        },
+        {
+          "id": "l3-food-nutrition-08",
+          "korean": "양념",
+          "meaning": "gia vị tẩm ướp",
+          "romanization": "yangnyeom",
+          "english": "seasoning",
+          "example": "고기에 양념이 잘 배도록 냉장고에 두 시간 정도 재워 두었습니다.",
+          "exampleVi": "Tôi ướp thịt trong tủ lạnh khoảng hai tiếng để gia vị ngấm đều."
+        },
+        {
+          "id": "l3-food-nutrition-09",
+          "korean": "신선하다",
+          "meaning": "tươi ngon, tươi mới",
+          "romanization": "sinseonhada",
+          "english": "to be fresh",
+          "example": "아침 일찍 전통 시장에 가면 아주 신선한 채소와 생선을 살 수 있어요.",
+          "exampleVi": "Đi chợ truyền thống sáng sớm có thể mua được rau củ và cá rất tươi."
+        },
+        {
+          "id": "l3-food-nutrition-10",
+          "korean": "소화",
+          "meaning": "sự tiêu hóa",
+          "romanization": "sohwa",
+          "english": "digestion",
+          "example": "밥을 너무 급하게 먹으면 소화가 잘 안 되고 속이 더부룩해집니다.",
+          "exampleVi": "Ăn cơm quá vội sẽ khó tiêu và thấy đầy bụng."
+        },
+        {
+          "id": "l3-food-nutrition-11",
+          "korean": "입맛",
+          "meaning": "khẩu vị",
+          "romanization": "immat",
+          "english": "appetite or palate",
+          "example": "날씨가 너무 더워서 요즘은 도통 입맛이 없습니다.",
+          "exampleVi": "Trời nóng quá nên dạo này tôi chẳng có khẩu vị ăn uống gì cả."
+        },
+        {
+          "id": "l3-food-nutrition-12",
+          "korean": "배달음식",
+          "meaning": "đồ ăn giao tận nơi",
+          "romanization": "baedareumsik",
+          "english": "delivery food",
+          "example": "요리하기 귀찮을 때마다 배달음식을 시켜 먹다 보니 살이 쪘어요.",
+          "exampleVi": "Mỗi lần lười nấu ăn lại gọi đồ giao tận nơi nên tôi đã tăng cân."
+        },
+        {
+          "id": "l3-food-nutrition-13",
+          "korean": "외식",
+          "meaning": "ăn ngoài, ăn hàng",
+          "romanization": "oesik",
+          "english": "dining out",
+          "example": "부모님 결혼기념일이라서 온 가족이 근사한 식당에서 외식을 했습니다.",
+          "exampleVi": "Nhân ngày kỷ niệm cưới của bố mẹ, cả gia đình đã đi ăn ngoài ở một nhà hàng sang trọng."
+        }
+      ]
+    },
+    {
+      "id": "u3-housing-moving",
+      "title": "Nhà ở & Chuyển nhà",
+      "words": [
+        {
+          "id": "l3-housing-moving-01",
+          "korean": "부동산",
+          "meaning": "bất động sản, văn phòng môi giới nhà đất",
+          "romanization": "budongsan",
+          "english": "real estate agency",
+          "example": "회사 근처로 이사하려고 주말에 부동산에 들러 방을 알아봤습니다.",
+          "exampleVi": "Để chuyển nhà về gần công ty, cuối tuần tôi đã ghé văn phòng bất động sản tìm phòng."
+        },
+        {
+          "id": "l3-housing-moving-02",
+          "korean": "전세",
+          "meaning": "thuê nhà đặt cọc lớn không trả tiền tháng (Jeonse)",
+          "romanization": "jeonse",
+          "english": "lump-sum housing lease",
+          "example": "전세 계약 기간이 곧 끝나서 집주인과 연장 여부를 논의해야 해요.",
+          "exampleVi": "Hợp đồng thuê Jeonse sắp hết hạn nên tôi cần bàn với chủ nhà việc gia hạn."
+        },
+        {
+          "id": "l3-housing-moving-03",
+          "korean": "월세",
+          "meaning": "tiền thuê nhà hàng tháng",
+          "romanization": "wolse",
+          "english": "monthly rent",
+          "example": "매달 25일에 월세와 관리비를 함께 납부하고 있습니다.",
+          "exampleVi": "Ngày 25 hàng tháng tôi đóng tiền thuê nhà cùng với phí quản lý."
+        },
+        {
+          "id": "l3-housing-moving-04",
+          "korean": "보증금",
+          "meaning": "tiền đặt cọc",
+          "romanization": "bojeunggeum",
+          "english": "security deposit",
+          "example": "계약이 끝나고 방을 비워 주면 집주인이 보증금을 돌려줍니다.",
+          "exampleVi": "Khi hết hợp đồng và trả phòng, chủ nhà sẽ hoàn lại tiền đặt cọc."
+        },
+        {
+          "id": "l3-housing-moving-05",
+          "korean": "계약서",
+          "meaning": "bản hợp đồng",
+          "romanization": "gyeyakseo",
+          "english": "contract document",
+          "example": "임대차 계약서를 쓸 때는 특약 사항을 빠짐없이 확인해야 합니다.",
+          "exampleVi": "Khi lập hợp đồng thuê nhà cần kiểm tra không sót điều khoản đặc biệt nào."
+        },
+        {
+          "id": "l3-housing-moving-06",
+          "korean": "이삿짐",
+          "meaning": "đồ đạc chuyển nhà",
+          "romanization": "isatjim",
+          "english": "moving luggage",
+          "example": "혼자 옮기기에는 가구가 너무 무거워서 이삿짐 센터를 불렀어요.",
+          "exampleVi": "Đồ nội thất quá nặng không thể tự khuân nên tôi đã gọi dịch vụ chuyển nhà."
+        },
+        {
+          "id": "l3-housing-moving-07",
+          "korean": "관리비",
+          "meaning": "phí quản lý (tòa nhà)",
+          "romanization": "gwallibi",
+          "english": "maintenance fee",
+          "example": "겨울에 난방을 많이 틀었더니 이번 달 관리비가 평소보다 많이 나왔네요.",
+          "exampleVi": "Mùa đông bật sưởi nhiều nên phí quản lý tháng này cao hơn bình thường."
+        },
+        {
+          "id": "l3-housing-moving-08",
+          "korean": "이웃",
+          "meaning": "hàng xóm",
+          "romanization": "iut",
+          "english": "neighbor",
+          "example": "새로 이사 온 날 떡을 사서 옆집 이웃들에게 인사를 드렸습니다.",
+          "exampleVi": "Ngày mới chuyển đến, tôi mua bánh gạo sang chào hỏi hàng xóm bên cạnh."
+        },
+        {
+          "id": "l3-housing-moving-09",
+          "korean": "층간소음",
+          "meaning": "tiếng ồn giữa các tầng chung cư",
+          "romanization": "cheunggansoeum",
+          "english": "inter-floor noise",
+          "example": "층간소음을 줄이기 위해 집 안에서 두꺼운 실내화를 신고 다닙니다.",
+          "exampleVi": "Để giảm tiếng ồn giữa các tầng, tôi đi dép đế dày trong nhà."
+        },
+        {
+          "id": "l3-housing-moving-10",
+          "korean": "수리하다",
+          "meaning": "sửa chữa",
+          "romanization": "surihada",
+          "english": "to repair",
+          "example": "보일러가 갑자기 고장 나서 기사님을 불러 수리했습니다.",
+          "exampleVi": "Máy nước nóng đột nhiên hỏng nên tôi đã gọi thợ đến sửa."
+        },
+        {
+          "id": "l3-housing-moving-11",
+          "korean": "집주인",
+          "meaning": "chủ nhà",
+          "romanization": "jipjuin",
+          "english": "landlord",
+          "example": "벽에 못을 박기 전에 집주인의 허락을 먼저 구하는 것이 좋습니다.",
+          "exampleVi": "Trước khi đóng đinh lên tường nên xin phép chủ nhà trước."
+        },
+        {
+          "id": "l3-housing-moving-12",
+          "korean": "원룸",
+          "meaning": "phòng trọ khép kín (studio)",
+          "romanization": "wollum",
+          "english": "studio apartment",
+          "example": "대학교 근처에 깔끔하고 채광이 좋은 원룸을 구했습니다.",
+          "exampleVi": "Tôi đã tìm được một phòng studio sạch sẽ và nhiều ánh sáng gần trường đại học."
+        },
+        {
+          "id": "l3-housing-moving-13",
+          "korean": "인테리어",
+          "meaning": "nội thất, thiết kế nội thất",
+          "romanization": "interieo",
+          "english": "interior design",
+          "example": "오래된 아파트를 밝은 분위기로 바꾸려고 셀프 인테리어에 도전했어요.",
+          "exampleVi": "Để biến căn hộ cũ thành không gian sáng sủa, tôi đã thử tự thiết kế nội thất."
+        }
+      ]
+    },
+    {
+      "id": "u3-fashion-appearance",
+      "title": "Thời trang & Ngoại hình",
+      "words": [
+        {
+          "id": "l3-fashion-appearance-01",
+          "korean": "유행",
+          "meaning": "xu hướng, mốt thịnh hành",
+          "romanization": "yuhaeng",
+          "english": "fashion trend",
+          "example": "유행을 무조건 따라가기보다는 자신에게 맞는 옷을 입는 게 멋져요.",
+          "exampleVi": "Thay vì chạy theo mốt một cách mù quáng, mặc đồ hợp với bản thân sẽ đẹp hơn."
+        },
+        {
+          "id": "l3-fashion-appearance-02",
+          "korean": "디자인",
+          "meaning": "thiết kế, kiểu dáng",
+          "romanization": "dijain",
+          "english": "design",
+          "example": "이 가방은 디자인이 단순해서 어떤 옷에나 잘 어울립니다.",
+          "exampleVi": "Chiếc túi này thiết kế đơn giản nên phối với trang phục nào cũng hợp."
+        },
+        {
+          "id": "l3-fashion-appearance-03",
+          "korean": "어울리다",
+          "meaning": "hợp, phù hợp (với ai/cái gì)",
+          "romanization": "eoullida",
+          "english": "to suit or match well",
+          "example": "머리를 짧게 자르니까 이전보다 훨씬 산뜻하고 잘 어울려요.",
+          "exampleVi": "Cắt tóc ngắn trông bạn tươi trẻ và hợp hơn trước rất nhiều."
+        },
+        {
+          "id": "l3-fashion-appearance-04",
+          "korean": "세련되다",
+          "meaning": "tinh tế, sang trọng, sành điệu",
+          "romanization": "seryeondoeda",
+          "english": "to be sophisticated",
+          "example": "무채색 정장에 포인트 스카프를 매니 아주 세련되어 보입니다.",
+          "exampleVi": "Phối bộ vest màu trung tính với chiếc khăn tạo điểm nhấn trông rất tinh tế."
+        },
+        {
+          "id": "l3-fashion-appearance-05",
+          "korean": "단정하다",
+          "meaning": "gọn gàng, chỉnh tề",
+          "romanization": "danjeonghada",
+          "english": "to be neat and tidy",
+          "example": "면접장에는 화려한 옷보다 단정한 정장을 입고 가는 것이 좋습니다.",
+          "exampleVi": "Đến buổi phỏng vấn nên mặc vest chỉnh tề thay vì quần áo sặc sỡ."
+        },
+        {
+          "id": "l3-fashion-appearance-06",
+          "korean": "화장품",
+          "meaning": "mỹ phẩm",
+          "romanization": "hwajangpum",
+          "english": "cosmetics",
+          "example": "피부가 민감해서 성분이 순한 화장품만 골라서 사용합니다.",
+          "exampleVi": "Vì da nhạy cảm nên tôi chỉ chọn dùng mỹ phẩm có thành phần dịu nhẹ."
+        },
+        {
+          "id": "l3-fashion-appearance-07",
+          "korean": "피부",
+          "meaning": "làn da",
+          "romanization": "pibu",
+          "english": "skin",
+          "example": "물을 자주 마시고 자외선 차단제를 바르면 피부 건강에 좋습니다.",
+          "exampleVi": "Uống nước thường xuyên và bôi kem chống nắng rất tốt cho sức khỏe làn da."
+        },
+        {
+          "id": "l3-fashion-appearance-08",
+          "korean": "미용실",
+          "meaning": "tiệm làm tóc",
+          "romanization": "miyongsil",
+          "english": "hair salon",
+          "example": "기분 전환을 하고 싶어서 미용실에 가서 머리 색을 바꿨어요.",
+          "exampleVi": "Muốn thay đổi tâm trạng nên tôi đã ra tiệm làm tóc nhuộm màu mới."
+        },
+        {
+          "id": "l3-fashion-appearance-09",
+          "korean": "스타일",
+          "meaning": "phong cách",
+          "romanization": "seutail",
+          "english": "style",
+          "example": "평소에는 활동하기 편한 캐주얼 스타일을 즐겨 입습니다.",
+          "exampleVi": "Ngày thường tôi thích mặc phong cách năng động thoải mái dễ vận động."
+        },
+        {
+          "id": "l3-fashion-appearance-10",
+          "korean": "액세서리",
+          "meaning": "phụ kiện trang sức",
+          "romanization": "aekseseori",
+          "english": "accessories",
+          "example": "목걸이나 귀걸이 같은 작은 액세서리 하나로 분위기가 달라져요.",
+          "exampleVi": "Chỉ cần một món phụ kiện nhỏ như dây chuyền hay khuyên tai là phong thái đã khác hẳn."
+        },
+        {
+          "id": "l3-fashion-appearance-11",
+          "korean": "착용하다",
+          "meaning": "đeo, mặc (trang bị, phụ kiện)",
+          "romanization": "chagyonghada",
+          "english": "to wear",
+          "example": "햇빛이 강한 날에는 눈을 보호하기 위해 선글라스를 착용합니다.",
+          "exampleVi": "Vào ngày nắng gắt, tôi đeo kính râm để bảo vệ mắt."
+        },
+        {
+          "id": "l3-fashion-appearance-12",
+          "korean": "갈아입다",
+          "meaning": "thay quần áo",
+          "romanization": "garaipda",
+          "english": "to change clothes",
+          "example": "집에 돌아오자마자 정장을 벗고 편한 홈웨어로 갈아입었어요.",
+          "exampleVi": "Vừa về đến nhà tôi cởi ngay bộ vest và thay sang đồ mặc nhà thoải mái."
+        },
+        {
+          "id": "l3-fashion-appearance-13",
+          "korean": "개성",
+          "meaning": "cá tính",
+          "romanization": "gaeseong",
+          "english": "individuality",
+          "example": "그 디자이너의 옷은 독특한 색감으로 자기만의 개성이 뚜렷합니다.",
+          "exampleVi": "Trang phục của nhà thiết kế đó mang cá tính riêng rất rõ nét nhờ tông màu độc đáo."
+        }
+      ]
+    },
+    {
+      "id": "u3-psychology-emotion",
+      "title": "Tâm lý & Cảm xúc sâu sắc",
+      "words": [
+        {
+          "id": "l3-psychology-emotion-01",
+          "korean": "불안하다",
+          "meaning": "bất an, lo âu",
+          "romanization": "buranhada",
+          "english": "to feel anxious",
+          "example": "시험 결과 발표를 앞두고 마음이 너무 불안해서 잠이 안 와요.",
+          "exampleVi": "Trước ngày công bố kết quả thi, lòng tôi bất an quá nên không ngủ được."
+        },
+        {
+          "id": "l3-psychology-emotion-02",
+          "korean": "우울하다",
+          "meaning": "u uất, buồn bã, trầm cảm",
+          "romanization": "uulhada",
+          "english": "to feel depressed",
+          "example": "며칠째 비가 계속 내리니까 괜히 기분이 우울해집니다.",
+          "exampleVi": "Trời mưa liên tục mấy ngày liền khiến tâm trạng tôi tự dưng thấy buồn bã."
+        },
+        {
+          "id": "l3-psychology-emotion-03",
+          "korean": "감동하다",
+          "meaning": "cảm động",
+          "romanization": "gamdonghada",
+          "english": "to be deeply moved",
+          "example": "친구들이 몰래 준비한 생일 파티를 보고 크게 감동했습니다.",
+          "exampleVi": "Nhìn bữa tiệc sinh nhật bạn bè bí mật chuẩn bị, tôi vô cùng cảm động."
+        },
+        {
+          "id": "l3-psychology-emotion-04",
+          "korean": "후회하다",
+          "meaning": "hối hận, hối tiếc",
+          "romanization": "huhoehada",
+          "english": "to regret",
+          "example": "그때 용기를 내서 먼저 사과하지 않은 것을 지금도 후회해요.",
+          "exampleVi": "Đến giờ tôi vẫn hối hận vì lúc đó đã không dũng cảm xin lỗi trước."
+        },
+        {
+          "id": "l3-psychology-emotion-05",
+          "korean": "뿌듯하다",
+          "meaning": "tự hào, mãn nguyện (vì làm được việc tốt)",
+          "romanization": "ppudeutada",
+          "english": "to feel proud and fulfilled",
+          "example": "어려운 프로젝트를 끝까지 완수하고 나니 정말 뿌듯했습니다.",
+          "exampleVi": "Hoàn thành dự án khó khăn đến phút cuối khiến tôi thấy vô cùng mãn nguyện."
+        },
+        {
+          "id": "l3-psychology-emotion-06",
+          "korean": "억울하다",
+          "meaning": "oan ức, ấm ức",
+          "romanization": "eogulhada",
+          "english": "to feel wronged",
+          "example": "내가 하지 않은 실수 때문에 혼나서 너무 억울했어요.",
+          "exampleVi": "Bị mắng vì lỗi không phải do mình gây ra nên tôi thấy rất oan ức."
+        },
+        {
+          "id": "l3-psychology-emotion-07",
+          "korean": "서운하다",
+          "meaning": "chạnh lòng, hụt hẫng",
+          "romanization": "seounhada",
+          "english": "to feel hurt or disappointed",
+          "example": "친한 친구가 내 생일을 깜빡해서 솔직히 조금 서운했습니다.",
+          "exampleVi": "Bạn thân quên mất sinh nhật mình nên thật lòng tôi hơi chạnh lòng."
+        },
+        {
+          "id": "l3-psychology-emotion-08",
+          "korean": "당황하다",
+          "meaning": "bối rối, lúng túng",
+          "romanization": "danghwanghada",
+          "english": "to be flustered",
+          "example": "발표 도중에 갑자기 노트북 화면이 꺼져서 순간 당황했어요.",
+          "exampleVi": "Đang thuyết trình thì màn hình laptop bỗng tắt phụt khiến tôi bối rối mất một lúc."
+        },
+        {
+          "id": "l3-psychology-emotion-09",
+          "korean": "안심하다",
+          "meaning": "yên tâm, nhẹ nhõm",
+          "romanization": "ansimhada",
+          "english": "to feel relieved",
+          "example": "어머니의 수술이 성공적으로 끝났다는 말을 듣고 비로소 안심했습니다.",
+          "exampleVi": "Nghe tin ca phẫu thuật của mẹ thành công tốt đẹp, tôi mới thực sự yên tâm."
+        },
+        {
+          "id": "l3-psychology-emotion-10",
+          "korean": "위로하다",
+          "meaning": "an ủi",
+          "romanization": "wirohada",
+          "english": "to comfort",
+          "example": "시험에 떨어져 실망한 동생의 등을 토닥이며 따뜻하게 위로해 주었어요.",
+          "exampleVi": "Tôi vỗ lưng và an ủi ấm áp đứa em đang thất vọng vì trượt kỳ thi."
+        },
+        {
+          "id": "l3-psychology-emotion-11",
+          "korean": "공감하다",
+          "meaning": "đồng cảm",
+          "romanization": "gonggamhada",
+          "english": "to empathize",
+          "example": "그 노래 가사가 내 상황과 비슷해서 들을 때마다 깊이 공감합니다.",
+          "exampleVi": "Lời bài hát đó giống hoàn cảnh của tôi nên mỗi lần nghe tôi đều rất đồng cảm."
+        },
+        {
+          "id": "l3-psychology-emotion-12",
+          "korean": "자신감",
+          "meaning": "sự tự tin",
+          "romanization": "jasingam",
+          "english": "self-confidence",
+          "example": "작은 성공 경험을 쌓아 가면서 발표에 대한 자신감이 생겼습니다.",
+          "exampleVi": "Tích lũy những thành công nhỏ giúp tôi có thêm tự tin khi thuyết trình."
+        },
+        {
+          "id": "l3-psychology-emotion-13",
+          "korean": "외롭다",
+          "meaning": "cô đơn",
+          "romanization": "oeropda",
+          "english": "to feel lonely",
+          "example": "혼자 타지에서 지내다 보니 가끔 가족이 그리워지고 외로울 때가 있어요.",
+          "exampleVi": "Sống một mình nơi đất khách nên thỉnh thoảng tôi nhớ gia đình và thấy cô đơn."
+        }
+      ]
+    },
+    {
+      "id": "u3-tech-software",
+      "title": "Công nghệ & Phần mềm",
+      "words": [
+        {
+          "id": "l3-tech-software-01",
+          "korean": "인공지능",
+          "meaning": "trí tuệ nhân tạo (AI)",
+          "romanization": "ingongjineung",
+          "english": "artificial intelligence",
+          "example": "최근에는 인공지능 기술이 번역과 의료 분야에서도 널리 쓰이고 있습니다.",
+          "exampleVi": "Gần đây công nghệ trí tuệ nhân tạo được ứng dụng rộng rãi cả trong dịch thuật và y tế."
+        },
+        {
+          "id": "l3-tech-software-02",
+          "korean": "소프트웨어",
+          "meaning": "phần mềm",
+          "romanization": "sopeuteuweeo",
+          "english": "software",
+          "example": "업무 효율을 높이기 위해 회사 전체에 새로운 소프트웨어를 도입했어요.",
+          "exampleVi": "Để nâng cao hiệu suất công việc, toàn công ty đã đưa vào sử dụng phần mềm mới."
+        },
+        {
+          "id": "l3-tech-software-03",
+          "korean": "애플리케이션",
+          "meaning": "ứng dụng (trên điện thoại/máy tính)",
+          "romanization": "aepeullikeisyeon",
+          "english": "application or app",
+          "example": "스마트폰에 단어 암기 애플리케이션을 깔고 이동할 때마다 공부합니다.",
+          "exampleVi": "Tôi cài ứng dụng học từ vựng trên điện thoại và học mỗi khi di chuyển."
+        },
+        {
+          "id": "l3-tech-software-04",
+          "korean": "업데이트",
+          "meaning": "cập nhật (phần mềm)",
+          "romanization": "eopdeiteu",
+          "english": "software update",
+          "example": "오류가 수정된 최신 버전으로 시스템을 업데이트했습니다.",
+          "exampleVi": "Tôi đã cập nhật hệ thống lên phiên bản mới nhất đã sửa lỗi."
+        },
+        {
+          "id": "l3-tech-software-05",
+          "korean": "비밀번호",
+          "meaning": "mật khẩu",
+          "romanization": "bimilbeonho",
+          "english": "password",
+          "example": "비밀번호는 영문, 숫자, 특수문자를 섞어서 복잡하게 설정해야 안전해요.",
+          "exampleVi": "Mật khẩu nên kết hợp chữ cái, số và ký tự đặc biệt phức tạp mới an toàn."
+        },
+        {
+          "id": "l3-tech-software-06",
+          "korean": "로그인",
+          "meaning": "đăng nhập",
+          "romanization": "rogeuin",
+          "english": "login",
+          "example": "공용 컴퓨터를 사용한 뒤에는 반드시 로그인 상태를 해제해야 합니다.",
+          "exampleVi": "Sau khi dùng máy tính công cộng, nhất định phải đăng xuất khỏi tài khoản."
+        },
+        {
+          "id": "l3-tech-software-07",
+          "korean": "다운로드",
+          "meaning": "tải xuống",
+          "romanization": "daullodeu",
+          "english": "download",
+          "example": "이메일에 첨부된 대용량 파일을 노트북에 다운로드했습니다.",
+          "exampleVi": "Tôi đã tải tệp dung lượng lớn đính kèm trong email về máy tính xách tay."
+        },
+        {
+          "id": "l3-tech-software-08",
+          "korean": "저장하다",
+          "meaning": "lưu trữ, lưu lại",
+          "romanization": "jeojanghada",
+          "english": "to save data",
+          "example": "문서를 작성하다가 날아가지 않도록 중간중간 자주 저장하세요.",
+          "exampleVi": "Khi soạn tài liệu hãy thường xuyên lưu lại giữa chừng để tránh mất dữ liệu."
+        },
+        {
+          "id": "l3-tech-software-09",
+          "korean": "삭제하다",
+          "meaning": "xóa bỏ",
+          "romanization": "sakjehada",
+          "english": "to delete",
+          "example": "휴대폰 용량이 부족해서 오래된 사진과 영상을 정리해 삭제했어요.",
+          "exampleVi": "Vì điện thoại thiếu dung lượng nên tôi đã dọn và xóa bớt ảnh và video cũ."
+        },
+        {
+          "id": "l3-tech-software-10",
+          "korean": "보안",
+          "meaning": "bảo mật, an ninh mạng",
+          "romanization": "boan",
+          "english": "security",
+          "example": "기업들은 해킹 피해를 막기 위해 네트워크 보안에 많은 비용을 들입니다.",
+          "exampleVi": "Các doanh nghiệp đầu tư nhiều chi phí cho bảo mật mạng để ngăn chặn thiệt hại do tin tặc."
+        },
+        {
+          "id": "l3-tech-software-11",
+          "korean": "화면",
+          "meaning": "màn hình",
+          "romanization": "hwamyeon",
+          "english": "screen",
+          "example": "어두운 곳에서 스마트폰 화면을 오래 보면 시력이 나빠질 수 있어요.",
+          "exampleVi": "Nhìn màn hình điện thoại lâu trong chỗ tối có thể làm giảm thị lực."
+        },
+        {
+          "id": "l3-tech-software-12",
+          "korean": "연결하다",
+          "meaning": "kết nối",
+          "romanization": "yeongyeolhada",
+          "english": "to connect",
+          "example": "노트북을 회의실 프로젝터에 연결해서 발표 자료를 띄웠습니다.",
+          "exampleVi": "Tôi đã kết nối laptop với máy chiếu phòng họp để chiếu tài liệu thuyết trình."
+        },
+        {
+          "id": "l3-tech-software-13",
+          "korean": "충전하다",
+          "meaning": "sạc pin, nạp tiền (thẻ)",
+          "romanization": "chungjeonhada",
+          "english": "to charge a battery",
+          "example": "외출하기 전에 보조 배터리를 미리 가득 충전해 두었습니다.",
+          "exampleVi": "Trước khi ra ngoài tôi đã sạc đầy pin dự phòng sẵn."
+        }
+      ]
+    },
+    {
+      "id": "u3-transit-driving",
+      "title": "Giao thông công cộng & Lái xe",
+      "words": [
+        {
+          "id": "l3-transit-driving-01",
+          "korean": "환승하다",
+          "meaning": "chuyển tuyến, đổi chuyến (tàu/xe buýt)",
+          "romanization": "hwanseunghada",
+          "english": "to transfer transit lines",
+          "example": "지하철 2호선에서 내려서 3호선으로 환승해야 회사에 갈 수 있어요.",
+          "exampleVi": "Phải xuống tàu điện ngầm tuyến số 2 rồi chuyển sang tuyến số 3 mới đến được công ty."
+        },
+        {
+          "id": "l3-transit-driving-02",
+          "korean": "교통카드",
+          "meaning": "thẻ giao thông công cộng",
+          "romanization": "gyotongkadeu",
+          "english": "transit card",
+          "example": "버스에서 내릴 때 교통카드를 찍어야 환승 할인을 받을 수 있습니다.",
+          "exampleVi": "Khi xuống xe buýt phải quẹt thẻ giao thông thì mới được giảm giá chuyển tuyến."
+        },
+        {
+          "id": "l3-transit-driving-03",
+          "korean": "노선도",
+          "meaning": "bản đồ tuyến đường (tàu/xe)",
+          "romanization": "noseondo",
+          "english": "route map",
+          "example": "처음 가 보는 동네라서 지하철 노선도를 보며 출구를 확인했습니다.",
+          "exampleVi": "Vì là khu vực lần đầu tới nên tôi xem bản đồ tuyến tàu điện ngầm để kiểm tra cửa ra."
+        },
+        {
+          "id": "l3-transit-driving-04",
+          "korean": "배차간격",
+          "meaning": "giãn cách chuyến xe",
+          "romanization": "baechagangyeok",
+          "english": "dispatch interval",
+          "example": "이 마을버스는 배차간격이 길어서 한 대를 놓치면 20분이나 기다려야 해요.",
+          "exampleVi": "Xe buýt khu phố này giãn cách chuyến dài nên lỡ một chuyến là phải đợi tận 20 phút."
+        },
+        {
+          "id": "l3-transit-driving-05",
+          "korean": "운전면허",
+          "meaning": "bằng lái xe",
+          "romanization": "unjeonmyeonheo",
+          "english": "driver's license",
+          "example": "스무 살이 되자마자 학원에 등록해서 운전면허를 취득했습니다.",
+          "exampleVi": "Vừa tròn hai mươi tuổi tôi đã đăng ký trung tâm và thi lấy bằng lái xe."
+        },
+        {
+          "id": "l3-transit-driving-06",
+          "korean": "주차장",
+          "meaning": "bãi đỗ xe",
+          "romanization": "juchajang",
+          "english": "parking lot",
+          "example": "주말에는 백화점 지하 주차장이 만차인 경우가 많아서 대중교통이 편해요.",
+          "exampleVi": "Cuối tuần bãi đỗ xe hầm trung tâm thương mại hay kín chỗ nên đi phương tiện công cộng tiện hơn."
+        },
+        {
+          "id": "l3-transit-driving-07",
+          "korean": "신호등",
+          "meaning": "đèn tín hiệu giao thông",
+          "romanization": "sinhodeung",
+          "english": "traffic light",
+          "example": "신호등이 초록불로 바뀐 것을 확인한 뒤에 길을 건너세요.",
+          "exampleVi": "Hãy kiểm tra đèn giao thông đã chuyển xanh rồi mới sang đường."
+        },
+        {
+          "id": "l3-transit-driving-08",
+          "korean": "횡단보도",
+          "meaning": "vạch sang đường dành cho người đi bộ",
+          "romanization": "hoengdanbodo",
+          "english": "crosswalk",
+          "example": "운전자는 횡단보도 앞에서 반드시 속도를 줄이고 일시 정지해야 합니다.",
+          "exampleVi": "Người lái xe nhất định phải giảm tốc độ và dừng tạm thời trước vạch sang đường."
+        },
+        {
+          "id": "l3-transit-driving-09",
+          "korean": "과속",
+          "meaning": "chạy quá tốc độ",
+          "romanization": "gwasok",
+          "english": "speeding",
+          "example": "어린이 보호구역에서는 과속을 절대 해서는 안 됩니다.",
+          "exampleVi": "Tuyệt đối không được chạy quá tốc độ trong khu vực bảo vệ trẻ em."
+        },
+        {
+          "id": "l3-transit-driving-10",
+          "korean": "교통체증",
+          "meaning": "tắc đường, ùn tắc giao thông",
+          "romanization": "gyotongchejeung",
+          "english": "traffic jam",
+          "example": "금요일 퇴근 시간에는 고속도로의 교통체증이 매우 심합니다.",
+          "exampleVi": "Vào giờ tan tầm thứ Sáu, tình trạng tắc đường trên cao tốc rất nghiêm trọng."
+        },
+        {
+          "id": "l3-transit-driving-11",
+          "korean": "내비게이션",
+          "meaning": "thiết bị/ứng dụng dẫn đường",
+          "romanization": "naebigeisyeon",
+          "english": "GPS navigation",
+          "example": "초행길이었지만 내비게이션 안내 덕분에 헤매지 않고 도착했어요.",
+          "exampleVi": "Tuy là đường đi lần đầu nhưng nhờ dẫn đường GPS nên tôi đến nơi mà không bị lạc."
+        },
+        {
+          "id": "l3-transit-driving-12",
+          "korean": "주유소",
+          "meaning": "trạm xăng",
+          "romanization": "juyuso",
+          "english": "gas station",
+          "example": "연료가 거의 다 떨어져서 고속도로에 진입하기 전에 주유소에 들렀습니다.",
+          "exampleVi": "Nhiên liệu gần cạn nên tôi đã ghé trạm xăng trước khi vào đường cao tốc."
+        },
+        {
+          "id": "l3-transit-driving-13",
+          "korean": "탑승하다",
+          "meaning": "lên xe, lên tàu, lên máy bay",
+          "romanization": "tapseunghada",
+          "english": "to board a vehicle",
+          "example": "승객들은 출발 30분 전까지 탑승구에서 비행기에 탑승해 주시기 바랍니다.",
+          "exampleVi": "Xin quý hành khách vui lòng lên máy bay tại cửa khởi hành trước giờ bay 30 phút."
+        }
+      ]
+    },
+    {
+      "id": "u3-public-admin",
+      "title": "Dịch vụ công & Thủ tục hành chính",
+      "words": [
+        {
+          "id": "l3-public-admin-01",
+          "korean": "주민센터",
+          "meaning": "trung tâm hành chính phường/xã",
+          "romanization": "juminseteo",
+          "english": "community service center",
+          "example": "이사한 날 바로 동네 주민센터에 가서 전입신고를 마쳤습니다.",
+          "exampleVi": "Ngay ngày chuyển nhà tôi đã đến trung tâm hành chính phường hoàn tất khai báo tạm trú."
+        },
+        {
+          "id": "l3-public-admin-02",
+          "korean": "증명서",
+          "meaning": "giấy chứng nhận, giấy xác nhận",
+          "romanization": "jeungmyeongseo",
+          "english": "official certificate",
+          "example": "은행 대출 심사에 필요한 재직 증명서를 회사에서 떼 왔어요.",
+          "exampleVi": "Tôi đã xin giấy xác nhận đang công tác từ công ty để làm hồ sơ vay ngân hàng."
+        },
+        {
+          "id": "l3-public-admin-03",
+          "korean": "발급받다",
+          "meaning": "được cấp (giấy tờ, thẻ)",
+          "romanization": "balgeupbatda",
+          "english": "to be issued a document",
+          "example": "요즘은 무인 발급기를 통해 필요한 서류를 빠르고 쉽게 발급받을 수 있어요.",
+          "exampleVi": "Ngày nay có thể nhận cấp giấy tờ cần thiết nhanh gọn qua máy cấp tự động."
+        },
+        {
+          "id": "l3-public-admin-04",
+          "korean": "신청서",
+          "meaning": "đơn đăng ký, tờ khai yêu cầu",
+          "romanization": "sincheongseo",
+          "english": "application form",
+          "example": "창구 직원의 안내에 따라 신청서에 이름과 주소를 기입했습니다.",
+          "exampleVi": "Theo hướng dẫn của nhân viên quầy, tôi đã điền tên và địa chỉ vào tờ đơn."
+        },
+        {
+          "id": "l3-public-admin-05",
+          "korean": "신분증",
+          "meaning": "giấy tờ tùy thân, căn cước",
+          "romanization": "sinbunjeung",
+          "english": "ID card",
+          "example": "관공서에서 본인 확인을 해야 하니 반드시 신분증을 지참해 주세요.",
+          "exampleVi": "Tại cơ quan nhà nước cần xác minh danh tính nên nhất định phải mang theo giấy tờ tùy thân."
+        },
+        {
+          "id": "l3-public-admin-06",
+          "korean": "외국인등록증",
+          "meaning": "thẻ đăng ký người nước ngoài",
+          "romanization": "oegugindeungnokjeung",
+          "english": "residence card for foreigners",
+          "example": "한국에 90일 이상 체류하려면 출입국관리사무소에서 외국인등록증을 만들어야 해요.",
+          "exampleVi": "Nếu lưu trú ở Hàn Quốc trên 90 ngày, phải làm thẻ đăng ký người nước ngoài tại cục xuất nhập cảnh."
+        },
+        {
+          "id": "l3-public-admin-07",
+          "korean": "연장하다",
+          "meaning": "gia hạn",
+          "romanization": "yeonjanghada",
+          "english": "to extend a period",
+          "example": "비자 만료일이 다가와서 온라인으로 체류 기간을 연장했습니다.",
+          "exampleVi": "Sắp đến ngày hết hạn visa nên tôi đã gia hạn thời gian lưu trú trực tuyến."
+        },
+        {
+          "id": "l3-public-admin-08",
+          "korean": "세금",
+          "meaning": "thuế",
+          "romanization": "segeum",
+          "english": "tax",
+          "example": "모든 국민은 소득에 따라 정해진 기한 내에 세금을 납부해야 합니다.",
+          "exampleVi": "Mọi công dân đều phải nộp thuế đúng hạn dựa theo thu nhập."
+        },
+        {
+          "id": "l3-public-admin-09",
+          "korean": "민원",
+          "meaning": "kiến nghị dân sự, thủ tục hành chính của dân",
+          "romanization": "minwon",
+          "english": "civil complaint or administrative request",
+          "example": "가로등이 고장 나서 구청 홈페이지에 수리를 요청하는 민원을 넣었어요.",
+          "exampleVi": "Đèn đường bị hỏng nên tôi đã gửi kiến nghị yêu cầu sửa chữa trên trang web quận."
+        },
+        {
+          "id": "l3-public-admin-10",
+          "korean": "공공기관",
+          "meaning": "cơ quan công quyền, cơ quan nhà nước",
+          "romanization": "gonggonggigwan",
+          "english": "public institution",
+          "example": "공공기관은 보통 평일 오전 9시부터 오후 6시까지 운영됩니다.",
+          "exampleVi": "Các cơ quan công quyền thường làm việc từ 9 giờ sáng đến 6 giờ chiều các ngày trong tuần."
+        },
+        {
+          "id": "l3-public-admin-11",
+          "korean": "도장",
+          "meaning": "con dấu",
+          "romanization": "dojang",
+          "english": "official seal or stamp",
+          "example": "중요한 계약 문서에는 서명 대신 개인 도장을 찍기도 합니다.",
+          "exampleVi": "Trên các văn bản hợp đồng quan trọng đôi khi dùng con dấu cá nhân thay cho chữ ký."
+        },
+        {
+          "id": "l3-public-admin-12",
+          "korean": "서명하다",
+          "meaning": "ký tên",
+          "romanization": "seomyeonghada",
+          "english": "to sign",
+          "example": "내용을 모두 읽고 동의하시면 아래 빈칸에 서명해 주십시오.",
+          "exampleVi": "Nếu bạn đã đọc hết nội dung và đồng ý, vui lòng ký tên vào ô trống bên dưới."
+        },
+        {
+          "id": "l3-public-admin-13",
+          "korean": "접수하다",
+          "meaning": "tiếp nhận, nộp hồ sơ",
+          "romanization": "jeopsuhada",
+          "english": "to submit or receive an application",
+          "example": "서류가 누락 없이 잘 준비되어서 5분 만에 접수를 마쳤습니다.",
+          "exampleVi": "Vì giấy tờ chuẩn bị đầy đủ không thiếu sót nên tôi hoàn tất nộp hồ sơ chỉ trong 5 phút."
+        }
+      ]
+    },
+    {
+      "id": "u3-shopping-complaints",
+      "title": "Mua bán & Khiếu nại",
+      "words": [
+        {
+          "id": "l3-shopping-complaints-01",
+          "korean": "교환하다",
+          "meaning": "đổi hàng",
+          "romanization": "gyohwanhada",
+          "english": "to exchange an item",
+          "example": "산 옷이 생각보다 작아서 한 치수 큰 사이즈로 교환했습니다.",
+          "exampleVi": "Chiếc áo mua hơi nhỏ so với dự tính nên tôi đã đổi sang cỡ lớn hơn một size."
+        },
+        {
+          "id": "l3-shopping-complaints-02",
+          "korean": "환불하다",
+          "meaning": "hoàn tiền, trả hàng lấy lại tiền",
+          "romanization": "hwanbulhada",
+          "english": "to refund",
+          "example": "제품에 하자가 있어서 고객센터에 연락해 전액 환불받았어요.",
+          "exampleVi": "Vì sản phẩm bị lỗi nên tôi đã liên hệ trung tâm khách hàng và được hoàn tiền toàn bộ."
+        },
+        {
+          "id": "l3-shopping-complaints-03",
+          "korean": "영수증",
+          "meaning": "hóa đơn, biên lai",
+          "romanization": "yeongsujeung",
+          "english": "receipt",
+          "example": "물건을 교환하거나 환불하려면 일주일 이내에 영수증을 가져와야 합니다.",
+          "exampleVi": "Để đổi hoặc trả hàng, bạn cần mang theo hóa đơn trong vòng một tuần."
+        },
+        {
+          "id": "l3-shopping-complaints-04",
+          "korean": "배송",
+          "meaning": "giao hàng, vận chuyển",
+          "romanization": "baesong",
+          "english": "delivery or shipping",
+          "example": "온라인 쇼핑몰에서 주문한 지 하루 만에 배송이 완료되어 놀랐습니다.",
+          "exampleVi": "Tôi rất ngạc nhiên khi hàng đặt trên mạng được giao xong chỉ sau một ngày."
+        },
+        {
+          "id": "l3-shopping-complaints-05",
+          "korean": "택배",
+          "meaning": "chuyển phát nhanh, bưu kiện",
+          "romanization": "taekbae",
+          "english": "parcel delivery",
+          "example": "집에 사람이 없어서 택배 기사님께 문 앞에 놓아 달라고 부탁했어요.",
+          "exampleVi": "Vì không có ai ở nhà nên tôi đã nhờ anh giao hàng đặt bưu kiện trước cửa."
+        },
+        {
+          "id": "l3-shopping-complaints-06",
+          "korean": "불량품",
+          "meaning": "hàng lỗi, sản phẩm kém chất lượng",
+          "romanization": "bullyangpum",
+          "english": "defective product",
+          "example": "포장을 뜯어 보니 전원이 켜지지 않는 불량품이 왔습니다.",
+          "exampleVi": "Mở hộp ra thì thấy là hàng lỗi không bật nguồn lên được."
+        },
+        {
+          "id": "l3-shopping-complaints-07",
+          "korean": "소비자",
+          "meaning": "người tiêu dùng",
+          "romanization": "sobija",
+          "english": "consumer",
+          "example": "기업은 소비자의 목소리에 귀를 기울여 신뢰를 얻어야 합니다.",
+          "exampleVi": "Doanh nghiệp cần lắng nghe tiếng nói của người tiêu dùng để tạo dựng niềm tin."
+        },
+        {
+          "id": "l3-shopping-complaints-08",
+          "korean": "할인",
+          "meaning": "giảm giá",
+          "romanization": "harin",
+          "english": "discount",
+          "example": "회원 쿠폰을 적용하니까 정가보다 20퍼센트나 할인을 받았어요.",
+          "exampleVi": "Áp dụng mã giảm giá thành viên nên tôi được giảm tới 20 phần trăm so với giá gốc."
+        },
+        {
+          "id": "l3-shopping-complaints-09",
+          "korean": "품절",
+          "meaning": "hết hàng",
+          "romanization": "pumjeol",
+          "english": "sold out",
+          "example": "인기가 너무 많아서 한정판 운동화가 출시 10분 만에 품절되었습니다.",
+          "exampleVi": "Vì quá hot nên đôi giày thể thao phiên bản giới hạn đã hết hàng chỉ sau 10 phút mở bán."
+        },
+        {
+          "id": "l3-shopping-complaints-10",
+          "korean": "문의하다",
+          "meaning": "hỏi thông tin, liên hệ thắc mắc",
+          "romanization": "munuihada",
+          "english": "to inquire",
+          "example": "배송이 너무 지연되어서 판매자에게 직접 전화로 문의했습니다.",
+          "exampleVi": "Hàng giao bị chậm quá nên tôi đã gọi điện trực tiếp hỏi người bán."
+        },
+        {
+          "id": "l3-shopping-complaints-11",
+          "korean": "취소하다",
+          "meaning": "hủy bỏ (đơn hàng, đặt chỗ)",
+          "romanization": "chwisohada",
+          "english": "to cancel",
+          "example": "주소를 잘못 입력해서 급하게 주문을 취소하고 다시 결제했어요.",
+          "exampleVi": "Vì nhập sai địa chỉ nên tôi vội hủy đơn hàng và thanh toán lại."
+        },
+        {
+          "id": "l3-shopping-complaints-12",
+          "korean": "결제하다",
+          "meaning": "thanh toán",
+          "romanization": "gyeoljehada",
+          "english": "to make a payment",
+          "example": "요즘은 지갑 대신 스마트폰 간편 결제로 계산하는 사람이 많습니다.",
+          "exampleVi": "Ngày nay nhiều người thanh toán nhanh bằng điện thoại thay vì dùng ví tiền."
+        },
+        {
+          "id": "l3-shopping-complaints-13",
+          "korean": "후기",
+          "meaning": "đánh giá, nhận xét (sau khi mua/dùng)",
+          "romanization": "hugi",
+          "english": "customer review",
+          "example": "인터넷으로 물건을 사기 전에 다른 구매자들의 후기를 꼼꼼히 읽어 봅니다.",
+          "exampleVi": "Trước khi mua đồ trên mạng, tôi luôn đọc kỹ đánh giá của những người mua trước."
+        }
+      ]
+    },
+    {
+      "id": "u3-fitness-prevention",
+      "title": "Thể chất & Phòng bệnh",
+      "words": [
+        {
+          "id": "l3-fitness-prevention-01",
+          "korean": "체력",
+          "meaning": "thể lực",
+          "romanization": "cheryeok",
+          "english": "physical stamina",
+          "example": "조금만 걸어도 숨이 차서 요즘 기초 체력을 기르려고 운동을 시작했어요.",
+          "exampleVi": "Đi bộ một chút đã thở dốc nên dạo này tôi bắt đầu tập thể dục để tăng thể lực nền tảng."
+        },
+        {
+          "id": "l3-fitness-prevention-02",
+          "korean": "면역력",
+          "meaning": "sức đề kháng, khả năng miễn dịch",
+          "romanization": "myeonyeongnyeok",
+          "english": "immunity",
+          "example": "충분히 자고 잘 먹어야 환절기에 면역력이 떨어지지 않습니다.",
+          "exampleVi": "Phải ngủ đủ giấc và ăn uống đầy đủ thì sức đề kháng mới không giảm vào lúc giao mùa."
+        },
+        {
+          "id": "l3-fitness-prevention-03",
+          "korean": "스트레칭",
+          "meaning": "bài tập giãn cơ",
+          "romanization": "seuteureching",
+          "english": "stretching",
+          "example": "오래 앉아 일한 뒤에는 목과 어깨 스트레칭으로 뭉친 근육을 풀어 줍니다.",
+          "exampleVi": "Sau khi ngồi làm việc lâu, tôi giãn cơ cổ và vai để thả lỏng cơ bị căng cứng."
+        },
+        {
+          "id": "l3-fitness-prevention-04",
+          "korean": "유산소운동",
+          "meaning": "bài tập cardio (hiếu khí)",
+          "romanization": "yusansoundong",
+          "english": "aerobic exercise",
+          "example": "체지방을 줄이기 위해 매일 저녁 40분씩 달리기 같은 유산소운동을 해요.",
+          "exampleVi": "Để giảm mỡ cơ thể, mỗi tối tôi tập cardio như chạy bộ 40 phút."
+        },
+        {
+          "id": "l3-fitness-prevention-05",
+          "korean": "근력",
+          "meaning": "sức mạnh cơ bắp",
+          "romanization": "geullyeok",
+          "english": "muscle strength",
+          "example": "나이가 들수록 관절을 보호하기 위해 하체 근력을 키우는 것이 좋습니다.",
+          "exampleVi": "Càng lớn tuổi càng nên tăng cường cơ bắp thân dưới để bảo vệ khớp."
+        },
+        {
+          "id": "l3-fitness-prevention-06",
+          "korean": "예방접종",
+          "meaning": "tiêm phòng, tiêm vắc-xin",
+          "romanization": "yebangjeopjong",
+          "english": "vaccination",
+          "example": "겨울이 오기 전에 가족 모두 병원에서 독감 예방접종을 맞았습니다.",
+          "exampleVi": "Trước khi mùa đông tới, cả nhà tôi đã đi tiêm phòng cúm ở bệnh viện."
+        },
+        {
+          "id": "l3-fitness-prevention-07",
+          "korean": "건강검진",
+          "meaning": "khám sức khỏe định kỳ",
+          "romanization": "geonganggeomjin",
+          "english": "medical checkup",
+          "example": "질병을 초기에 발견하려면 1년에 한 번씩 정기 건강검진을 받는 게 좋아요.",
+          "exampleVi": "Để phát hiện bệnh sớm, nên đi khám sức khỏe định kỳ mỗi năm một lần."
+        },
+        {
+          "id": "l3-fitness-prevention-08",
+          "korean": "증상",
+          "meaning": "triệu chứng",
+          "romanization": "jeungsang",
+          "english": "symptom",
+          "example": "기침과 콧물 같은 감기 증상이 사흘째 계속되어 병원에 갔습니다.",
+          "exampleVi": "Triệu chứng cảm cúm như ho và sổ mũi kéo dài ba ngày liền nên tôi đã đi khám."
+        },
+        {
+          "id": "l3-fitness-prevention-09",
+          "korean": "처방전",
+          "meaning": "đơn thuốc (của bác sĩ)",
+          "romanization": "cheobangjeon",
+          "english": "medical prescription",
+          "example": "의사에게 받은 처방전을 약국에 내고 3일 치 약을 지어 왔어요.",
+          "exampleVi": "Tôi đưa đơn thuốc bác sĩ kê cho hiệu thuốc và lấy thuốc uống trong 3 ngày."
+        },
+        {
+          "id": "l3-fitness-prevention-10",
+          "korean": "복용하다",
+          "meaning": "uống thuốc (dùng thuốc)",
+          "romanization": "bogyonghada",
+          "english": "to take medicine",
+          "example": "이 약은 식후 30분에 따뜻한 물과 함께 복용하셔야 합니다.",
+          "exampleVi": "Thuốc này bạn cần uống cùng nước ấm sau bữa ăn 30 phút."
+        },
+        {
+          "id": "l3-fitness-prevention-11",
+          "korean": "치료하다",
+          "meaning": "điều trị, chữa bệnh",
+          "romanization": "chiryohada",
+          "english": "to treat an illness",
+          "example": "충치는 방치하면 더 심해지므로 빨리 치과에 가서 치료해야 합니다.",
+          "exampleVi": "Sâu răng để lâu sẽ nặng hơn nên cần sớm đến nha khoa điều trị."
+        },
+        {
+          "id": "l3-fitness-prevention-12",
+          "korean": "회복하다",
+          "meaning": "hồi phục",
+          "romanization": "hoebokada",
+          "english": "to recover",
+          "example": "며칠 동안 푹 쉬면서 약을 먹었더니 건강이 완전히 회복되었어요.",
+          "exampleVi": "Nghỉ ngơi trọn vẹn mấy ngày kết hợp uống thuốc nên sức khỏe tôi đã hồi phục hoàn toàn."
+        },
+        {
+          "id": "l3-fitness-prevention-13",
+          "korean": "수면",
+          "meaning": "giấc ngủ",
+          "romanization": "sumyeon",
+          "english": "sleep",
+          "example": "수면이 부족하면 낮 동안 집중력이 떨어지고 쉽게 피곤해집니다.",
+          "exampleVi": "Nếu thiếu ngủ thì ban ngày sẽ giảm tập trung và dễ cảm thấy mệt mỏi."
+        }
+      ]
+    },
+    {
+      "id": "u3-intermediate-adverbs",
+      "title": "Biểu đạt & Phó từ trung cấp",
+      "words": [
+        {
+          "id": "l3-intermediate-adverbs-01",
+          "korean": "어차피",
+          "meaning": "dù sao thì, đằng nào cũng",
+          "romanization": "eochapi",
+          "english": "anyway or after all",
+          "example": "어차피 해야 할 일이라면 미루지 말고 지금 당장 끝내는 게 나아요.",
+          "exampleVi": "Đằng nào cũng là việc phải làm thì đừng trì hoãn, làm xong ngay bây giờ vẫn hơn."
+        },
+        {
+          "id": "l3-intermediate-adverbs-02",
+          "korean": "도저히",
+          "meaning": "dù thế nào cũng không thể, hoàn toàn không thể",
+          "romanization": "dojeohi",
+          "english": "by no means or utterly",
+          "example": "문제가 너무 복잡해서 혼자 힘으로는 도저히 풀 수 없었습니다.",
+          "exampleVi": "Bài toán phức tạp quá nên một mình tôi hoàn toàn không thể giải nổi."
+        },
+        {
+          "id": "l3-intermediate-adverbs-03",
+          "korean": "차라리",
+          "meaning": "thà rằng, chi bằng",
+          "romanization": "charari",
+          "english": "rather",
+          "example": "이렇게 차가 막힐 줄 알았으면 차라리 지하철을 탈 걸 그랬어요.",
+          "exampleVi": "Biết kẹt xe thế này thì thà đi tàu điện ngầm còn hơn."
+        },
+        {
+          "id": "l3-intermediate-adverbs-04",
+          "korean": "오히려",
+          "meaning": "ngược lại, trái lại",
+          "romanization": "ohiryeo",
+          "english": "on the contrary",
+          "example": "도와주려고 한 행동이 오히려 상대방에게 부담을 주게 되었습니다.",
+          "exampleVi": "Hành động định giúp đỡ lại ngược lại gây áp lực cho đối phương."
+        },
+        {
+          "id": "l3-intermediate-adverbs-05",
+          "korean": "겨우",
+          "meaning": "chỉ mới, vất vả lắm mới",
+          "romanization": "gyeou",
+          "english": "barely or narrowly",
+          "example": "늦잠을 자서 전력으로 달린 끝에 겨우 첫차를 탈 수 있었어요.",
+          "exampleVi": "Vì ngủ quên nên tôi chạy hết tốc lực mới vất vả bắt kịp chuyến xe đầu tiên."
+        },
+        {
+          "id": "l3-intermediate-adverbs-06",
+          "korean": "막상",
+          "meaning": "thực tế khi đối mặt thì",
+          "romanization": "maksang",
+          "english": "when it actually comes to it",
+          "example": "발표 전에는 많이 떨렸는데 막상 무대에 올라가니 차분해졌습니다.",
+          "exampleVi": "Trước khi thuyết trình thì run lắm, nhưng lúc thực sự bước lên sân khấu lại thấy bình tĩnh."
+        },
+        {
+          "id": "l3-intermediate-adverbs-07",
+          "korean": "워낙",
+          "meaning": "vốn dĩ rất, quá đỗi",
+          "romanization": "wonak",
+          "english": "by nature or so very",
+          "example": "그 식당은 워낙 유명해서 평일 점심에도 줄을 서야 먹을 수 있어요.",
+          "exampleVi": "Quán ăn đó vốn quá nổi tiếng nên trưa ngày thường cũng phải xếp hàng mới ăn được."
+        },
+        {
+          "id": "l3-intermediate-adverbs-08",
+          "korean": "일부러",
+          "meaning": "cố tình, cố ý",
+          "romanization": "ilbureo",
+          "english": "on purpose",
+          "example": "친구를 깜짝 놀라게 해 주려고 일부러 도착 시간을 말하지 않았습니다.",
+          "exampleVi": "Để tạo bất ngờ cho bạn, tôi đã cố tình không nói giờ đến."
+        },
+        {
+          "id": "l3-intermediate-adverbs-09",
+          "korean": "갑자기",
+          "meaning": "đột nhiên, bất ngờ",
+          "romanization": "gapjagi",
+          "english": "suddenly",
+          "example": "맑던 하늘에서 갑자기 소나기가 쏟아져서 옷이 다 젖었어요.",
+          "exampleVi": "Trời đang quang đãng bỗng đổ cơn mưa rào khiến quần áo tôi ướt sũng."
+        },
+        {
+          "id": "l3-intermediate-adverbs-10",
+          "korean": "반드시",
+          "meaning": "nhất định, chắc chắn phải",
+          "romanization": "bandeusi",
+          "english": "surely or without fail",
+          "example": "실험실에 들어가기 전에는 반드시 보호 장비를 착용해야 합니다.",
+          "exampleVi": "Trước khi vào phòng thí nghiệm nhất định phải đeo trang bị bảo hộ."
+        },
+        {
+          "id": "l3-intermediate-adverbs-11",
+          "korean": "설마",
+          "meaning": "chẳng lẽ, không đời nào",
+          "romanization": "seolma",
+          "english": "surely not",
+          "example": "설마 오늘이 시험 날짜인 줄도 모르고 온 건 아니겠지?",
+          "exampleVi": "Chẳng lẽ cậu đến mà không biết hôm nay là ngày thi sao?"
+        },
+        {
+          "id": "l3-intermediate-adverbs-12",
+          "korean": "비로소",
+          "meaning": "mãi đến lúc đó mới, cuối cùng mới",
+          "romanization": "biroso",
+          "english": "only then or for the first time",
+          "example": "직접 부모가 되어 보고 나서야 어머니의 마음을 비로소 이해하게 되었어요.",
+          "exampleVi": "Mãi đến khi tự mình làm cha mẹ, tôi mới thực sự thấu hiểu tấm lòng của mẹ."
+        },
+        {
+          "id": "l3-intermediate-adverbs-13",
+          "korean": "꾸준히",
+          "meaning": "kiên trì, đều đặn",
+          "romanization": "kkujunhi",
+          "english": "steadily or consistently",
+          "example": "하루에 열 단어씩 꾸준히 외우면 1년 뒤에 실력이 크게 늘어 있을 거예요.",
+          "exampleVi": "Nếu kiên trì học đều đặn mười từ mỗi ngày thì sau một năm trình độ sẽ tiến bộ vượt bậc."
+        }
+      ]
+    }
+  ]
+}

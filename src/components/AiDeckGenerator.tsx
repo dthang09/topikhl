@@ -12,11 +12,13 @@ import { db } from '@/lib/db';
 import { localDate } from '@/lib/srs';
 import type { Deck, ReadingResult } from '@/lib/types';
 
-const LEVEL_OPTIONS: { value: 1 | 2 | 3 | 4; label: string }[] = [
+const LEVEL_OPTIONS: { value: 1 | 2 | 3 | 4 | 5 | 6; label: string }[] = [
   { value: 1, label: 'TOPIK 1 (Sơ cấp 1)' },
   { value: 2, label: 'TOPIK 2 (Sơ cấp 2)' },
   { value: 3, label: 'TOPIK 3 (Trung cấp 1)' },
   { value: 4, label: 'TOPIK 4 (Trung cấp 2)' },
+  { value: 5, label: 'TOPIK 5 (Cao cấp 1)' },
+  { value: 6, label: 'TOPIK 6 (Cao cấp 2)' },
 ];
 
 const COUNT_OPTIONS = [8, 12, 15, 20] as const;
@@ -28,7 +30,7 @@ export function AiDeckGenerator({
   onDeckCreated: (deck: Deck, reading?: ReadingResult | null) => void;
   compact?: boolean;
 }) {
-  const [level, setLevel] = useState<1 | 2 | 3 | 4>(1);
+  const [level, setLevel] = useState<1 | 2 | 3 | 4 | 5 | 6>(1);
   const [count, setCount] = useState<number>(12);
   const [topic, setTopic] = useState('');
   const [avoidLearned, setAvoidLearned] = useState(true);
@@ -170,7 +172,7 @@ export function AiDeckGenerator({
             value={level}
             disabled={loading}
             onChange={(e) =>
-              setLevel(Number(e.target.value) as 1 | 2 | 3 | 4)
+              setLevel(Number(e.target.value) as 1 | 2 | 3 | 4 | 5 | 6)
             }
             className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-900 outline-none focus:border-indigo-500 disabled:opacity-60 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
           >

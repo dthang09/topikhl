@@ -23,7 +23,12 @@ export async function POST(req: Request): Promise<Response> {
       throw new AiError(400, 'bad_request');
     }
 
-    if (level !== 1 && level !== 2 && level !== 3 && level !== 4) {
+    if (
+      typeof level !== 'number' ||
+      !Number.isInteger(level) ||
+      level < 1 ||
+      level > 6
+    ) {
       throw new AiError(400, 'bad_request');
     }
 
@@ -35,7 +40,7 @@ export async function POST(req: Request): Promise<Response> {
       cleaned.push(w.trim());
     }
 
-    const result = await generateReading(cleaned, level);
+    const result = await generateReading(cleaned, level as 1 | 2 | 3 | 4 | 5 | 6);
     return Response.json(result);
   } catch (e) {
     return toResponse(e);

@@ -1,0 +1,2958 @@
+{
+  "level": 5,
+  "kind": "vocab",
+  "units": [
+    {
+      "id": "u5-macroeconomics",
+      "title": "Kinh tế vĩ mô & Thị trường",
+      "words": [
+        {
+          "id": "l5-macroeconomics-01",
+          "korean": "경기 침체",
+          "meaning": "suy thoái kinh tế",
+          "romanization": "gyeonggi chimche",
+          "english": "economic recession",
+          "example": "장기적인 경기 침체로 인해 중소기업의 폐업이 잇따르고 있다.",
+          "exampleVi": "Do suy thoái kinh tế kéo dài, các doanh nghiệp vừa và nhỏ liên tiếp đóng cửa."
+        },
+        {
+          "id": "l5-macroeconomics-02",
+          "korean": "인플레이션",
+          "meaning": "lạm phát",
+          "romanization": "inpeulleisyeon",
+          "english": "inflation",
+          "example": "급격한 인플레이션은 서민 가계의 실질 소득을 크게 감소시킨다.",
+          "exampleVi": "Lạm phát tăng nhanh làm giảm mạnh thu nhập thực tế của các hộ gia đình bình dân."
+        },
+        {
+          "id": "l5-macroeconomics-03",
+          "korean": "통화 정책",
+          "meaning": "chính sách tiền tệ",
+          "romanization": "tonghwa jeongchaek",
+          "english": "monetary policy",
+          "example": "중앙은행은 물가 안정을 위해 긴축적인 통화 정책을 유지하기로 결정했다.",
+          "exampleVi": "Ngân hàng trung ương quyết định duy trì chính sách tiền tệ thắt chặt nhằm ổn định giá cả."
+        },
+        {
+          "id": "l5-macroeconomics-04",
+          "korean": "재정 적자",
+          "meaning": "thâm hụt ngân sách",
+          "romanization": "jaejeong jeokja",
+          "english": "fiscal deficit",
+          "example": "확장 재정이 지속되면서 국가의 재정 적자 규모가 사상 최대치를 기록했다.",
+          "exampleVi": "Khi chính sách tài khóa mở rộng kéo dài, quy mô thâm hụt ngân sách quốc gia đạt mức cao kỷ lục."
+        },
+        {
+          "id": "l5-macroeconomics-05",
+          "korean": "기준 금리",
+          "meaning": "lãi suất cơ bản",
+          "romanization": "gijun geumni",
+          "english": "benchmark interest rate",
+          "example": "기준 금리 인상 여파로 시중 은행의 대출 이자 부담이 가중되었다.",
+          "exampleVi": "Do tác động của việc tăng lãi suất cơ bản, gánh nặng lãi vay tại các ngân hàng thương mại gia tăng."
+        },
+        {
+          "id": "l5-macroeconomics-06",
+          "korean": "소비 심리",
+          "meaning": "tâm lý tiêu dùng",
+          "romanization": "sobi simni",
+          "english": "consumer sentiment",
+          "example": "고물가와 고금리가 겹치면서 위축된 소비 심리가 좀처럼 회복되지 않고 있다.",
+          "exampleVi": "Giá cả cao và lãi suất cao chồng chất khiến tâm lý tiêu dùng bị thu hẹp mãi không phục hồi."
+        },
+        {
+          "id": "l5-macroeconomics-07",
+          "korean": "수급 불균형",
+          "meaning": "mất cân đối cung cầu",
+          "romanization": "sugeup bulgyunhyeong",
+          "english": "supply-demand imbalance",
+          "example": "핵심 원자재의 수급 불균형으로 제조업 전반의 생산 차질이 빚어졌다.",
+          "exampleVi": "Do mất cân đối cung cầu nguyên liệu cốt lõi, toàn ngành sản xuất gặp gián đoạn."
+        },
+        {
+          "id": "l5-macroeconomics-08",
+          "korean": "유동성",
+          "meaning": "tính thanh khoản",
+          "romanization": "yudongseong",
+          "english": "liquidity",
+          "example": "시중에 풀린 과잉 유동성이 부동산과 주식 시장으로 대거 유입되었다.",
+          "exampleVi": "Lượng thanh khoản dư thừa trên thị trường đã đổ ồ ạt vào thị trường bất động sản và chứng khoán."
+        },
+        {
+          "id": "l5-macroeconomics-09",
+          "korean": "환율 변동",
+          "meaning": "biến động tỷ giá hối đoái",
+          "romanization": "hwanyul byeondong",
+          "english": "exchange rate fluctuation",
+          "example": "수출 의존도가 높은 기업들은 급격한 환율 변동에 따른 위험을 대비해야 한다.",
+          "exampleVi": "Các doanh nghiệp phụ thuộc nhiều vào xuất khẩu phải chuẩn bị trước rủi ro do biến động tỷ giá đột ngột."
+        },
+        {
+          "id": "l5-macroeconomics-10",
+          "korean": "내수 시장",
+          "meaning": "thị trường nội địa",
+          "romanization": "naesu sijang",
+          "english": "domestic market",
+          "example": "정부는 침체된 내수 시장을 활성화하기 위해 다양한 소비 진작책을 내놓았다.",
+          "exampleVi": "Chính phủ đã đưa ra nhiều biện pháp kích cầu tiêu dùng nhằm vực dậy thị trường nội địa trầm lắng."
+        },
+        {
+          "id": "l5-macroeconomics-11",
+          "korean": "양극화",
+          "meaning": "sự phân hóa giàu nghèo / phân cực",
+          "romanization": "yanggeukhwa",
+          "english": "polarization",
+          "example": "자산 가격 상승으로 인해 계층 간 소득 양극화가 더욱 심화되는 추세다.",
+          "exampleVi": "Do giá tài sản tăng, sự phân hóa thu nhập giữa các tầng lớp có xu hướng ngày càng sâu sắc."
+        },
+        {
+          "id": "l5-macroeconomics-12",
+          "korean": "물가 상승률",
+          "meaning": "tỷ lệ tăng giá tiêu dùng",
+          "romanization": "mulga sangseungnyul",
+          "english": "inflation rate",
+          "example": "올해 소비자 물가 상승률이 목표치를 웃돌면서 경제 전반에 비상이 걸렸다.",
+          "exampleVi": "Tỷ lệ tăng giá tiêu dùng năm nay vượt mức mục tiêu khiến toàn bộ nền kinh tế rơi vào tình trạng báo động."
+        },
+        {
+          "id": "l5-macroeconomics-13",
+          "korean": "경제 성장률",
+          "meaning": "tốc độ tăng trưởng kinh tế",
+          "romanization": "gyeongje seongjangnyul",
+          "english": "economic growth rate",
+          "example": "국제통화기금은 올해 세계 경제 성장률 전망치를 하향 조정했다.",
+          "exampleVi": "Quỹ Tiền tệ Quốc tế đã điều chỉnh hạ mức dự báo tốc độ tăng trưởng kinh tế toàn cầu năm nay."
+        }
+      ]
+    },
+    {
+      "id": "u5-public-policy",
+      "title": "Chính sách công & Hành chính",
+      "words": [
+        {
+          "id": "l5-public-policy-01",
+          "korean": "행정 절차",
+          "meaning": "thủ tục hành chính",
+          "romanization": "haengjeong jeolcha",
+          "english": "administrative procedure",
+          "example": "복잡한 행정 절차를 간소화하여 시민들의 불편을 줄이는 것이 시급하다.",
+          "exampleVi": "Cần gấp rút đơn giản hóa các thủ tục hành chính phức tạp để giảm bớt bất tiện cho người dân."
+        },
+        {
+          "id": "l5-public-policy-02",
+          "korean": "공공 복지",
+          "meaning": "phúc lợi công cộng",
+          "romanization": "gonggong bokji",
+          "english": "public welfare",
+          "example": "취약 계층의 기본적인 삶을 보장하기 위해 공공 복지 예산을 대폭 확충했다.",
+          "exampleVi": "Ngân sách phúc lợi công cộng được mở rộng đáng kể nhằm đảm bảo cuộc sống cơ bản cho nhóm yếu thế."
+        },
+        {
+          "id": "l5-public-policy-03",
+          "korean": "규제 완화",
+          "meaning": "nới lỏng quy định",
+          "romanization": "gyuje wanhwa",
+          "english": "deregulation",
+          "example": "신산업 육성을 위한 과감한 규제 완화가 기업의 투자 확대로 이어졌다.",
+          "exampleVi": "Việc mạnh dạn nới lỏng quy định để nuôi dưỡng ngành công nghiệp mới đã dẫn đến mở rộng đầu tư doanh nghiệp."
+        },
+        {
+          "id": "l5-public-policy-04",
+          "korean": "예산 편성",
+          "meaning": "lập dự toán ngân sách",
+          "romanization": "yesan pyeonseong",
+          "english": "budgeting",
+          "example": "정부는 내년도 예산 편성 과정에서 불필요한 지출을 철저히 삭감했다.",
+          "exampleVi": "Trong quá trình lập dự toán ngân sách năm tới, chính phủ đã cắt giảm triệt để các khoản chi không cần thiết."
+        },
+        {
+          "id": "l5-public-policy-05",
+          "korean": "정책 실효성",
+          "meaning": "tính hiệu lực thực tế của chính sách",
+          "romanization": "jeongchaek silhyoseong",
+          "english": "policy effectiveness",
+          "example": "현장의 목소리를 반영하지 않은 대책은 정책 실효성을 거두기 어렵다.",
+          "exampleVi": "Những biện pháp không phản ánh tiếng nói từ thực tế khó đạt được hiệu quả chính sách."
+        },
+        {
+          "id": "l5-public-policy-06",
+          "korean": "공익성",
+          "meaning": "tính lợi ích công cộng",
+          "romanization": "gongikseong",
+          "english": "public interest",
+          "example": "공기업은 수익성뿐만 아니라 사회 전체를 위한 공익성도 함께 추구해야 한다.",
+          "exampleVi": "Doanh nghiệp nhà nước không chỉ theo đuổi lợi nhuận mà còn phải hướng tới lợi ích công cộng cho toàn xã hội."
+        },
+        {
+          "id": "l5-public-policy-07",
+          "korean": "민원 처리",
+          "meaning": "xử lý khiếu nại / kiến nghị dân sự",
+          "romanization": "minwon cheori",
+          "english": "handling civil petitions",
+          "example": "온라인 통합 시스템 도입 이후 민원 처리 속도가 눈에 띄게 빨라졌다.",
+          "exampleVi": "Sau khi áp dụng hệ thống tích hợp trực tuyến, tốc độ xử lý kiến nghị dân sự nhanh lên rõ rệt."
+        },
+        {
+          "id": "l5-public-policy-08",
+          "korean": "지방 자치",
+          "meaning": "tự quản địa phương",
+          "romanization": "jibang jachi",
+          "english": "local autonomy",
+          "example": "진정한 지방 자치를 실현하려면 중앙 정부의 권한과 재원을 지방에 이양해야 한다.",
+          "exampleVi": "Để thực hiện tự quản địa phương thực chất, cần chuyển giao quyền hạn và nguồn lực tài chính từ trung ương cho địa phương."
+        },
+        {
+          "id": "l5-public-policy-09",
+          "korean": "제도 개선",
+          "meaning": "cải thiện thể chế",
+          "romanization": "jedo gaeseon",
+          "english": "institutional reform",
+          "example": "반복되는 안전사고를 예방하기 위해서는 근본적인 제도 개선이 선행되어야 한다.",
+          "exampleVi": "Để phòng ngừa các tai nạn an toàn lặp lại, cải thiện thể chế tận gốc phải được thực hiện trước."
+        },
+        {
+          "id": "l5-public-policy-10",
+          "korean": "복지 사각지대",
+          "meaning": "điểm mù phúc lợi",
+          "romanization": "bokji sagakjidae",
+          "english": "welfare blind spot",
+          "example": "지자체는 복지 사각지대에 놓인 위기 가구를 발굴하기 위해 전수 조사를 실시했다.",
+          "exampleVi": "Chính quyền địa phương đã tổng điều tra để phát hiện các hộ gia đình khủng hoảng nằm trong điểm mù phúc lợi."
+        },
+        {
+          "id": "l5-public-policy-11",
+          "korean": "보조금",
+          "meaning": "tiền trợ cấp / trợ giá",
+          "romanization": "bojogeum",
+          "english": "subsidy",
+          "example": "친환경 차량 보급을 확대하기 위해 구매자에게 일정액의 보조금을 지급하고 있다.",
+          "exampleVi": "Để mở rộng phổ cập xe thân thiện môi trường, người mua được cấp một khoản tiền trợ cấp nhất định."
+        },
+        {
+          "id": "l5-public-policy-12",
+          "korean": "행정 처분",
+          "meaning": "xử phạt hành chính",
+          "romanization": "haengjeong cheobun",
+          "english": "administrative disposition",
+          "example": "환경 기준을 위반한 공장에는 영업 정지라는 강력한 행정 처분이 내려졌다.",
+          "exampleVi": "Nhà máy vi phạm tiêu chuẩn môi trường đã phải nhận quyết định xử phạt hành chính nghiêm khắc là đình chỉ hoạt động."
+        },
+        {
+          "id": "l5-public-policy-13",
+          "korean": "사회 안전망",
+          "meaning": "mạng lưới an sinh xã hội",
+          "romanization": "sahoe anjeonmang",
+          "english": "social safety net",
+          "example": "고용 불안이 커지는 시대일수록 촘촘한 사회 안전망 구축이 필수적이다.",
+          "exampleVi": "Trong thời đại bất ổn việc làm ngày càng tăng, việc xây dựng mạng lưới an sinh xã hội chặt chẽ là thiết yếu."
+        }
+      ]
+    },
+    {
+      "id": "u5-law-justice",
+      "title": "Luật pháp & Tư pháp",
+      "words": [
+        {
+          "id": "l5-law-justice-01",
+          "korean": "입법",
+          "meaning": "lập pháp",
+          "romanization": "ippeop",
+          "english": "legislation",
+          "example": "국회는 인공지능 기술의 오남용을 막기 위한 관련 입법 논의에 착수했다.",
+          "exampleVi": "Quốc hội đã bắt đầu thảo luận lập pháp liên quan nhằm ngăn chặn việc lạm dụng công nghệ AI."
+        },
+        {
+          "id": "l5-law-justice-02",
+          "korean": "사법부",
+          "meaning": "cơ quan tư pháp",
+          "romanization": "sabeopbu",
+          "english": "judiciary",
+          "example": "사법부의 독립성은 법치주의 국가에서 공정한 재판을 보장하는 핵심 원칙이다.",
+          "exampleVi": "Tính độc lập của cơ quan tư pháp là nguyên tắc cốt lõi đảm bảo xét xử công bằng trong nhà nước pháp quyền."
+        },
+        {
+          "id": "l5-law-justice-03",
+          "korean": "헌법",
+          "meaning": "hiến pháp",
+          "romanization": "heonbeop",
+          "english": "constitution",
+          "example": "헌법은 국민의 기본권과 국가 통치 구조의 근간을 규정하는 최고 법규이다.",
+          "exampleVi": "Hiến pháp là đạo luật tối cao quy định quyền cơ bản của công dân và nền tảng cơ cấu quản trị nhà nước."
+        },
+        {
+          "id": "l5-law-justice-04",
+          "korean": "위헌",
+          "meaning": "vi hiến",
+          "romanization": "wiheon",
+          "english": "unconstitutionality",
+          "example": "헌법재판소는 표현의 자유를 과도하게 제한한 해당 조항에 대해 위헌 결정을 내렸다.",
+          "exampleVi": "Tòa án Hiến pháp đã ra phán quyết vi hiến đối với điều khoản hạn chế quá mức quyền tự do ngôn luận đó."
+        },
+        {
+          "id": "l5-law-justice-05",
+          "korean": "판결",
+          "meaning": "phán quyết / bản án",
+          "romanization": "pangyeol",
+          "english": "verdict / ruling",
+          "example": "대법원의 최종 판결이 나오자 오랜 기간 이어져 온 법적 분쟁이 마침내 종결되었다.",
+          "exampleVi": "Khi phán quyết cuối cùng của Tòa án Tối cao được đưa ra, tranh chấp pháp lý kéo dài cuối cùng đã kết thúc."
+        },
+        {
+          "id": "l5-law-justice-06",
+          "korean": "항소",
+          "meaning": "kháng cáo",
+          "romanization": "hangso",
+          "english": "appeal",
+          "example": "1심 결과에 불복한 피고인 측은 즉각 고등법원에 항소할 뜻을 밝혔다.",
+          "exampleVi": "Không phục kết quả sơ thẩm, phía bị cáo lập tức bày tỏ ý định kháng cáo lên tòa phúc thẩm."
+        },
+        {
+          "id": "l5-law-justice-07",
+          "korean": "기소",
+          "meaning": "khởi tố / truy tố",
+          "romanization": "giso",
+          "english": "indictment",
+          "example": "검찰은 수개월간의 수사를 마치고 주요 혐의자들을 횡령 혐의로 기소했다.",
+          "exampleVi": "Sau nhiều tháng điều tra, viện kiểm sát đã truy tố các nghi phạm chính về tội tham ô."
+        },
+        {
+          "id": "l5-law-justice-08",
+          "korean": "형량",
+          "meaning": "mức án",
+          "romanization": "hyeongnyang",
+          "english": "sentence length",
+          "example": "재판부는 범행의 중대성과 피해 회복 여부를 종합적으로 고려해 형량을 결정했다.",
+          "exampleVi": "Hội đồng xét xử đã cân nhắc tổng hợp mức độ nghiêm trọng của hành vi phạm tội và khả năng khắc phục thiệt hại để quyết định mức án."
+        },
+        {
+          "id": "l5-law-justice-09",
+          "korean": "법적 효력",
+          "meaning": "hiệu lực pháp lý",
+          "romanization": "beopjeok hyoryeok",
+          "english": "legal effect",
+          "example": "양측의 서명이 누락된 계약서는 분쟁 발생 시 법적 효력을 인정받기 어렵다.",
+          "exampleVi": "Hợp đồng thiếu chữ ký của hai bên khó được công nhận hiệu lực pháp lý khi phát sinh tranh chấp."
+        },
+        {
+          "id": "l5-law-justice-10",
+          "korean": "권리 침해",
+          "meaning": "xâm phạm quyền lợi",
+          "romanization": "gwolli chimhae",
+          "english": "infringement of rights",
+          "example": "저작권자의 허락 없이 창작물을 무단 배포하는 행위는 명백한 권리 침해에 해당한다.",
+          "exampleVi": "Hành vi phát tán trái phép tác phẩm sáng tạo không có sự cho phép của chủ sở hữu bản quyền là hành vi xâm phạm quyền lợi rõ ràng."
+        },
+        {
+          "id": "l5-law-justice-11",
+          "korean": "손해 배상",
+          "meaning": "bồi thường thiệt hại",
+          "romanization": "sonhae baesang",
+          "english": "compensation for damages",
+          "example": "피해자들은 제품 결함으로 인한 정신적·물질적 피해에 대해 손해 배상을 청구했다.",
+          "exampleVi": "Các nạn nhân đã yêu cầu bồi thường thiệt hại về tinh thần và vật chất do lỗi sản phẩm gây ra."
+        },
+        {
+          "id": "l5-law-justice-12",
+          "korean": "무죄 추정",
+          "meaning": "suy đoán vô tội",
+          "romanization": "mujoe chujeong",
+          "english": "presumption of innocence",
+          "example": "확정 판결이 나기 전까지는 피의자를 죄인으로 단정해서는 안 된다는 것이 무죄 추정의 원칙이다.",
+          "exampleVi": "Nguyên tắc suy đoán vô tội là không được kết luận nghi phạm có tội cho đến khi có bản án có hiệu lực."
+        },
+        {
+          "id": "l5-law-justice-13",
+          "korean": "집행 유예",
+          "meaning": "án treo",
+          "romanization": "jiphaeng yuye",
+          "english": "suspended sentence",
+          "example": "초범이고 깊이 반성하고 있다는 점이 참작되어 징역 1년에 집행 유예 2년이 선고되었다.",
+          "exampleVi": "Xét thấy phạm tội lần đầu và thành khẩn hối lỗi, bị cáo bị tuyên 1 năm tù nhưng cho hưởng 2 năm án treo."
+        }
+      ]
+    },
+    {
+      "id": "u5-politics-democracy",
+      "title": "Chính trị & Dân chủ",
+      "words": [
+        {
+          "id": "l5-politics-democracy-01",
+          "korean": "주권",
+          "meaning": "chủ quyền",
+          "romanization": "jugwon",
+          "english": "sovereignty",
+          "example": "대한민국의 주권은 국민에게 있고 모든 권력은 국민으로부터 나온다는 조항이 헌법에 명시되어 있다.",
+          "exampleVi": "Hiến pháp quy định rõ chủ quyền của Hàn Quốc thuộc về nhân dân và mọi quyền lực đều bắt nguồn từ nhân dân."
+        },
+        {
+          "id": "l5-politics-democracy-02",
+          "korean": "대의 민주주의",
+          "meaning": "dân chủ đại diện",
+          "romanization": "daeui minjujuui",
+          "english": "representative democracy",
+          "example": "현대 국가에서는 국민이 대표자를 선출해 국정을 위임하는 대의 민주주의가 보편적이다.",
+          "exampleVi": "Ở các quốc gia hiện đại, nền dân chủ đại diện nơi người dân bầu ra người đại diện để ủy thác quốc sự là phổ biến."
+        },
+        {
+          "id": "l5-politics-democracy-03",
+          "korean": "삼권 분립",
+          "meaning": "tam quyền phân lập",
+          "romanization": "samgwon bullip",
+          "english": "separation of powers",
+          "example": "입법·행정·사법의 삼권 분립은 특정 기관의 독재를 견제하기 위한 민주적 장치이다.",
+          "exampleVi": "Tam quyền phân lập giữa lập pháp, hành pháp và tư pháp là cơ chế dân chủ nhằm kiềm chế sự độc tài của một cơ quan cụ thể."
+        },
+        {
+          "id": "l5-politics-democracy-04",
+          "korean": "여야",
+          "meaning": "đảng cầm quyền và đảng đối lập",
+          "romanization": "yeoya",
+          "english": "ruling and opposition parties",
+          "example": "여야는 민생 법안 처리를 둘러싸고 치열한 공방 끝에 극적으로 합의안을 도출했다.",
+          "exampleVi": "Đảng cầm quyền và đảng đối lập sau cuộc tranh luận gay gắt quanh dự luật dân sinh đã đạt thỏa thuận đầy kịch tính."
+        },
+        {
+          "id": "l5-politics-democracy-05",
+          "korean": "정권 교체",
+          "meaning": "thay đổi chính quyền",
+          "romanization": "jeonggwon gyoche",
+          "english": "change of administration",
+          "example": "평화적인 정권 교체는 그 나라의 민주주의가 얼마나 성숙했는지를 보여주는 척도다.",
+          "exampleVi": "Chuyển giao chính quyền trong hòa bình là thước đo cho thấy mức độ trưởng thành của nền dân chủ quốc gia đó."
+        },
+        {
+          "id": "l5-politics-democracy-06",
+          "korean": "공약",
+          "meaning": "cam kết tranh cử",
+          "romanization": "gongyak",
+          "english": "campaign pledge",
+          "example": "유권자들은 후보들이 내세운 공약의 실현 가능성과 재원 조달 방안을 꼼꼼히 따져 보아야 한다.",
+          "exampleVi": "Cử tri cần xem xét kỹ lưỡng tính khả thi và phương án huy động nguồn lực cho các cam kết tranh cử của ứng viên."
+        },
+        {
+          "id": "l5-politics-democracy-07",
+          "korean": "국정 감사",
+          "meaning": "thanh tra / giám sát quốc chính",
+          "romanization": "gukjeong gamsa",
+          "english": "parliamentary audit",
+          "example": "매년 가을 열리는 국정 감사를 통해 국회는 행정부의 정책 집행 실태를 점검한다.",
+          "exampleVi": "Thông qua kỳ giám sát quốc chính diễn ra vào mùa thu hằng năm, Quốc hội kiểm tra tình hình thực thi chính sách của chính phủ."
+        },
+        {
+          "id": "l5-politics-democracy-08",
+          "korean": "의결권",
+          "meaning": "quyền biểu quyết",
+          "romanization": "uigyeolgwon",
+          "english": "voting right",
+          "example": "위원회 구성원 전원이 참석한 가운데 주요 안건에 대한 의결권이 행사되었다.",
+          "exampleVi": "Với sự có mặt của toàn bộ thành viên ủy ban, quyền biểu quyết đối với các nghị sự trọng tâm đã được thực thi."
+        },
+        {
+          "id": "l5-politics-democracy-09",
+          "korean": "정치적 중립",
+          "meaning": "tính trung lập chính trị",
+          "romanization": "jeongchijeok jungnip",
+          "english": "political neutrality",
+          "example": "공무원은 직무를 수행함에 있어 어떠한 정파에도 치우치지 않는 정치적 중립을 지켜야 한다.",
+          "exampleVi": "Khi thi hành công vụ, công chức phải giữ vững tính trung lập chính trị, không thiên vị bất kỳ phe phái nào."
+        },
+        {
+          "id": "l5-politics-democracy-10",
+          "korean": "시민 참여",
+          "meaning": "sự tham gia của công dân",
+          "romanization": "simin chamyeo",
+          "english": "civic participation",
+          "example": "정책 결정 과정에서 시민 참여가 확대될수록 행정에 대한 사회적 신뢰가 높아진다.",
+          "exampleVi": "Sự tham gia của công dân trong quá trình hoạch định chính sách càng mở rộng thì niềm tin xã hội vào bộ máy hành chính càng cao."
+        },
+        {
+          "id": "l5-politics-democracy-11",
+          "korean": "지지율",
+          "meaning": "tỷ lệ ủng hộ",
+          "romanization": "jijiyul",
+          "english": "approval rating",
+          "example": "경제 지표 악화와 잇따른 인사 논란으로 정부의 국정 지지율이 하락세를 보였다.",
+          "exampleVi": "Do các chỉ số kinh tế xấu đi và tranh cãi nhân sự liên tiếp, tỷ lệ ủng hộ điều hành quốc chính của chính phủ có xu hướng giảm."
+        },
+        {
+          "id": "l5-politics-democracy-12",
+          "korean": "정당성",
+          "meaning": "tính chính danh / hợp lý",
+          "romanization": "jeongdangseong",
+          "english": "legitimacy",
+          "example": "절차적 투명성이 결여된 결정은 아무리 의도가 좋더라도 정치적 정당성을 얻기 힘들다.",
+          "exampleVi": "Một quyết định thiếu minh bạch về quy trình dù ý định tốt đến đâu cũng khó có được tính chính danh chính trị."
+        },
+        {
+          "id": "l5-politics-democracy-13",
+          "korean": "권력 남용",
+          "meaning": "lạm dụng quyền lực",
+          "romanization": "gwollyeok namyong",
+          "english": "abuse of power",
+          "example": "권력 남용을 방지하기 위해 내부 고발자를 보호하는 법적 장치가 강화되고 있다.",
+          "exampleVi": "Để ngăn chặn lạm dụng quyền lực, các cơ chế pháp lý bảo vệ người tố giác nội bộ đang được tăng cường."
+        }
+      ]
+    },
+    {
+      "id": "u5-diplomacy",
+      "title": "Ngoại giao & Quan hệ quốc tế",
+      "words": [
+        {
+          "id": "l5-diplomacy-01",
+          "korean": "외교 관계",
+          "meaning": "quan hệ ngoại giao",
+          "romanization": "oegyo gwangye",
+          "english": "diplomatic relations",
+          "example": "양국은 수교 30주년을 맞아 경제와 문화 전반으로 외교 관계를 격상하기로 했다.",
+          "exampleVi": "Nhân kỷ niệm 30 năm thiết lập quan hệ ngoại giao, hai nước nhất trí nâng tầm quan hệ trên toàn diện kinh tế và văn hóa."
+        },
+        {
+          "id": "l5-diplomacy-02",
+          "korean": "조약",
+          "meaning": "hiệp ước / điều ước",
+          "romanization": "joyak",
+          "english": "treaty",
+          "example": "국제 사회는 기후 변화에 공동 대응하기 위해 구속력 있는 새로운 조약을 체결했다.",
+          "exampleVi": "Cộng đồng quốc tế đã ký kết một hiệp ước mới có tính ràng buộc nhằm cùng ứng phó với biến đổi khí hậu."
+        },
+        {
+          "id": "l5-diplomacy-03",
+          "korean": "다자주의",
+          "meaning": "chủ nghĩa đa phương",
+          "romanization": "dajajuui",
+          "english": "multilateralism",
+          "example": "자국 우선주의가 확산되는 가운데 국제 협력을 중시하는 다자주의가 시험대에 올랐다.",
+          "exampleVi": "Giữa lúc chủ nghĩa dân tộc vị kỷ lan rộng, chủ nghĩa đa phương đề cao hợp tác quốc tế đang đứng trước thử thách."
+        },
+        {
+          "id": "l5-diplomacy-04",
+          "korean": "정상 회담",
+          "meaning": "hội nghị thượng đỉnh",
+          "romanization": "jeongsang hoedam",
+          "english": "summit meeting",
+          "example": "양국 지도자는 이번 정상 회담에서 역내 안보 협력과 공급망 안정 방안을 집중 논의했다.",
+          "exampleVi": "Tại hội nghị thượng đỉnh lần này, lãnh đạo hai nước tập trung thảo luận hợp tác an ninh khu vực và giải pháp ổn định chuỗi cung ứng."
+        },
+        {
+          "id": "l5-diplomacy-05",
+          "korean": "주권 침해",
+          "meaning": "xâm phạm chủ quyền",
+          "romanization": "jugwon chimhae",
+          "english": "violation of sovereignty",
+          "example": "타국의 내정에 무단으로 개입하는 행위는 국제법상 명백한 주권 침해로 간주된다.",
+          "exampleVi": "Hành vi tự ý can thiệp vào công việc nội bộ của nước khác bị coi là xâm phạm chủ quyền rõ ràng theo luật quốc tế."
+        },
+        {
+          "id": "l5-diplomacy-06",
+          "korean": "경제 제재",
+          "meaning": "trừng phạt kinh tế",
+          "romanization": "gyeongje jejae",
+          "english": "economic sanctions",
+          "example": "국제 기구의 강력한 경제 제재가 이어지면서 해당 국가의 대외 교역이 사실상 마비되었다.",
+          "exampleVi": "Khi các lệnh trừng phạt kinh tế mạnh mẽ của tổ chức quốc tế kéo dài, ngoại thương của quốc gia đó gần như tê liệt."
+        },
+        {
+          "id": "l5-diplomacy-07",
+          "korean": "영토 분쟁",
+          "meaning": "tranh chấp lãnh thổ",
+          "romanization": "yeongto bunjaeng",
+          "english": "territorial dispute",
+          "example": "해양 자원이 풍부한 도서 지역을 둘러싼 인접국 간의 영토 분쟁이 좀처럼 가라앉지 않고 있다.",
+          "exampleVi": "Tranh chấp lãnh thổ giữa các nước láng giềng quanh vùng đảo giàu tài nguyên biển vẫn chưa có dấu hiệu hạ nhiệt."
+        },
+        {
+          "id": "l5-diplomacy-08",
+          "korean": "상호 호혜",
+          "meaning": "cùng có lợi / tương hỗ",
+          "romanization": "sangho hohye",
+          "english": "mutual benefit / reciprocity",
+          "example": "두 나라는 일방적 양보가 아닌 상호 호혜의 원칙에 입각해 자유무역협정을 개정했다.",
+          "exampleVi": "Hai nước đã sửa đổi hiệp định thương mại tự do dựa trên nguyên tắc cùng có lợi chứ không phải nhượng bộ đơn phương."
+        },
+        {
+          "id": "l5-diplomacy-09",
+          "korean": "비핵화",
+          "meaning": "phi hạt nhân hóa",
+          "romanization": "bihaekhwa",
+          "english": "denuclearization",
+          "example": "한반도의 항구적 평화를 정착시키기 위해 완전한 비핵화를 향한 외교적 노력이 계속되고 있다.",
+          "exampleVi": "Các nỗ lực ngoại giao hướng tới phi hạt nhân hóa hoàn toàn vẫn đang tiếp diễn để thiết lập hòa bình lâu dài trên bán đảo Triều Tiên."
+        },
+        {
+          "id": "l5-diplomacy-10",
+          "korean": "국제 협약",
+          "meaning": "công ước quốc tế",
+          "romanization": "gukje hyeobyak",
+          "english": "international convention",
+          "example": "아동 인권 보호에 관한 국제 협약을 비준한 국가는 국내법도 이에 맞게 정비해야 한다.",
+          "exampleVi": "Quốc gia phê chuẩn công ước quốc tế về bảo vệ quyền trẻ em cũng phải hoàn thiện luật nội địa cho phù hợp."
+        },
+        {
+          "id": "l5-diplomacy-11",
+          "korean": "난민 문제",
+          "meaning": "vấn đề người tị nạn",
+          "romanization": "nanmin munje",
+          "english": "refugee issue",
+          "example": "분쟁과 기근으로 급증한 난민 문제는 특정 국가가 단독으로 해결하기 어려운 인도적 과제다.",
+          "exampleVi": "Vấn đề người tị nạn tăng vọt do xung đột và nạn đói là bài toán nhân đạo mà một quốc gia đơn lẻ khó tự giải quyết."
+        },
+        {
+          "id": "l5-diplomacy-12",
+          "korean": "외교적 마찰",
+          "meaning": "căng thẳng / xích mích ngoại giao",
+          "romanization": "oegyojeok machal",
+          "english": "diplomatic friction",
+          "example": "역사 인식의 차이로 촉발된 외교적 마찰이 양국 간 문화 교류 중단으로까지 번졌다.",
+          "exampleVi": "Xích mích ngoại giao bắt nguồn từ khác biệt nhận thức lịch sử đã lan sang việc gián đoạn giao lưu văn hóa giữa hai nước."
+        },
+        {
+          "id": "l5-diplomacy-13",
+          "korean": "동맹국",
+          "meaning": "nước đồng minh",
+          "romanization": "dongmaengguk",
+          "english": "allied nation",
+          "example": "위기 상황에서 동맹국 간의 긴밀한 정보 공유는 공동 방위 태세를 유지하는 데 결정적이다.",
+          "exampleVi": "Trong tình huống khủng hoảng, việc chia sẻ thông tin chặt chẽ giữa các nước đồng minh mang tính quyết định để duy trì thế trận phòng thủ chung."
+        }
+      ]
+    },
+    {
+      "id": "u5-ai-digital",
+      "title": "Công nghệ AI & Chuyển đổi số",
+      "words": [
+        {
+          "id": "l5-ai-digital-01",
+          "korean": "인공 지능",
+          "meaning": "trí tuệ nhân tạo",
+          "romanization": "ingong jineung",
+          "english": "artificial intelligence",
+          "example": "생성형 인공 지능의 비약적인 발전이 의료, 금융, 교육 등 전 산업의 지형을 바꾸고 있다.",
+          "exampleVi": "Sự phát triển vượt bậc của trí tuệ nhân tạo tạo sinh đang thay đổi cục diện mọi ngành từ y tế, tài chính đến giáo dục."
+        },
+        {
+          "id": "l5-ai-digital-02",
+          "korean": "알고리즘",
+          "meaning": "thuật toán",
+          "romanization": "algorijeum",
+          "english": "algorithm",
+          "example": "추천 알고리즘이 이용자의 성향에 맞는 콘텐츠만 노출하면서 확증 편향이 심화된다는 지적이 있다.",
+          "exampleVi": "Có ý kiến chỉ ra rằng thuật toán đề xuất chỉ hiển thị nội dung hợp gu người dùng khiến thiên kiến xác nhận ngày càng nặng hơn."
+        },
+        {
+          "id": "l5-ai-digital-03",
+          "korean": "빅데이터",
+          "meaning": "dữ liệu lớn",
+          "romanization": "bikdeiteo",
+          "english": "big data",
+          "example": "방대한 소비 빅데이터를 분석하면 향후 시장의 수요 변화를 정밀하게 예측할 수 있다.",
+          "exampleVi": "Nếu phân tích lượng dữ liệu lớn tiêu dùng khổng lồ, có thể dự báo chính xác biến động nhu cầu thị trường trong tương lai."
+        },
+        {
+          "id": "l5-ai-digital-04",
+          "korean": "디지털 전환",
+          "meaning": "chuyển đổi số",
+          "romanization": "dijiteol jeonhwan",
+          "english": "digital transformation",
+          "example": "전통 제조 기업들도 경쟁력을 유지하기 위해 생산 공정 전반의 디지털 전환에 속도를 내고 있다.",
+          "exampleVi": "Các doanh nghiệp sản xuất truyền thống cũng đang đẩy nhanh chuyển đổi số toàn bộ quy trình sản xuất để duy trì năng lực cạnh tranh."
+        },
+        {
+          "id": "l5-ai-digital-05",
+          "korean": "자동화",
+          "meaning": "tự động hóa",
+          "romanization": "jadonghwa",
+          "english": "automation",
+          "example": "물류 창고의 자동화가 진전되면서 단순 반복 업무에 종사하던 인력의 재교육이 과제로 떠올랐다.",
+          "exampleVi": "Khi tự động hóa kho vận tiến triển, việc đào tạo lại nhân lực từng làm công việc lặp đi lặp lại đơn giản nổi lên thành bài toán lớn."
+        },
+        {
+          "id": "l5-ai-digital-06",
+          "korean": "클라우드 컴퓨팅",
+          "meaning": "điện toán đám mây",
+          "romanization": "keullaudeu keompyuting",
+          "english": "cloud computing",
+          "example": "클라우드 컴퓨팅을 도입하면 초기 서버 구축 비용을 절감하면서도 유연하게 자원을 확장할 수 있다.",
+          "exampleVi": "Áp dụng điện toán đám mây giúp giảm chi phí đầu tư máy chủ ban đầu đồng thời mở rộng tài nguyên linh hoạt."
+        },
+        {
+          "id": "l5-ai-digital-07",
+          "korean": "사이버 보안",
+          "meaning": "an ninh mạng",
+          "romanization": "saibeo boan",
+          "english": "cybersecurity",
+          "example": "국가 핵심 기반 시설을 노린 해킹 공격이 고도화됨에 따라 사이버 보안 역량 강화가 시급하다.",
+          "exampleVi": "Khi các cuộc tấn công mạng nhắm vào hạ tầng cốt lõi quốc gia ngày càng tinh vi, việc nâng cao năng lực an ninh mạng là cấp bách."
+        },
+        {
+          "id": "l5-ai-digital-08",
+          "korean": "개인 정보 유출",
+          "meaning": "rò rỉ thông tin cá nhân",
+          "romanization": "gaein jeongbo yuchul",
+          "english": "personal data breach",
+          "example": "대규모 개인 정보 유출 사고가 발생한 플랫폼 기업은 이용자들의 거센 비판에 직면했다.",
+          "exampleVi": "Doanh nghiệp nền tảng để xảy ra sự cố rò rỉ thông tin cá nhân quy mô lớn đã đối mặt với làn sóng chỉ trích dữ dội từ người dùng."
+        },
+        {
+          "id": "l5-ai-digital-09",
+          "korean": "딥러닝",
+          "meaning": "học sâu",
+          "romanization": "dimneoning",
+          "english": "deep learning",
+          "example": "딥러닝 기반의 영상 진단 기술은 초기 암 병변을 판독하는 데서 높은 정확도를 입증했다.",
+          "exampleVi": "Công nghệ chẩn đoán hình ảnh dựa trên học sâu đã chứng minh độ chính xác cao trong việc phát hiện tổn thương ung thư giai đoạn sớm."
+        },
+        {
+          "id": "l5-ai-digital-10",
+          "korean": "가상 현실",
+          "meaning": "thực tế ảo",
+          "romanization": "gasang hyeonsil",
+          "english": "virtual reality",
+          "example": "가상 현실 기술은 위험한 산업 현장의 안전 훈련을 실제처럼 체험할 수 있게 해 준다.",
+          "exampleVi": "Công nghệ thực tế ảo cho phép trải nghiệm huấn luyện an toàn tại các công trường nguy hiểm y như thật."
+        },
+        {
+          "id": "l5-ai-digital-11",
+          "korean": "초연결 사회",
+          "meaning": "xã hội siêu kết nối",
+          "romanization": "choyeongyeol sahoe",
+          "english": "hyper-connected society",
+          "example": "사물인터넷이 보편화된 초연결 사회에서는 작은 통신 장애도 막대한 사회적 손실을 초래한다.",
+          "exampleVi": "Trong xã hội siêu kết nối nơi Internet vạn vật phổ biến, một sự cố viễn thông nhỏ cũng gây thiệt hại xã hội to lớn."
+        },
+        {
+          "id": "l5-ai-digital-12",
+          "korean": "데이터 주권",
+          "meaning": "chủ quyền dữ liệu",
+          "romanization": "deiteo jugwon",
+          "english": "data sovereignty",
+          "example": "글로벌 플랫폼의 독점이 심화되면서 자국 내에서 생성된 정보의 데이터 주권을 지키려는 움직임이 활발하다.",
+          "exampleVi": "Khi sự độc quyền của các nền tảng toàn cầu sâu sắc hơn, phong trào bảo vệ chủ quyền dữ liệu tạo ra trong nước diễn ra sôi nổi."
+        },
+        {
+          "id": "l5-ai-digital-13",
+          "korean": "윤리적 쟁점",
+          "meaning": "vấn đề đạo đức gây tranh cãi",
+          "romanization": "yullijeok jaengjeom",
+          "english": "ethical issue",
+          "example": "자율주행차의 사고 책임 소재를 둘러싼 윤리적 쟁점은 기술 상용화에 앞서 반드시 해결되어야 한다.",
+          "exampleVi": "Vấn đề đạo đức gây tranh cãi xoay quanh trách nhiệm khi xe tự lái gặp tai nạn phải được giải quyết trước khi thương mại hóa."
+        }
+      ]
+    },
+    {
+      "id": "u5-biotech",
+      "title": "Sinh học & Công nghệ y sinh",
+      "words": [
+        {
+          "id": "l5-biotech-01",
+          "korean": "유전자 편집",
+          "meaning": "chỉnh sửa gen",
+          "romanization": "yujeonja pyeonjip",
+          "english": "gene editing",
+          "example": "유전자 편집 기술의 발달로 난치성 유전 질환을 근본적으로 치료할 가능성이 열렸다.",
+          "exampleVi": "Nhờ sự phát triển của công nghệ chỉnh sửa gen, khả năng điều trị tận gốc các bệnh di truyền nan y đã mở ra."
+        },
+        {
+          "id": "l5-biotech-02",
+          "korean": "줄기세포",
+          "meaning": "tế bào gốc",
+          "romanization": "julgisepo",
+          "english": "stem cell",
+          "example": "연구팀은 손상된 신경 조직을 복구하기 위해 줄기세포를 활용한 임상 연구를 진행 중이다.",
+          "exampleVi": "Nhóm nghiên cứu đang tiến hành nghiên cứu lâm sàng sử dụng tế bào gốc để phục hồi mô thần kinh bị tổn thương."
+        },
+        {
+          "id": "l5-biotech-03",
+          "korean": "면역 체계",
+          "meaning": "hệ miễn dịch",
+          "romanization": "myeonyeok chegye",
+          "english": "immune system",
+          "example": "만성적인 수면 부족과 스트레스는 인체의 면역 체계를 약화시켜 각종 질병을 유발한다.",
+          "exampleVi": "Thiếu ngủ mãn tính và căng thẳng làm suy yếu hệ miễn dịch cơ thể, gây ra nhiều loại bệnh tật."
+        },
+        {
+          "id": "l5-biotech-04",
+          "korean": "임상 시험",
+          "meaning": "thử nghiệm lâm sàng",
+          "romanization": "imsang siheom",
+          "english": "clinical trial",
+          "example": "신약이 시중에 출시되려면 여러 단계의 엄격한 임상 시험을 거쳐 안전성과 효능을 입증해야 한다.",
+          "exampleVi": "Để thuốc mới được lưu hành trên thị trường, nó phải trải qua nhiều giai đoạn thử nghiệm lâm sàng nghiêm ngặt nhằm chứng minh tính an toàn và hiệu quả."
+        },
+        {
+          "id": "l5-biotech-05",
+          "korean": "백신 개발",
+          "meaning": "phát triển vắc-xin",
+          "romanization": "baeksin gaebal",
+          "english": "vaccine development",
+          "example": "신종 감염병의 대유행에 대비해 신속한 백신 개발 플랫폼을 확보하는 것이 국가적 과제다.",
+          "exampleVi": "Để ứng phó với đại dịch truyền nhiễm mới nổi, việc sở hữu nền tảng phát triển vắc-xin nhanh chóng là nhiệm vụ quốc gia."
+        },
+        {
+          "id": "l5-biotech-06",
+          "korean": "생명 윤리",
+          "meaning": "đạo đức sinh học",
+          "romanization": "saengmyeong yulli",
+          "english": "bioethics",
+          "example": "인간 배아를 대상으로 하는 실험은 과학적 성과에 앞서 생명 윤리 기준을 철저히 준수해야 한다.",
+          "exampleVi": "Các thí nghiệm trên phôi người phải tuân thủ nghiêm ngặt tiêu chuẩn đạo đức sinh học trước khi tính đến thành tựu khoa học."
+        },
+        {
+          "id": "l5-biotech-07",
+          "korean": "유전체",
+          "meaning": "bộ gen",
+          "romanization": "yujeonche",
+          "english": "genome",
+          "example": "개인별 유전체 분석 비용이 낮아지면서 맞춤형 정밀 의료 시대가 본격화되고 있다.",
+          "exampleVi": "Khi chi phí phân tích bộ gen cá nhân giảm xuống, kỷ nguyên y học chính xác cá thể hóa đang thực sự bắt đầu."
+        },
+        {
+          "id": "l5-biotech-08",
+          "korean": "세포 분열",
+          "meaning": "phân bào",
+          "romanization": "sepo bunyeol",
+          "english": "cell division",
+          "example": "정상적인 세포 분열 주기가 통제를 벗어나 비정상적으로 증식할 때 종양이 형성된다.",
+          "exampleVi": "Khi chu kỳ phân bào bình thường mất kiểm soát và tăng sinh bất thường thì khối u sẽ hình thành."
+        },
+        {
+          "id": "l5-biotech-09",
+          "korean": "항생제 내성",
+          "meaning": "kháng kháng sinh",
+          "romanization": "hangsaengje naeseong",
+          "english": "antibiotic resistance",
+          "example": "항생제 오남용으로 인한 항생제 내성균의 출현이 전 세계 보건 당국의 우려를 낳고 있다.",
+          "exampleVi": "Sự xuất hiện của vi khuẩn kháng kháng sinh do lạm dụng thuốc đang gây lo ngại cho cơ quan y tế toàn cầu."
+        },
+        {
+          "id": "l5-biotech-10",
+          "korean": "바이오 의약품",
+          "meaning": "dược phẩm sinh học",
+          "romanization": "baio uiyakpum",
+          "english": "biopharmaceutical",
+          "example": "기존 화학 합성 의약품에 비해 부작용이 적은 바이오 의약품의 시장 비중이 빠르게 커지고 있다.",
+          "exampleVi": "Thị phần dược phẩm sinh học ít tác dụng phụ hơn so với thuốc tổng hợp hóa học truyền thống đang tăng nhanh."
+        },
+        {
+          "id": "l5-biotech-11",
+          "korean": "병원체",
+          "meaning": "mầm bệnh / tác nhân gây bệnh",
+          "romanization": "byeongwonche",
+          "english": "pathogen",
+          "example": "기후 변화로 서식지가 넓어진 매개 곤충들이 새로운 병원체를 전파할 위험이 높아졌다.",
+          "exampleVi": "Các loài côn trùng trung gian mở rộng môi trường sống do biến đổi khí hậu làm tăng nguy cơ lây lan mầm bệnh mới."
+        },
+        {
+          "id": "l5-biotech-12",
+          "korean": "재생 의학",
+          "meaning": "y học tái tạo",
+          "romanization": "jaesaeng uihak",
+          "english": "regenerative medicine",
+          "example": "손상된 장기를 대체하는 재생 의학 분야는 초고령 사회의 핵심 의료 기술로 주목받고 있다.",
+          "exampleVi": "Lĩnh vực y học tái tạo thay thế nội tạng tổn thương đang được chú ý như công nghệ y tế cốt lõi của xã hội siêu già hóa."
+        },
+        {
+          "id": "l5-biotech-13",
+          "korean": "유전적 변이",
+          "meaning": "đột biến di truyền",
+          "romanization": "yujeonjeok byeoni",
+          "english": "genetic mutation",
+          "example": "바이러스는 숙주에 적응하는 과정에서 끊임없이 유전적 변이를 일으켜 전파력을 높인다.",
+          "exampleVi": "Trong quá trình thích nghi với vật chủ, virus liên tục tạo ra đột biến di truyền để tăng khả năng lây lan."
+        }
+      ]
+    },
+    {
+      "id": "u5-sustainability",
+      "title": "Sinh thái & Phát triển bền vững",
+      "words": [
+        {
+          "id": "l5-sustainability-01",
+          "korean": "탄소 중립",
+          "meaning": "trung hòa carbon",
+          "romanization": "tanso jungnip",
+          "english": "carbon neutrality",
+          "example": "2050년 탄소 중립 달성을 위해 산업계 전반의 에너지 구조 개편이 불가피하다.",
+          "exampleVi": "Để đạt mục tiêu trung hòa carbon vào năm 2050, việc tái cơ cấu năng lượng toàn ngành công nghiệp là không thể tránh khỏi."
+        },
+        {
+          "id": "l5-sustainability-02",
+          "korean": "생태계 파괴",
+          "meaning": "phá hủy hệ sinh thái",
+          "romanization": "saengtaegye pagoe",
+          "english": "ecosystem destruction",
+          "example": "무분별한 개발과 산림 벌채가 가져온 생태계 파괴는 결국 인류의 생존을 위협한다.",
+          "exampleVi": "Sự phá hủy hệ sinh thái do khai thác bừa bãi và chặt phá rừng rốt cuộc đe dọa chính sự sinh tồn của nhân loại."
+        },
+        {
+          "id": "l5-sustainability-03",
+          "korean": "기후 위기",
+          "meaning": "khủng hoảng khí hậu",
+          "romanization": "gihu wigi",
+          "english": "climate crisis",
+          "example": "기록적인 폭염과 집중 호우는 기후 위기가 먼 미래가 아닌 당면한 현실임을 경고한다.",
+          "exampleVi": "Những đợt nắng nóng kỷ lục và mưa lớn cục bộ cảnh báo rằng khủng hoảng khí hậu không còn là tương lai xa mà là thực tại trước mắt."
+        },
+        {
+          "id": "l5-sustainability-04",
+          "korean": "신재생 에너지",
+          "meaning": "năng lượng tái tạo",
+          "romanization": "sinjaesaeng eneoji",
+          "english": "renewable energy",
+          "example": "화석 연료 의존도를 줄이고 태양광과 풍력 등 신재생 에너지 비중을 확대해야 한다.",
+          "exampleVi": "Cần giảm phụ thuộc vào nhiên liệu hóa thạch và mở rộng tỷ trọng năng lượng tái tạo như điện mặt trời và điện gió."
+        },
+        {
+          "id": "l5-sustainability-05",
+          "korean": "생물 다양성",
+          "meaning": "đa dạng sinh học",
+          "romanization": "saengmul dayangseong",
+          "english": "biodiversity",
+          "example": "습지는 수많은 동식물의 서식처로서 지구의 생물 다양성을 유지하는 데 핵심적인 역할을 한다.",
+          "exampleVi": "Vùng đất ngập nước là nơi cư trú của vô số động thực vật, đóng vai trò cốt lõi trong việc duy trì đa dạng sinh học toàn cầu."
+        },
+        {
+          "id": "l5-sustainability-06",
+          "korean": "순환 경제",
+          "meaning": "kinh tế tuần hoàn",
+          "romanization": "sunhwan gyeongje",
+          "english": "circular economy",
+          "example": "폐기물을 자원으로 재활용하는 순환 경제 모델로의 전환이 전 세계적인 흐름이다.",
+          "exampleVi": "Chuyển đổi sang mô hình kinh tế tuần hoàn tái chế rác thải thành tài nguyên đang là xu thế toàn cầu."
+        },
+        {
+          "id": "l5-sustainability-07",
+          "korean": "온실가스 감축",
+          "meaning": "cắt giảm khí nhà kính",
+          "romanization": "onsilgaseu gamchuk",
+          "english": "greenhouse gas reduction",
+          "example": "각국은 파리 협정에 따라 구체적인 온실가스 감축 목표를 수립하고 이행해야 한다.",
+          "exampleVi": "Theo Hiệp định Paris, các quốc gia phải thiết lập và thực thi mục tiêu cắt giảm khí nhà kính cụ thể."
+        },
+        {
+          "id": "l5-sustainability-08",
+          "korean": "지속 가능성",
+          "meaning": "tính bền vững",
+          "romanization": "jisok ganeungseong",
+          "english": "sustainability",
+          "example": "미래 세대의 자원을 훼손하지 않는 범위에서 성장하는 것이 진정한 지속 가능성이다.",
+          "exampleVi": "Tăng trưởng trong phạm vi không làm tổn hại tài nguyên của thế hệ tương lai mới là tính bền vững đích thực."
+        },
+        {
+          "id": "l5-sustainability-09",
+          "korean": "미세 플라스틱",
+          "meaning": "vi nhựa",
+          "romanization": "mise peullaseutik",
+          "english": "microplastics",
+          "example": "해양에 축적된 미세 플라스틱이 먹이사슬을 거쳐 인간의 식탁까지 위협하고 있다.",
+          "exampleVi": "Vi nhựa tích tụ trong đại dương đang đi qua chuỗi thức ăn và đe dọa cả bàn ăn của con người."
+        },
+        {
+          "id": "l5-sustainability-10",
+          "korean": "사막화",
+          "meaning": "sa mạc hóa",
+          "romanization": "samakhwa",
+          "english": "desertification",
+          "example": "극심한 가뭄과 과도한 방목으로 초원이 황폐해지면서 사막화 현상이 가속화되고 있다.",
+          "exampleVi": "Do hạn hán khắc nghiệt và chăn thả quá mức khiến thảo nguyên hoang hóa, hiện tượng sa mạc hóa đang tăng tốc."
+        },
+        {
+          "id": "l5-sustainability-11",
+          "korean": "환경 영향 평가",
+          "meaning": "đánh giá tác động môi trường",
+          "romanization": "hwangyeong yeonghyang pyeongga",
+          "english": "environmental impact assessment",
+          "example": "대규모 개발 사업을 착공하기 전에는 반드시 객관적인 환경 영향 평가를 통과해야 한다.",
+          "exampleVi": "Trước khi khởi công các dự án phát triển quy mô lớn, bắt buộc phải vượt qua đánh giá tác động môi trường khách quan."
+        },
+        {
+          "id": "l5-sustainability-12",
+          "korean": "자원 고갈",
+          "meaning": "cạn kiệt tài nguyên",
+          "romanization": "jawon gogal",
+          "english": "resource depletion",
+          "example": "대량 생산과 대량 소비가 지속된다면 머지않아 심각한 자원 고갈 위기에 직면할 것이다.",
+          "exampleVi": "Nếu sản xuất hàng loạt và tiêu thụ hàng loạt tiếp diễn, chẳng bao lâu nữa ta sẽ đối mặt khủng hoảng cạn kiệt tài nguyên nghiêm trọng."
+        },
+        {
+          "id": "l5-sustainability-13",
+          "korean": "친환경 소재",
+          "meaning": "vật liệu thân thiện môi trường",
+          "romanization": "chinhwangyeong sojae",
+          "english": "eco-friendly material",
+          "example": "유통 업계는 일회용 비닐 대신 자연 분해되는 친환경 소재 포장재 도입을 확대하고 있다.",
+          "exampleVi": "Ngành phân phối đang mở rộng sử dụng bao bì từ vật liệu thân thiện môi trường tự phân hủy thay cho túi nilon dùng một lần."
+        }
+      ]
+    },
+    {
+      "id": "u5-sociology-aging",
+      "title": "Xã hội học & Dân số già hoá",
+      "words": [
+        {
+          "id": "l5-sociology-aging-01",
+          "korean": "고령화 사회",
+          "meaning": "xã hội già hóa",
+          "romanization": "goryeonghwa sahoe",
+          "english": "aging society",
+          "example": "평균 수명 연장으로 고령화 사회에 진입하면서 노후 복지 제도의 개편이 시급해졌다.",
+          "exampleVi": "Khi bước vào xã hội già hóa do tuổi thọ trung bình tăng, việc cải tổ chế độ phúc lợi tuổi già trở nên cấp bách."
+        },
+        {
+          "id": "l5-sociology-aging-02",
+          "korean": "저출산",
+          "meaning": "tỷ lệ sinh thấp",
+          "romanization": "jeochulsan",
+          "english": "low birthrate",
+          "example": "주거비 부담과 양육 환경 미비가 맞물리며 심각한 저출산 현상이 고착화되고 있다.",
+          "exampleVi": "Gánh nặng chi phí nhà ở kết hợp với môi trường nuôi dạy con chưa đảm bảo khiến tình trạng tỷ lệ sinh thấp nghiêm trọng ngày càng cố hữu."
+        },
+        {
+          "id": "l5-sociology-aging-03",
+          "korean": "인구 절벽",
+          "meaning": "vực thẳm dân số",
+          "romanization": "ingu jeolbyeok",
+          "english": "demographic cliff",
+          "example": "생산 가능 인구가 급감하는 인구 절벽은 국가의 잠재 성장률을 떨어뜨리는 결정적 요인이다.",
+          "exampleVi": "Vực thẳm dân số khi lực lượng lao động giảm mạnh là yếu tố quyết định làm sụt giảm tốc độ tăng trưởng tiềm năng của quốc gia."
+        },
+        {
+          "id": "l5-sociology-aging-04",
+          "korean": "세대 갈등",
+          "meaning": "xung đột thế hệ",
+          "romanization": "sedae galdeung",
+          "english": "generational conflict",
+          "example": "가치관의 차이와 일자리 경쟁이 겹치면서 기성세대와 청년층 간의 세대 갈등이 깊어지고 있다.",
+          "exampleVi": "Khác biệt về hệ giá trị và cạnh tranh việc làm chồng chất khiến xung đột thế hệ giữa lớp người đi trước và giới trẻ ngày càng sâu sắc."
+        },
+        {
+          "id": "l5-sociology-aging-05",
+          "korean": "노인 빈곤",
+          "meaning": "nghèo đói ở người cao tuổi",
+          "romanization": "noin bingon",
+          "english": "elderly poverty",
+          "example": "은퇴 후 안정적인 소득원이 부족해 노인 빈곤 문제가 심각한 사회 현안으로 대두되었다.",
+          "exampleVi": "Do thiếu nguồn thu nhập ổn định sau khi nghỉ hưu, vấn đề nghèo đói ở người cao tuổi nổi lên thành vấn nạn xã hội nghiêm trọng."
+        },
+        {
+          "id": "l5-sociology-aging-06",
+          "korean": "1인 가구",
+          "meaning": "hộ gia đình độc thân",
+          "romanization": "irin gagu",
+          "english": "single-person household",
+          "example": "비혼과 만혼의 증가로 1인 가구가 전체 가구 형태 중 가장 큰 비중을 차지하게 되었다.",
+          "exampleVi": "Do xu hướng không kết hôn và kết hôn muộn gia tăng, hộ gia đình độc thân đã chiếm tỷ trọng lớn nhất trong các mô hình hộ gia đình."
+        },
+        {
+          "id": "l5-sociology-aging-07",
+          "korean": "부양비",
+          "meaning": "tỷ số phụ thuộc / chi phí phụng dưỡng",
+          "romanization": "buyangbi",
+          "english": "dependency ratio",
+          "example": "노년 부양비가 급격히 상승하면서 미래 세대가 짊어질 세금과 사회 보험료 부담이 커지고 있다.",
+          "exampleVi": "Khi tỷ số phụ thuộc người cao tuổi tăng vọt, gánh nặng thuế và bảo hiểm xã hội mà thế hệ tương lai phải gánh ngày càng lớn."
+        },
+        {
+          "id": "l5-sociology-aging-08",
+          "korean": "사회적 고립",
+          "meaning": "sự cô lập xã hội",
+          "romanization": "sahoejeok gorip",
+          "english": "social isolation",
+          "example": "지역 공동체의 해체로 사회적 고립 상태에 놓인 독거노인과 은둔형 외톨이가 늘고 있다.",
+          "exampleVi": "Do cộng đồng địa phương tan rã, số người già neo đơn và người sống ẩn dật rơi vào tình trạng cô lập xã hội ngày càng tăng."
+        },
+        {
+          "id": "l5-sociology-aging-09",
+          "korean": "계층 이동",
+          "meaning": "dịch chuyển tầng lớp xã hội",
+          "romanization": "gyecheung idong",
+          "english": "social mobility",
+          "example": "노력을 통해 상류층으로 올라갈 수 있는 계층 이동의 사다리가 약화되었다는 비판이 많다.",
+          "exampleVi": "Có nhiều ý kiến phê phán rằng chiếc thang dịch chuyển tầng lớp giúp vươn lên bằng nỗ lực đã bị suy yếu."
+        },
+        {
+          "id": "l5-sociology-aging-10",
+          "korean": "다문화 사회",
+          "meaning": "xã hội đa văn hóa",
+          "romanization": "damunhwa sahoe",
+          "english": "multicultural society",
+          "example": "이주민 유입이 늘면서 상호 존중과 포용을 바탕으로 한 다문화 사회로의 성숙이 요구된다.",
+          "exampleVi": "Khi dòng người nhập cư tăng lên, xã hội cần trưởng thành thành một xã hội đa văn hóa dựa trên sự tôn trọng và bao dung lẫn nhau."
+        },
+        {
+          "id": "l5-sociology-aging-11",
+          "korean": "가족 해체",
+          "meaning": "tan vỡ cấu trúc gia đình",
+          "romanization": "gajok haeche",
+          "english": "family dissolution",
+          "example": "경제적 위기와 개인주의 확산이 맞물리며 전통적인 가족 해체 현상이 가속화되었다.",
+          "exampleVi": "Khủng hoảng kinh tế kết hợp với sự lan rộng của chủ nghĩa cá nhân đã đẩy nhanh hiện tượng tan vỡ gia đình truyền thống."
+        },
+        {
+          "id": "l5-sociology-aging-12",
+          "korean": "연금 고갈",
+          "meaning": "cạn kiệt quỹ lương hưu",
+          "romanization": "yeongeum gogal",
+          "english": "pension fund depletion",
+          "example": "연금 고갈 우려를 해소하기 위해 보험료율 조정과 수급 연령 상향이 논의되고 있다.",
+          "exampleVi": "Để giải tỏa lo ngại cạn kiệt quỹ lương hưu, việc điều chỉnh mức đóng bảo hiểm và nâng độ tuổi hưởng lương hưu đang được thảo luận."
+        },
+        {
+          "id": "l5-sociology-aging-13",
+          "korean": "돌봄 노동",
+          "meaning": "lao động chăm sóc",
+          "romanization": "dolbom nodong",
+          "english": "care labor",
+          "example": "가정 내에서 무급으로 이루어지던 돌봄 노동의 사회적 가치를 정당하게 인정해야 한다는 목소리가 높다.",
+          "exampleVi": "Ngày càng nhiều tiếng nói kêu gọi công nhận xứng đáng giá trị xã hội của lao động chăm sóc vốn thực hiện không công trong gia đình."
+        }
+      ]
+    },
+    {
+      "id": "u5-higher-education",
+      "title": "Giáo dục đại học & Học thuật",
+      "words": [
+        {
+          "id": "l5-higher-education-01",
+          "korean": "학술 연구",
+          "meaning": "nghiên cứu học thuật",
+          "romanization": "haksul yeongu",
+          "english": "academic research",
+          "example": "기초 과학 분야의 학술 연구는 단기적인 성과보다 장기적이고 꾸준한 지원이 중요하다.",
+          "exampleVi": "Nghiên cứu học thuật trong lĩnh vực khoa học cơ bản cần sự hỗ trợ lâu dài, bền bỉ hơn là thành quả ngắn hạn."
+        },
+        {
+          "id": "l5-higher-education-02",
+          "korean": "논문 심사",
+          "meaning": "thẩm định / phản biện luận văn",
+          "romanization": "nonmun simsa",
+          "english": "thesis / paper review",
+          "example": "그 연구 결과는 엄격한 국제 학술지의 논문 심사를 통과하여 학계의 인정을 받았다.",
+          "exampleVi": "Kết quả nghiên cứu đó đã vượt qua vòng thẩm định nghiêm ngặt của tạp chí học thuật quốc tế và được giới học thuật công nhận."
+        },
+        {
+          "id": "l5-higher-education-03",
+          "korean": "학위 과정",
+          "meaning": "chương trình đào tạo lấy bằng",
+          "romanization": "hagwi gwajeong",
+          "english": "degree program",
+          "example": "그는 해외 유수의 대학에서 박사 학위 과정을 마치고 모교의 교수로 임용되었다.",
+          "exampleVi": "Anh ấy hoàn thành chương trình tiến sĩ tại một đại học danh tiếng ở nước ngoài và được bổ nhiệm làm giáo sư tại trường cũ."
+        },
+        {
+          "id": "l5-higher-education-04",
+          "korean": "인문학",
+          "meaning": "khoa học nhân văn",
+          "romanization": "inmunhak",
+          "english": "humanities",
+          "example": "기술 만능주의 시대일수록 인간의 본질을 성찰하는 인문학의 역할이 더욱 강조된다.",
+          "exampleVi": "Trong thời đại đề cao công nghệ, vai trò của khoa học nhân văn giúp suy ngẫm về bản chất con người càng được nhấn mạnh."
+        },
+        {
+          "id": "l5-higher-education-05",
+          "korean": "학제 간 연구",
+          "meaning": "nghiên cứu liên ngành",
+          "romanization": "hakje gan yeongu",
+          "english": "interdisciplinary research",
+          "example": "기후 변화처럼 복합적인 문제를 풀기 위해서는 자연과학과 사회과학의 학제 간 연구가 필수적이다.",
+          "exampleVi": "Để giải quyết các vấn đề phức hợp như biến đổi khí hậu, nghiên cứu liên ngành giữa khoa học tự nhiên và xã hội là thiết yếu."
+        },
+        {
+          "id": "l5-higher-education-06",
+          "korean": "연구 윤리",
+          "meaning": "đạo đức nghiên cứu",
+          "romanization": "yeongu yulli",
+          "english": "research ethics",
+          "example": "실험 데이터를 임의로 조작하는 행위는 학문 공동체의 신뢰를 무너뜨리는 중대한 연구 윤리 위반이다.",
+          "exampleVi": "Hành vi tự ý chỉnh sửa dữ liệu thí nghiệm là vi phạm đạo đức nghiên cứu nghiêm trọng, phá hủy niềm tin của cộng đồng học thuật."
+        },
+        {
+          "id": "l5-higher-education-07",
+          "korean": "표절",
+          "meaning": "đạo văn",
+          "romanization": "pyojeol",
+          "english": "plagiarism",
+          "example": "대학원에서는 타인의 저작물을 출처 없이 인용하는 표절 행위를 엄격히 징계하고 있다.",
+          "exampleVi": "Các trường sau đại học kỷ luật nghiêm khắc hành vi đạo văn, trích dẫn tác phẩm của người khác mà không ghi nguồn."
+        },
+        {
+          "id": "l5-higher-education-08",
+          "korean": "장학 제도",
+          "meaning": "chế độ học bổng",
+          "romanization": "janghak jedo",
+          "english": "scholarship system",
+          "example": "가정 형편이 어려운 우수 인재들이 학업을 이어갈 수 있도록 장학 제도를 대폭 확충했다.",
+          "exampleVi": "Chế độ học bổng được mở rộng đáng kể để các nhân tài có hoàn cảnh khó khăn có thể tiếp tục việc học."
+        },
+        {
+          "id": "l5-higher-education-09",
+          "korean": "평생 교육",
+          "meaning": "giáo dục suốt đời",
+          "romanization": "pyeongsaeng gyoyuk",
+          "english": "lifelong education",
+          "example": "빠르게 변하는 직업 세계에 적응하기 위해 대학들이 성인을 대상으로 한 평생 교육 과정을 확대하고 있다.",
+          "exampleVi": "Để thích ứng với thế giới nghề nghiệp biến đổi nhanh, các trường đại học đang mở rộng khóa giáo dục suốt đời cho người trưởng thành."
+        },
+        {
+          "id": "l5-higher-education-10",
+          "korean": "교육 격차",
+          "meaning": "khoảng cách giáo dục",
+          "romanization": "gyoyuk gyeokcha",
+          "english": "educational gap",
+          "example": "소득 수준과 거주 지역에 따른 교육 격차를 해소하기 위해 공교육의 질을 높여야 한다.",
+          "exampleVi": "Cần nâng cao chất lượng giáo dục công lập để thu hẹp khoảng cách giáo dục theo mức thu nhập và khu vực sinh sống."
+        },
+        {
+          "id": "l5-higher-education-11",
+          "korean": "비판적 문해력",
+          "meaning": "năng lực đọc hiểu phản biện",
+          "romanization": "bipanjeok munhaeryeok",
+          "english": "critical literacy",
+          "example": "정보가 넘쳐나는 시대에 자료의 진위를 가려내는 비판적 문해력이 핵심 역량으로 꼽힌다.",
+          "exampleVi": "Trong thời đại bùng nổ thông tin, năng lực đọc hiểu phản biện để phân biệt thật giả được coi là năng lực cốt lõi."
+        },
+        {
+          "id": "l5-higher-education-12",
+          "korean": "산학 협력",
+          "meaning": "hợp tác doanh nghiệp – nhà trường",
+          "romanization": "sanhak hyeomnyeok",
+          "english": "industry-academia cooperation",
+          "example": "대학의 연구 역량과 기업의 현장 경험을 결합한 산학 협력이 기술 혁신을 이끌고 있다.",
+          "exampleVi": "Hợp tác doanh nghiệp – nhà trường kết hợp năng lực nghiên cứu của đại học và kinh nghiệm thực tế của doanh nghiệp đang dẫn dắt đổi mới công nghệ."
+        },
+        {
+          "id": "l5-higher-education-13",
+          "korean": "학문적 성취",
+          "meaning": "thành tựu học thuật",
+          "romanization": "hangmunjeok seongchwi",
+          "english": "academic achievement",
+          "example": "그는 평생을 한국 고대사 연구에 바쳐 후학들에게 귀감이 되는 탁월한 학문적 성취를 남겼다.",
+          "exampleVi": "Ông đã cống hiến cả đời cho nghiên cứu cổ sử Hàn Quốc, để lại thành tựu học thuật xuất sắc làm tấm gương cho hậu bối."
+        }
+      ]
+    },
+    {
+      "id": "u5-urban-planning",
+      "title": "Kiến trúc & Quy hoạch đô thị",
+      "words": [
+        {
+          "id": "l5-urban-planning-01",
+          "korean": "도시 재생",
+          "meaning": "tái thiết đô thị",
+          "romanization": "dosi jaesaeng",
+          "english": "urban regeneration",
+          "example": "전면 철거 대신 지역의 역사적 특성을 살리는 도시 재생 사업이 전국적으로 확산되고 있다.",
+          "exampleVi": "Thay vì phá dỡ hoàn toàn, các dự án tái thiết đô thị giữ gìn nét đặc trưng lịch sử địa phương đang lan rộng trên toàn quốc."
+        },
+        {
+          "id": "l5-urban-planning-02",
+          "korean": "젠트리피케이션",
+          "meaning": "quá trình chỉnh trang gây tăng giá thuê (gentrification)",
+          "romanization": "jenteuripikeisyeon",
+          "english": "gentrification",
+          "example": "구도심이 명소로 떠오르자 임대료가 치솟아 원주민이 밀려나는 젠트리피케이션이 발생했다.",
+          "exampleVi": "Khi khu phố cổ trở thành điểm hút khách, giá thuê tăng vọt khiến cư dân bản địa bị đẩy đi, gây ra hiện tượng gentrification."
+        },
+        {
+          "id": "l5-urban-planning-03",
+          "korean": "기반 시설",
+          "meaning": "cơ sở hạ tầng",
+          "romanization": "giban siseol",
+          "english": "infrastructure",
+          "example": "신도시 입주가 시작되었으나 도로와 상하수도 같은 필수 기반 시설이 아직 충분히 갖춰지지 않았다.",
+          "exampleVi": "Khu đô thị mới đã bắt đầu đón cư dân nhưng các cơ sở hạ tầng thiết yếu như đường sá, cấp thoát nước vẫn chưa hoàn thiện đủ."
+        },
+        {
+          "id": "l5-urban-planning-04",
+          "korean": "주거 환경",
+          "meaning": "môi trường sống / nhà ở",
+          "romanization": "jugeo hwangyeong",
+          "english": "residential environment",
+          "example": "노후 주택 밀집 지역의 안전을 확보하고 쾌적한 주거 환경을 조성하기 위한 정비 계획이 확정되었다.",
+          "exampleVi": "Kế hoạch chỉnh trang nhằm đảm bảo an toàn và kiến tạo môi trường sống thoáng đãng cho khu nhà cũ đông đúc đã được phê duyệt."
+        },
+        {
+          "id": "l5-urban-planning-05",
+          "korean": "녹지 공간",
+          "meaning": "không gian xanh",
+          "romanization": "nokji gonggan",
+          "english": "green space",
+          "example": "도심 열섬 현상을 완화하고 시민들에게 휴식처를 제공하려면 녹지 공간을 확충해야 한다.",
+          "exampleVi": "Để giảm hiệu ứng đảo nhiệt đô thị và tạo nơi nghỉ ngơi cho người dân, cần mở rộng không gian xanh."
+        },
+        {
+          "id": "l5-urban-planning-06",
+          "korean": "용적률",
+          "meaning": "hệ số sử dụng đất",
+          "romanization": "yongjeongnyul",
+          "english": "floor area ratio",
+          "example": "재건축 사업성을 높이기 위해 역세권 지역의 용적률을 법정 상한선까지 완화하는 방안이 검토 중이다.",
+          "exampleVi": "Phương án nới lỏng hệ số sử dụng đất lên mức trần pháp định ở khu vực gần ga tàu để tăng tính khả thi tái xây dựng đang được xem xét."
+        },
+        {
+          "id": "l5-urban-planning-07",
+          "korean": "스마트 시티",
+          "meaning": "đô thị thông minh",
+          "romanization": "seumateu siti",
+          "english": "smart city",
+          "example": "정보통신기술을 접목해 교통과 에너지를 효율적으로 관리하는 스마트 시티 조성이 추진되고 있다.",
+          "exampleVi": "Việc xây dựng đô thị thông minh tích hợp công nghệ thông tin để quản lý giao thông và năng lượng hiệu quả đang được thúc đẩy."
+        },
+        {
+          "id": "l5-urban-planning-08",
+          "korean": "교통 혼잡",
+          "meaning": "ùn tắc giao thông",
+          "romanization": "gyotong honjap",
+          "english": "traffic congestion",
+          "example": "출퇴근 시간대의 극심한 교통 혼잡을 해소하기 위해 광역 대중교통망을 확충하기로 했다.",
+          "exampleVi": "Để giải quyết tình trạng ùn tắc giao thông nghiêm trọng giờ cao điểm, mạng lưới giao thông công cộng liên vùng sẽ được mở rộng."
+        },
+        {
+          "id": "l5-urban-planning-09",
+          "korean": "슬럼화",
+          "meaning": "sự xuống cấp thành khu ổ chuột",
+          "romanization": "seulleomhwa",
+          "english": "urban decay / slumification",
+          "example": "주요 산업이 쇠퇴하면서 빈집이 늘어난 외곽 지역이 급속도로 슬럼화되고 있다.",
+          "exampleVi": "Khi ngành công nghiệp chính suy thoái, khu vực ngoại ô có nhiều nhà bỏ hoang đang nhanh chóng xuống cấp thành khu ổ chuột."
+        },
+        {
+          "id": "l5-urban-planning-10",
+          "korean": "공공 건축",
+          "meaning": "kiến trúc công cộng",
+          "romanization": "gonggong geonchuk",
+          "english": "public architecture",
+          "example": "도서관과 미술관 같은 공공 건축은 기능성뿐 아니라 도시의 품격을 높이는 예술성도 지녀야 한다.",
+          "exampleVi": "Kiến trúc công cộng như thư viện, bảo tàng không chỉ cần công năng mà còn phải có tính nghệ thuật nâng tầm diện mạo đô thị."
+        },
+        {
+          "id": "l5-urban-planning-11",
+          "korean": "스카이라인",
+          "meaning": "đường chân trời đô thị",
+          "romanization": "seukairain",
+          "english": "skyline",
+          "example": "초고층 빌딩들이 잇따라 들어서면서 강변을 따라 펼쳐진 도시의 스카이라인이 크게 변모했다.",
+          "exampleVi": "Các tòa nhà chọc trời mọc lên liên tiếp khiến đường chân trời đô thị dọc bờ sông thay đổi rõ rệt."
+        },
+        {
+          "id": "l5-urban-planning-12",
+          "korean": "도심 공동화",
+          "meaning": "rỗng hóa khu trung tâm đô thị",
+          "romanization": "dosim gongdonghwa",
+          "english": "urban hollowing-out",
+          "example": "높은 지가로 주거 인구가 외곽으로 빠져나가면서 야간에 인적이 끊기는 도심 공동화가 심화되었다.",
+          "exampleVi": "Giá đất cao khiến cư dân chuyển ra ngoại ô, làm trầm trọng thêm tình trạng rỗng hóa khu trung tâm vắng bóng người về đêm."
+        },
+        {
+          "id": "l5-urban-planning-13",
+          "korean": "무장애 설계",
+          "meaning": "thiết kế không rào cản",
+          "romanization": "mujangae seolgye",
+          "english": "barrier-free design",
+          "example": "장애인과 고령자, 유모차 이용자 모두가 편리하게 이동할 수 있도록 무장애 설계가 의무화되었다.",
+          "exampleVi": "Thiết kế không rào cản đã trở thành bắt buộc để người khuyết tật, người cao tuổi và người đẩy xe nôi đều di chuyển thuận tiện."
+        }
+      ]
+    },
+    {
+      "id": "u5-contemporary-art",
+      "title": "Nghệ thuật đương đại & Phê bình",
+      "words": [
+        {
+          "id": "l5-contemporary-art-01",
+          "korean": "미학적 가치",
+          "meaning": "giá trị thẩm mỹ",
+          "romanization": "mihakjeok gachi",
+          "english": "aesthetic value",
+          "example": "그 작품은 단순한 장식을 넘어 시대의 불안을 담아낸 높은 미학적 가치를 지닌다.",
+          "exampleVi": "Tác phẩm đó vượt lên trên trang trí đơn thuần, mang giá trị thẩm mỹ cao khi chứa đựng nỗi bất an của thời đại."
+        },
+        {
+          "id": "l5-contemporary-art-02",
+          "korean": "추상화",
+          "meaning": "tranh trừu tượng",
+          "romanization": "chusanghwa",
+          "english": "abstract painting",
+          "example": "구체적인 형상을 배제하고 색채와 선만으로 감정을 표현한 그의 추상화는 강렬한 인상을 준다.",
+          "exampleVi": "Bức tranh trừu tượng của ông loại bỏ hình khối cụ thể, chỉ dùng màu sắc và đường nét để biểu đạt cảm xúc, tạo ấn tượng mạnh mẽ."
+        },
+        {
+          "id": "l5-contemporary-art-03",
+          "korean": "설치 미술",
+          "meaning": "nghệ thuật sắp đặt",
+          "romanization": "seolchi misul",
+          "english": "installation art",
+          "example": "전시장 전체를 하나의 공간으로 활용한 설치 미술은 관람객의 직접적인 참여를 유도한다.",
+          "exampleVi": "Nghệ thuật sắp đặt tận dụng toàn bộ phòng triển lãm làm một không gian thống nhất nhằm khơi gợi sự tham gia trực tiếp của người xem."
+        },
+        {
+          "id": "l5-contemporary-art-04",
+          "korean": "예술적 승화",
+          "meaning": "sự thăng hoa nghệ thuật",
+          "romanization": "yesuljeok seunghwa",
+          "english": "artistic sublimation",
+          "example": "작가는 개인적인 상실의 고통을 깊은 울림을 주는 문학 작품으로 예술적 승화를 이루어 냈다.",
+          "exampleVi": "Tác giả đã đạt được sự thăng hoa nghệ thuật khi chuyển hóa nỗi đau mất mát cá nhân thành tác phẩm văn học đầy dư âm."
+        },
+        {
+          "id": "l5-contemporary-art-05",
+          "korean": "전위 예술",
+          "meaning": "nghệ thuật tiên phong (avant-garde)",
+          "romanization": "jeonwi yesul",
+          "english": "avant-garde art",
+          "example": "기존의 관습과 권위에 도전하는 전위 예술은 당대에는 파격적이었으나 훗날 새로운 사조를 열었다.",
+          "exampleVi": "Nghệ thuật tiên phong thách thức lề thói và quyền uy cũ từng bị xem là táo bạo đương thời nhưng sau này đã mở ra trào lưu mới."
+        },
+        {
+          "id": "l5-contemporary-art-06",
+          "korean": "비평",
+          "meaning": "phê bình",
+          "romanization": "bipyeong",
+          "english": "criticism / critique",
+          "example": "날카롭고 공정한 예술 비평은 창작자에게 새로운 시각을 제시하고 대중의 안목을 넓혀 준다.",
+          "exampleVi": "Phê bình nghệ thuật sắc sảo và công tâm mang lại góc nhìn mới cho người sáng tác và mở rộng con mắt thưởng thức của công chúng."
+        },
+        {
+          "id": "l5-contemporary-art-07",
+          "korean": "대중 예술",
+          "meaning": "nghệ thuật đại chúng",
+          "romanization": "daejung yesul",
+          "english": "popular art",
+          "example": "오늘날 순수 예술과 대중 예술의 경계가 허물어지며 다양한 장르 간 협업이 활발하다.",
+          "exampleVi": "Ngày nay ranh giới giữa nghệ thuật hàn lâm và nghệ thuật đại chúng đang mờ dần, kéo theo nhiều sự hợp tác đa thể loại sôi nổi."
+        },
+        {
+          "id": "l5-contemporary-art-08",
+          "korean": "창작 의도",
+          "meaning": "ý đồ sáng tác",
+          "romanization": "changjak uido",
+          "english": "creative intent",
+          "example": "작품의 해석은 작가의 창작 의도에만 국한되지 않고 감상자의 경험에 따라 다채롭게 확장된다.",
+          "exampleVi": "Cách diễn giải tác phẩm không chỉ giới hạn ở ý đồ sáng tác của tác giả mà còn mở rộng đa dạng tùy theo trải nghiệm người thưởng thức."
+        },
+        {
+          "id": "l5-contemporary-art-09",
+          "korean": "상징성",
+          "meaning": "tính biểu tượng",
+          "romanization": "sangjingseong",
+          "english": "symbolism",
+          "example": "작품 속 깨진 거울은 분열된 현대인의 자아를 드러내는 강한 상징성을 띤다.",
+          "exampleVi": "Chiếc gương vỡ trong tác phẩm mang tính biểu tượng mạnh mẽ, phơi bày cái tôi bị phân mảnh của con người hiện đại."
+        },
+        {
+          "id": "l5-contemporary-art-10",
+          "korean": "구도",
+          "meaning": "bố cục",
+          "romanization": "gudo",
+          "english": "composition",
+          "example": "이 사진은 과감한 비대칭 구도와 명암 대비를 통해 피사체의 고독감을 극대화했다.",
+          "exampleVi": "Bức ảnh này đã đẩy cảm giác cô độc của chủ thể lên cực đại thông qua bố cục bất đối xứng táo bạo và tương phản sáng tối."
+        },
+        {
+          "id": "l5-contemporary-art-11",
+          "korean": "모더니즘",
+          "meaning": "chủ nghĩa hiện đại",
+          "romanization": "modeonijeum",
+          "english": "modernism",
+          "example": "20세기 초반 등장한 모더니즘은 전통적인 사실주의에서 벗어나 실험적 형식을 추구했다.",
+          "exampleVi": "Chủ nghĩa hiện đại xuất hiện đầu thế kỷ 20 đã thoát ly khỏi chủ nghĩa hiện thực truyền thống để theo đuổi các hình thức thử nghiệm."
+        },
+        {
+          "id": "l5-contemporary-art-12",
+          "korean": "예술 사조",
+          "meaning": "trào lưu nghệ thuật",
+          "romanization": "yesul sajo",
+          "english": "art movement",
+          "example": "특정 시대의 예술 사조는 당시의 정치적 격변과 철학적 사유를 고스란히 반영한다.",
+          "exampleVi": "Trào lưu nghệ thuật của một thời đại nhất định phản ánh trọn vẹn những biến động chính trị và tư duy triết học lúc bấy giờ."
+        },
+        {
+          "id": "l5-contemporary-art-13",
+          "korean": "표현 기법",
+          "meaning": "kỹ thuật biểu đạt",
+          "romanization": "pyohyeon gibeop",
+          "english": "expressive technique",
+          "example": "전통 수묵화의 필치에 디지털 미디어의 표현 기법을 결합해 독창적인 화풍을 구축했다.",
+          "exampleVi": "Tác giả đã kết hợp nét bút tranh thủy mặc truyền thống với kỹ thuật biểu đạt truyền thông số để tạo dựng phong cách độc đáo."
+        }
+      ]
+    },
+    {
+      "id": "u5-philosophy",
+      "title": "Triết học & Tư duy phản biện",
+      "words": [
+        {
+          "id": "l5-philosophy-01",
+          "korean": "존재론",
+          "meaning": "bản thể luận",
+          "romanization": "jonjaeron",
+          "english": "ontology",
+          "example": "고대 철학자들은 세계의 근원이 무엇인지 탐구하며 존재론의 기초를 다졌다.",
+          "exampleVi": "Các triết gia cổ đại đã đặt nền móng cho bản thể luận khi tìm hiểu nguồn gốc của thế giới là gì."
+        },
+        {
+          "id": "l5-philosophy-02",
+          "korean": "인식론",
+          "meaning": "nhận thức luận",
+          "romanization": "insingnon",
+          "english": "epistemology",
+          "example": "인간이 진리에 도달할 수 있는 한계와 방법을 묻는 학문이 바로 인식론이다.",
+          "exampleVi": "Ngành học đặt câu hỏi về giới hạn và phương pháp để con người chạm tới chân lý chính là nhận thức luận."
+        },
+        {
+          "id": "l5-philosophy-03",
+          "korean": "논리적 오류",
+          "meaning": "ngụy biện / lỗi logic",
+          "romanization": "nollijeok oryu",
+          "english": "logical fallacy",
+          "example": "상대의 인격을 공격해 주장을 무력화하려는 태도는 전형적인 논리적 오류에 해당한다.",
+          "exampleVi": "Thái độ công kích nhân cách đối phương để vô hiệu hóa luận điểm là một lỗi ngụy biện điển hình."
+        },
+        {
+          "id": "l5-philosophy-04",
+          "korean": "귀납법",
+          "meaning": "phương pháp quy nạp",
+          "romanization": "gwinapbeop",
+          "english": "inductive reasoning",
+          "example": "개별적인 관찰 사례를 축적하여 보편적인 법칙을 이끌어 내는 추론 방식을 귀납법이라 한다.",
+          "exampleVi": "Phương pháp suy luận tích lũy các trường hợp quan sát riêng lẻ để rút ra quy luật phổ quát gọi là quy nạp."
+        },
+        {
+          "id": "l5-philosophy-05",
+          "korean": "연역법",
+          "meaning": "phương pháp diễn dịch",
+          "romanization": "yeonyeokbeop",
+          "english": "deductive reasoning",
+          "example": "연역법은 참으로 인정된 일반 원리로부터 구체적인 결론을 논리적으로 도출하는 방식이다.",
+          "exampleVi": "Diễn dịch là phương pháp suy ra kết luận cụ thể một cách logic từ nguyên lý chung đã được thừa nhận là đúng."
+        },
+        {
+          "id": "l5-philosophy-06",
+          "korean": "인과 관계",
+          "meaning": "quan hệ nhân quả",
+          "romanization": "ingwa gwangye",
+          "english": "causal relationship",
+          "example": "두 현상이 동시에 나타난다고 해서 반드시 직접적인 인과 관계가 성립하는 것은 아니다.",
+          "exampleVi": "Hai hiện tượng xuất hiện đồng thời không có nghĩa là giữa chúng nhất định tồn tại quan hệ nhân quả trực tiếp."
+        },
+        {
+          "id": "l5-philosophy-07",
+          "korean": "상대주의",
+          "meaning": "chủ nghĩa tương đối",
+          "romanization": "sangdaejuui",
+          "english": "relativism",
+          "example": "문화 상대주의는 각 사회의 고유한 맥락을 존중하지만 극단으로 치우치면 인권 침해를 묵인할 위험이 있다.",
+          "exampleVi": "Chủ nghĩa tương đối văn hóa tôn trọng bối cảnh riêng của từng xã hội nhưng nếu cực đoan có nguy cơ dung túng cho vi phạm nhân quyền."
+        },
+        {
+          "id": "l5-philosophy-08",
+          "korean": "보편적 가치",
+          "meaning": "giá trị phổ quát",
+          "romanization": "bopyeonjeok gachi",
+          "english": "universal value",
+          "example": "자유와 평등, 인간의 존엄성은 시대와 국경을 초월해 지켜져야 할 보편적 가치다.",
+          "exampleVi": "Tự do, bình đẳng và nhân phẩm là những giá trị phổ quát cần được bảo vệ vượt qua mọi thời đại và biên giới."
+        },
+        {
+          "id": "l5-philosophy-09",
+          "korean": "실존주의",
+          "meaning": "chủ nghĩa hiện sinh",
+          "romanization": "siljonjuui",
+          "english": "existentialism",
+          "example": "실존주의는 인간이 주어진 본질에 따르는 존재가 아니라 주체적 선택으로 스스로를 규정한다고 본다.",
+          "exampleVi": "Chủ nghĩa hiện sinh cho rằng con người không phải thực thể tuân theo bản chất định sẵn mà tự định nghĩa mình qua lựa chọn chủ thể."
+        },
+        {
+          "id": "l5-philosophy-10",
+          "korean": "변증법",
+          "meaning": "phép biện chứng",
+          "romanization": "byeonjeungbeop",
+          "english": "dialectics",
+          "example": "서로 대립하는 두 입장이 충돌하고 지양되며 더 높은 차원의 종합에 이르는 과정을 변증법이라 부른다.",
+          "exampleVi": "Quá trình hai lập trường đối lập va chạm, vượt qua nhau để đạt tới sự tổng hợp ở tầm cao hơn gọi là phép biện chứng."
+        },
+        {
+          "id": "l5-philosophy-11",
+          "korean": "회의주의",
+          "meaning": "chủ nghĩa hoài nghi",
+          "romanization": "hoeuijuui",
+          "english": "skepticism",
+          "example": "건강한 회의주의는 당연시되는 통념에 질문을 던짐으로써 과학적 진보를 이끄는 원동력이 된다.",
+          "exampleVi": "Chủ nghĩa hoài nghi lành mạnh là động lực thúc đẩy tiến bộ khoa học bằng cách đặt câu hỏi cho những định kiến mặc nhiên."
+        },
+        {
+          "id": "l5-philosophy-12",
+          "korean": "윤리적 딜레마",
+          "meaning": "tình thế tiến thoái lưỡng nan về đạo đức",
+          "romanization": "yullijeok dillema",
+          "english": "ethical dilemma",
+          "example": "다수의 이익과 소수의 권리가 충돌하는 상황은 정책 결정자에게 깊은 윤리적 딜레마를 안겨 준다.",
+          "exampleVi": "Tình huống lợi ích số đông xung đột với quyền lợi số ít đặt người hoạch định chính sách vào thế lưỡng nan đạo đức sâu sắc."
+        },
+        {
+          "id": "l5-philosophy-13",
+          "korean": "사유",
+          "meaning": "tư duy / suy tưởng sâu sắc",
+          "romanization": "sayu",
+          "english": "contemplation / philosophical thought",
+          "example": "속도와 효율만 중시하는 일상에서 잠시 멈춰 서서 깊은 사유의 시간을 갖는 것이 필요하다.",
+          "exampleVi": "Giữa nhịp sống chỉ coi trọng tốc độ và hiệu suất, ta cần tạm dừng lại để dành thời gian cho sự suy tưởng sâu sắc."
+        }
+      ]
+    },
+    {
+      "id": "u5-social-psychology",
+      "title": "Tâm lý xã hội & Hành vi",
+      "words": [
+        {
+          "id": "l5-social-psychology-01",
+          "korean": "집단 사고",
+          "meaning": "tư duy bầy đàn / tư duy nhóm",
+          "romanization": "jipdan sago",
+          "english": "groupthink",
+          "example": "조직 내 이견을 허용하지 않는 경직된 분위기는 합리적 판단을 마비시키는 집단 사고를 낳는다.",
+          "exampleVi": "Bầu không khí cứng nhắc không chấp nhận ý kiến trái chiều trong tổ chức sẽ sinh ra tư duy nhóm làm tê liệt phán đoán hợp lý."
+        },
+        {
+          "id": "l5-social-psychology-02",
+          "korean": "동조 현상",
+          "meaning": "hiện tượng a dua / đồng thuận theo số đông",
+          "romanization": "dongjo hyeonsang",
+          "english": "conformity",
+          "example": "개인의 소신과 다르더라도 다수의 의견에 무비판적으로 따르는 동조 현상이 실험에서 확인되었다.",
+          "exampleVi": "Thí nghiệm đã xác nhận hiện tượng đồng thuận không phản biện theo số đông dù khác với chính kiến cá nhân."
+        },
+        {
+          "id": "l5-social-psychology-03",
+          "korean": "인지 부조화",
+          "meaning": "bất hòa nhận thức",
+          "romanization": "inji bujohwa",
+          "english": "cognitive dissonance",
+          "example": "자신의 신념과 모순되는 행동을 했을 때 겪는 불편함을 해소하기 위해 사람은 인지 부조화를 합리화한다.",
+          "exampleVi": "Để giải tỏa sự khó chịu khi hành động mâu thuẫn với niềm tin, con người thường hợp lý hóa sự bất hòa nhận thức."
+        },
+        {
+          "id": "l5-social-psychology-04",
+          "korean": "확증 편향",
+          "meaning": "thiên kiến xác nhận",
+          "romanization": "hwakjeung pyeonhyang",
+          "english": "confirmation bias",
+          "example": "자신의 기존 믿음에 부합하는 정보만 선택적으로 수용하는 확증 편향은 객관적 판단을 흐린다.",
+          "exampleVi": "Thiên kiến xác nhận chỉ tiếp nhận có chọn lọc thông tin phù hợp với niềm tin sẵn có làm lu mờ phán đoán khách quan."
+        },
+        {
+          "id": "l5-social-psychology-05",
+          "korean": "방관자 효과",
+          "meaning": "hiệu ứng người ngoài cuộc",
+          "romanization": "banggwanja hyogwa",
+          "english": "bystander effect",
+          "example": "위급한 현장에 목격자가 많을수록 책임감이 분산되어 아무도 돕지 않는 방관자 효과가 나타난다.",
+          "exampleVi": "Hiệu ứng người ngoài cuộc xảy ra khi càng có nhiều người chứng kiến tình huống khẩn cấp thì trách nhiệm càng bị phân tán và không ai giúp đỡ."
+        },
+        {
+          "id": "l5-social-psychology-06",
+          "korean": "낙인 효과",
+          "meaning": "hiệu ứng dán nhãn",
+          "romanization": "nagin hyogwa",
+          "english": "labeling effect",
+          "example": "청소년에게 한 번 부정적인 꼬리표를 붙이면 실제로 그 모습대로 변해 가는 낙인 효과가 우려된다.",
+          "exampleVi": "Nếu một lần gắn mác tiêu cực cho thanh thiếu niên, đáng lo ngại là hiệu ứng dán nhãn sẽ khiến các em thực sự biến đổi theo hướng đó."
+        },
+        {
+          "id": "l5-social-psychology-07",
+          "korean": "무의식",
+          "meaning": "vô thức",
+          "romanization": "muuisik",
+          "english": "unconscious mind",
+          "example": "정신분석학에서는 어린 시절의 억압된 기억이 무의식에 남아 성인기의 행동에 영향을 미친다고 본다.",
+          "exampleVi": "Phân tâm học cho rằng những ký ức bị kìm nén thời thơ ấu lưu lại trong vô thức và tác động đến hành vi khi trưởng thành."
+        },
+        {
+          "id": "l5-social-psychology-08",
+          "korean": "자아 존중감",
+          "meaning": "lòng tự trọng / giá trị bản thân",
+          "romanization": "jaa jonjunggam",
+          "english": "self-esteem",
+          "example": "타인의 평가에 과도하게 흔들리지 않는 건강한 자아 존중감은 위기 극복의 밑거름이 된다.",
+          "exampleVi": "Lòng tự trọng lành mạnh không bị lung lay quá mức trước đánh giá của người khác là nền tảng giúp vượt qua khủng hoảng."
+        },
+        {
+          "id": "l5-social-psychology-09",
+          "korean": "심리적 방어기제",
+          "meaning": "cơ chế phòng vệ tâm lý",
+          "romanization": "simnijeok bangeogije",
+          "english": "psychological defense mechanism",
+          "example": "극심한 좌절감을 겪을 때 현실을 부정하는 것은 자아를 보호하려는 심리적 방어기제의 일종이다.",
+          "exampleVi": "Phủ nhận thực tại khi gặp thất bại nặng nề là một dạng cơ chế phòng vệ tâm lý nhằm bảo vệ cái tôi."
+        },
+        {
+          "id": "l5-social-psychology-10",
+          "korean": "공감 능력",
+          "meaning": "năng lực thấu cảm",
+          "romanization": "gonggam neungnyeok",
+          "english": "empathy",
+          "example": "타인의 고통을 자신의 일처럼 이해하는 공감 능력은 갈등이 잦은 현대 사회에서 더욱 절실하다.",
+          "exampleVi": "Năng lực thấu cảm, hiểu nỗi đau của người khác như chính mình, càng trở nên cấp thiết trong xã hội hiện đại nhiều xung đột."
+        },
+        {
+          "id": "l5-social-psychology-11",
+          "korean": "정서적 소진",
+          "meaning": "kiệt quệ cảm xúc (burnout)",
+          "romanization": "jeongseojeok sojin",
+          "english": "emotional exhaustion",
+          "example": "과도한 감정 노동에 장기간 노출된 상담원들 사이에서 정서적 소진 증후군이 빈번히 보고된다.",
+          "exampleVi": "Hội chứng kiệt quệ cảm xúc thường xuyên được ghi nhận ở các nhân viên tư vấn phải chịu áp lực lao động cảm xúc kéo dài."
+        },
+        {
+          "id": "l5-social-psychology-12",
+          "korean": "편견",
+          "meaning": "định kiến",
+          "romanization": "pyeongyeon",
+          "english": "prejudice",
+          "example": "특정 집단에 대한 뿌리 깊은 편견은 직접적인 소통과 교류의 기회가 늘어날 때 비로소 완화된다.",
+          "exampleVi": "Định kiến ăn sâu về một nhóm người cụ thể chỉ thực sự dịu đi khi cơ hội giao tiếp và trao đổi trực tiếp tăng lên."
+        },
+        {
+          "id": "l5-social-psychology-13",
+          "korean": "행동 경제학",
+          "meaning": "kinh tế học hành vi",
+          "romanization": "haengdong gyeongjehak",
+          "english": "behavioral economics",
+          "example": "행동 경제학은 인간이 항상 합리적으로만 선택하지 않으며 심리적 요인에 크게 좌우됨을 밝혔다.",
+          "exampleVi": "Kinh tế học hành vi đã chỉ ra rằng con người không phải lúc nào cũng lựa chọn hợp lý mà chịu chi phối mạnh bởi yếu tố tâm lý."
+        }
+      ]
+    },
+    {
+      "id": "u5-media-public-opinion",
+      "title": "Truyền thông đại chúng & Dư luận",
+      "words": [
+        {
+          "id": "l5-media-public-opinion-01",
+          "korean": "여론 형성",
+          "meaning": "hình thành dư luận",
+          "romanization": "yeoron hyeongseong",
+          "english": "public opinion formation",
+          "example": "소셜 미디어가 대중화되면서 전통 언론이 독점하던 여론 형성의 주도권이 크게 분산되었다.",
+          "exampleVi": "Khi mạng xã hội phổ biến, quyền dẫn dắt hình thành dư luận vốn do báo chí truyền thống độc chiếm đã bị phân tán mạnh."
+        },
+        {
+          "id": "l5-media-public-opinion-02",
+          "korean": "가짜 뉴스",
+          "meaning": "tin giả",
+          "romanization": "gajja nyuseu",
+          "english": "fake news",
+          "example": "선거철마다 기승을 부리는 가짜 뉴스는 유권자의 판단을 왜곡하고 사회적 불신을 조장한다.",
+          "exampleVi": "Tin giả hoành hành mỗi mùa bầu cử làm méo mó phán đoán của cử tri và kích động sự ngờ vực trong xã hội."
+        },
+        {
+          "id": "l5-media-public-opinion-03",
+          "korean": "언론의 자유",
+          "meaning": "tự do báo chí",
+          "romanization": "eollonui jayu",
+          "english": "freedom of the press",
+          "example": "권력을 감시하고 진실을 알리기 위해서는 헌법이 보장하는 언론의 자유가 철저히 수호되어야 한다.",
+          "exampleVi": "Để giám sát quyền lực và truyền đạt sự thật, quyền tự do báo chí được hiến pháp bảo đảm phải được giữ vững tuyệt đối."
+        },
+        {
+          "id": "l5-media-public-opinion-04",
+          "korean": "보도 윤리",
+          "meaning": "đạo đức báo chí",
+          "romanization": "bodo yulli",
+          "english": "journalistic ethics",
+          "example": "속보 경쟁에 치우쳐 사실 확인을 생략하는 행위는 기자가 지켜야 할 기본적인 보도 윤리에 어긋난다.",
+          "exampleVi": "Hành vi chạy đua tin nóng mà bỏ qua kiểm chứng sự thật đi ngược lại đạo đức báo chí cơ bản của nhà báo."
+        },
+        {
+          "id": "l5-media-public-opinion-05",
+          "korean": "의제 설정",
+          "meaning": "định hướng nghị sự",
+          "romanization": "uije seoljeong",
+          "english": "agenda setting",
+          "example": "언론이 어떤 사안을 집중 보도하느냐에 따라 대중의 관심사가 결정되는 의제 설정 기능이 막강하다.",
+          "exampleVi": "Chức năng định hướng nghị sự rất mạnh mẽ khi mối quan tâm của công chúng được quyết định bởi việc báo chí tập trung đưa tin về vấn đề nào."
+        },
+        {
+          "id": "l5-media-public-opinion-06",
+          "korean": "선정주의",
+          "meaning": "chủ nghĩa giật gân",
+          "romanization": "seonjeongjuui",
+          "english": "sensationalism",
+          "example": "조회수를 올리기 위해 자극적인 제목만 앞세우는 선정주의 보도가 저널리즘의 신뢰를 떨어뜨리고 있다.",
+          "exampleVi": "Lối đưa tin giật gân chỉ đặt tiêu đề kích thích để câu lượt xem đang làm giảm uy tín của báo chí."
+        },
+        {
+          "id": "l5-media-public-opinion-07",
+          "korean": "미디어 리터러시",
+          "meaning": "năng lực hiểu biết truyền thông",
+          "romanization": "midieo riteoreosi",
+          "english": "media literacy",
+          "example": "디지털 환경에서 정보를 비판적으로 선별하고 활용할 줄 아는 미디어 리터러시 교육이 필수적이다.",
+          "exampleVi": "Giáo dục năng lực hiểu biết truyền thông để chọn lọc và sử dụng thông tin có phản biện trong môi trường số là thiết yếu."
+        },
+        {
+          "id": "l5-media-public-opinion-08",
+          "korean": "여론 조작",
+          "meaning": "thao túng dư luận",
+          "romanization": "yeoron jojak",
+          "english": "manipulation of public opinion",
+          "example": "자동화 프로그램을 동원해 댓글 순위를 인위적으로 바꾸는 여론 조작 행위는 엄중한 범죄다.",
+          "exampleVi": "Hành vi thao túng dư luận bằng cách dùng phần mềm tự động thay đổi thứ hạng bình luận là tội phạm nghiêm trọng."
+        },
+        {
+          "id": "l5-media-public-opinion-09",
+          "korean": "1인 미디어",
+          "meaning": "truyền thông cá nhân",
+          "romanization": "irin midieo",
+          "english": "one-person media",
+          "example": "개인이 직접 콘텐츠를 제작해 송출하는 1인 미디어의 영향력이 기성 방송사를 위협할 정도로 커졌다.",
+          "exampleVi": "Sức ảnh hưởng của truyền thông cá nhân tự sản xuất và phát sóng nội dung đã lớn đến mức đe dọa các đài truyền hình truyền thống."
+        },
+        {
+          "id": "l5-media-public-opinion-10",
+          "korean": "취재원 보호",
+          "meaning": "bảo vệ nguồn tin",
+          "romanization": "chwijaewon boho",
+          "english": "source protection",
+          "example": "권력형 비리를 제보한 내부자가 보복당하지 않도록 취재원 보호는 언론계의 불문율로 여겨진다.",
+          "exampleVi": "Bảo vệ nguồn tin được xem là luật bất thành văn của giới báo chí để người tố giác tiêu cực quyền lực không bị trả thù."
+        },
+        {
+          "id": "l5-media-public-opinion-11",
+          "korean": "검열",
+          "meaning": "kiểm duyệt",
+          "romanization": "geomyeol",
+          "english": "censorship",
+          "example": "국가가 사전 검열을 통해 비판적인 기사나 예술 작품의 유통을 통제하는 것은 민주주의에 역행한다.",
+          "exampleVi": "Việc nhà nước kiểm duyệt trước để kiểm soát lưu hành bài báo hay tác phẩm nghệ thuật mang tính phê phán là đi ngược lại dân chủ."
+        },
+        {
+          "id": "l5-media-public-opinion-12",
+          "korean": "반론권",
+          "meaning": "quyền phản hồi / cải chính",
+          "romanization": "ballongwon",
+          "english": "right of reply",
+          "example": "언론 보도로 명예가 훼손된 당사자는 해당 매체에 자신의 입장을 실어 달라는 반론권을 행사할 수 있다.",
+          "exampleVi": "Người bị tổn hại danh dự do tin báo chí có thể thực hiện quyền phản hồi yêu cầu cơ quan truyền thông đăng tải quan điểm của mình."
+        },
+        {
+          "id": "l5-media-public-opinion-13",
+          "korean": "공론장",
+          "meaning": "không gian thảo luận công cộng",
+          "romanization": "gongnonjang",
+          "english": "public sphere",
+          "example": "서로 다른 의견을 가진 시민들이 자유롭게 토론하며 합의를 이끌어 내는 건강한 공론장이 필요하다.",
+          "exampleVi": "Cần có một không gian thảo luận công cộng lành mạnh nơi công dân khác quan điểm có thể tự do tranh luận và đi đến đồng thuận."
+        }
+      ]
+    },
+    {
+      "id": "u5-corporate-strategy",
+      "title": "Quản trị doanh nghiệp & Chiến lược",
+      "words": [
+        {
+          "id": "l5-corporate-strategy-01",
+          "korean": "지속 가능 경영",
+          "meaning": "quản trị phát triển bền vững",
+          "romanization": "jisok ganeung gyeongyeong",
+          "english": "sustainable management",
+          "example": "이제 기업은 단기 이윤뿐 아니라 환경과 사회적 책임을 함께 고려하는 지속 가능 경영을 실천해야 한다.",
+          "exampleVi": "Giờ đây doanh nghiệp không chỉ tính lợi nhuận ngắn hạn mà phải thực thi quản trị phát triển bền vững gắn với môi trường và trách nhiệm xã hội."
+        },
+        {
+          "id": "l5-corporate-strategy-02",
+          "korean": "인수 합병",
+          "meaning": "mua bán và sáp nhập (M&A)",
+          "romanization": "insu hapbyeong",
+          "english": "mergers and acquisitions",
+          "example": "글로벌 대기업은 신기술을 빠르게 확보하기 위해 유망 스타트업에 대한 공격적인 인수 합병에 나섰다.",
+          "exampleVi": "Tập đoàn toàn cầu đã tiến hành mua bán và sáp nhập mạnh mẽ các công ty khởi nghiệp tiềm năng để nhanh chóng sở hữu công nghệ mới."
+        },
+        {
+          "id": "l5-corporate-strategy-03",
+          "korean": "핵심 역량",
+          "meaning": "năng lực cốt lõi",
+          "romanization": "haeksim yeongnyang",
+          "english": "core competence",
+          "example": "경쟁이 치열한 시장에서 살아남으려면 비주력 사업을 정리하고 기업의 핵심 역량에 자원을 집중해야 한다.",
+          "exampleVi": "Để tồn tại trên thị trường cạnh tranh khốc liệt, cần tinh gọn mảng phụ và tập trung nguồn lực vào năng lực cốt lõi của doanh nghiệp."
+        },
+        {
+          "id": "l5-corporate-strategy-04",
+          "korean": "시장 점유율",
+          "meaning": "thị phần",
+          "romanization": "sijang jeomyuyul",
+          "english": "market share",
+          "example": "혁신적인 신제품을 출시한 지 반년 만에 해당 브랜드의 국내 시장 점유율이 1위로 올라섰다.",
+          "exampleVi": "Chỉ sau nửa năm ra mắt sản phẩm mới mang tính đột phá, thị phần nội địa của thương hiệu đó đã vươn lên vị trí số 1."
+        },
+        {
+          "id": "l5-corporate-strategy-05",
+          "korean": "조직 문화",
+          "meaning": "văn hóa tổ chức",
+          "romanization": "jojik munhwa",
+          "english": "organizational culture",
+          "example": "수직적이고 권위적인 관행을 탈피해 수평적이고 창의적인 조직 문화를 구축하는 것이 과제로 떠올랐다.",
+          "exampleVi": "Thoát khỏi lề thói thứ bậc quyền uy để xây dựng văn hóa tổ chức bình đẳng và sáng tạo đã trở thành nhiệm vụ trọng tâm."
+        },
+        {
+          "id": "l5-corporate-strategy-06",
+          "korean": "위험 관리",
+          "meaning": "quản trị rủi ro",
+          "romanization": "wiheom gwalli",
+          "english": "risk management",
+          "example": "불확실성이 큰 대외 환경에서는 사후 수습보다 선제적인 위험 관리 체계 구축이 기업의 명운을 가른다.",
+          "exampleVi": "Trong môi trường đối ngoại đầy bất định, xây dựng hệ thống quản trị rủi ro chủ động thay vì khắc phục hậu quả sẽ quyết định vận mệnh doanh nghiệp."
+        },
+        {
+          "id": "l5-corporate-strategy-07",
+          "korean": "이해관계자",
+          "meaning": "các bên liên quan",
+          "romanization": "ihaegwangyeja",
+          "english": "stakeholder",
+          "example": "주주뿐만 아니라 근로자, 소비자, 지역 사회 등 모든 이해관계자의 이익을 균형 있게 반영해야 한다.",
+          "exampleVi": "Cần phản ánh cân bằng lợi ích của tất cả các bên liên quan như người lao động, người tiêu dùng và cộng đồng chứ không chỉ cổ đông."
+        },
+        {
+          "id": "l5-corporate-strategy-08",
+          "korean": "경영 투명성",
+          "meaning": "tính minh bạch trong quản trị",
+          "romanization": "gyeongyeong tumyeongseong",
+          "english": "management transparency",
+          "example": "이사회 독립성을 강화하고 회계 정보를 정확히 공시함으로써 경영 투명성을 한층 높였다.",
+          "exampleVi": "Bằng cách tăng cường độc lập của hội đồng quản trị và công bố thông tin kế toán chính xác, tính minh bạch quản trị được nâng cao rõ rệt."
+        },
+        {
+          "id": "l5-corporate-strategy-09",
+          "korean": "혁신 전략",
+          "meaning": "chiến lược đổi mới",
+          "romanization": "hyeoksin jeollyak",
+          "english": "innovation strategy",
+          "example": "기존 성공 방식에 안주하던 기업은 과감한 혁신 전략을 펼친 후발 주자에게 주도권을 내주었다.",
+          "exampleVi": "Doanh nghiệp tự mãn với cách làm cũ đã đánh mất vị thế dẫn đầu vào tay kẻ đi sau triển khai chiến lược đổi mới táo bạo."
+        },
+        {
+          "id": "l5-corporate-strategy-10",
+          "korean": "브랜드 가치",
+          "meaning": "giá trị thương hiệu",
+          "romanization": "beuraendeu gachi",
+          "english": "brand value",
+          "example": "꾸준한 품질 관리와 진정성 있는 사회 공헌 활동은 기업의 무형 자산인 브랜드 가치를 높인다.",
+          "exampleVi": "Quản lý chất lượng bền bỉ và hoạt động đóng góp xã hội chân thành sẽ nâng cao giá trị thương hiệu, tài sản vô hình của doanh nghiệp."
+        },
+        {
+          "id": "l5-corporate-strategy-11",
+          "korean": "수직 계열화",
+          "meaning": "liên kết chuỗi dọc",
+          "romanization": "sujik gyeyeolhwa",
+          "english": "vertical integration",
+          "example": "원자재 조달부터 최종 판매까지 직접 통제하는 수직 계열화를 통해 생산 효율과 수익성을 극대화했다.",
+          "exampleVi": "Thông qua liên kết chuỗi dọc kiểm soát trực tiếp từ cung ứng nguyên liệu đến bán hàng cuối cùng, doanh nghiệp tối đa hóa hiệu suất và lợi nhuận."
+        },
+        {
+          "id": "l5-corporate-strategy-12",
+          "korean": "원가 절감",
+          "meaning": "cắt giảm chi phí sản xuất",
+          "romanization": "wonga jeolgam",
+          "english": "cost reduction",
+          "example": "공정 최적화와 에너지 효율 개선으로 품질 저하 없이 상당한 수준의 원가 절감을 달성했다.",
+          "exampleVi": "Nhờ tối ưu quy trình và cải thiện hiệu suất năng lượng, công ty đạt mức cắt giảm chi phí đáng kể mà không giảm chất lượng."
+        },
+        {
+          "id": "l5-corporate-strategy-13",
+          "korean": "다각화",
+          "meaning": "đa dạng hóa",
+          "romanization": "dagakhwa",
+          "english": "diversification",
+          "example": "단일 품목 의존에 따른 위험을 줄이기 위해 신사업 진출 등 수익 구조의 다각화를 적극 추진 중이다.",
+          "exampleVi": "Để giảm rủi ro phụ thuộc vào một mặt hàng duy nhất, công ty đang tích cực thúc đẩy đa dạng hóa cơ cấu doanh thu như mở rộng ngành mới."
+        }
+      ]
+    },
+    {
+      "id": "u5-international-trade",
+      "title": "Thương mại quốc tế & Xuất nhập khẩu",
+      "words": [
+        {
+          "id": "l5-international-trade-01",
+          "korean": "관세 장벽",
+          "meaning": "hàng rào thuế quan",
+          "romanization": "gwanse jangbyeok",
+          "english": "tariff barrier",
+          "example": "주요 교역국들이 자국 산업 보호를 명분으로 높은 관세 장벽을 세우면서 수출 기업들이 고전하고 있다.",
+          "exampleVi": "Các đối tác thương mại lớn dựng hàng rào thuế quan cao dưới danh nghĩa bảo vệ công nghiệp nội địa khiến doanh nghiệp xuất khẩu gặp khó."
+        },
+        {
+          "id": "l5-international-trade-02",
+          "korean": "보호 무역",
+          "meaning": "bảo hộ mậu dịch",
+          "romanization": "boho muyeok",
+          "english": "protectionism",
+          "example": "전 세계적으로 보호 무역 기조가 강화되면서 자유로운 상품과 자본의 이동이 제약을 받고 있다.",
+          "exampleVi": "Khi xu hướng bảo hộ mậu dịch tăng mạnh trên toàn cầu, sự lưu chuyển tự do của hàng hóa và vốn bị hạn chế."
+        },
+        {
+          "id": "l5-international-trade-03",
+          "korean": "자유 무역 협정",
+          "meaning": "hiệp định thương mại tự do (FTA)",
+          "romanization": "jayu muyeok hyeopjeong",
+          "english": "free trade agreement",
+          "example": "자유 무역 협정 발효 이후 양국 간 관세가 단계적으로 철폐되며 교역 규모가 비약적으로 확대되었다.",
+          "exampleVi": "Sau khi hiệp định thương mại tự do có hiệu lực, thuế quan song phương được dỡ bỏ theo lộ trình giúp kim ngạch thương mại tăng vượt bậc."
+        },
+        {
+          "id": "l5-international-trade-04",
+          "korean": "무역 수지",
+          "meaning": "cán cân thương mại",
+          "romanization": "muyeok suji",
+          "english": "trade balance",
+          "example": "국제 유가 급등으로 수입액이 크게 늘어나면서 수개월 연속 무역 수지가 적자를 기록했다.",
+          "exampleVi": "Do giá dầu thế giới tăng vọt làm kim ngạch nhập khẩu tăng mạnh, cán cân thương mại ghi nhận thâm hụt nhiều tháng liên tiếp."
+        },
+        {
+          "id": "l5-international-trade-05",
+          "korean": "공급망",
+          "meaning": "chuỗi cung ứng",
+          "romanization": "gonggeupmang",
+          "english": "supply chain",
+          "example": "지정학적 갈등으로 글로벌 공급망이 재편됨에 따라 핵심 부품의 안정적 확보가 최우선 과제가 되었다.",
+          "exampleVi": "Khi chuỗi cung ứng toàn cầu tái định hình do xung đột địa chính trị, việc đảm bảo nguồn linh kiện cốt lõi ổn định trở thành ưu tiên hàng đầu."
+        },
+        {
+          "id": "l5-international-trade-06",
+          "korean": "통관 절차",
+          "meaning": "thủ tục thông quan",
+          "romanization": "tonggwan jeolcha",
+          "english": "customs clearance procedure",
+          "example": "전자 신고 시스템 도입으로 수출입 화물의 통관 절차가 간소화되어 물류 비용이 절감되었다.",
+          "exampleVi": "Nhờ áp dụng hệ thống khai báo điện tử, thủ tục thông quan hàng xuất nhập khẩu được đơn giản hóa, giúp tiết kiệm chi phí logistics."
+        },
+        {
+          "id": "l5-international-trade-07",
+          "korean": "반덤핑",
+          "meaning": "chống bán phá giá",
+          "romanization": "bandeomping",
+          "english": "anti-dumping",
+          "example": "당국은 정상 가격보다 현저히 낮은 값에 유입되는 외국산 철강 제품에 반덤핑 관세를 부과했다.",
+          "exampleVi": "Cơ quan chức năng đã áp thuế chống bán phá giá đối với sản phẩm thép ngoại nhập có giá thấp hơn đáng kể so với giá thông thường."
+        },
+        {
+          "id": "l5-international-trade-08",
+          "korean": "비교 우위",
+          "meaning": "lợi thế so sánh",
+          "romanization": "bigyo uwi",
+          "english": "comparative advantage",
+          "example": "각국이 비교 우위를 지닌 산업에 특화해 교역하면 참여국 모두의 경제적 후생이 증대된다.",
+          "exampleVi": "Nếu mỗi quốc gia chuyên môn hóa vào ngành có lợi thế so sánh rồi trao đổi, phúc lợi kinh tế của tất cả các nước tham gia đều tăng."
+        },
+        {
+          "id": "l5-international-trade-09",
+          "korean": "원산지 규정",
+          "meaning": "quy tắc xuất xứ",
+          "romanization": "wonsanji gyujeong",
+          "english": "rules of origin",
+          "example": "특혜 관세 혜택을 받기 위해서는 수출 물품이 협정에서 정한 엄격한 원산지 규정을 충족해야 한다.",
+          "exampleVi": "Để được hưởng thuế suất ưu đãi, hàng hóa xuất khẩu phải đáp ứng quy tắc xuất xứ nghiêm ngặt quy định trong hiệp định."
+        },
+        {
+          "id": "l5-international-trade-10",
+          "korean": "수출 다변화",
+          "meaning": "đa dạng hóa thị trường xuất khẩu",
+          "romanization": "suchul dabyeonhwa",
+          "english": "export diversification",
+          "example": "특정 국가에 편중된 교역 구조의 취약점을 보완하고자 신흥 시장 중심의 수출 다변화를 추진했다.",
+          "exampleVi": "Để khắc phục điểm yếu của cơ cấu thương mại tập trung vào một nước, chính phủ thúc đẩy đa dạng hóa xuất khẩu sang các thị trường mới nổi."
+        },
+        {
+          "id": "l5-international-trade-11",
+          "korean": "환차손",
+          "meaning": "lỗ chênh lệch tỷ giá",
+          "romanization": "hwanchason",
+          "english": "foreign exchange loss",
+          "example": "달러 가치가 예상보다 급락하면서 외화 결제 비중이 높은 기업들이 막대한 환차손을 입었다.",
+          "exampleVi": "Khi giá trị đồng USD giảm mạnh hơn dự kiến, các doanh nghiệp có tỷ trọng thanh toán ngoại tệ cao chịu khoản lỗ tỷ giá khổng lồ."
+        },
+        {
+          "id": "l5-international-trade-12",
+          "korean": "비관세 장벽",
+          "meaning": "hàng rào phi thuế quan",
+          "romanization": "bigwanse jangbyeok",
+          "english": "non-tariff barrier",
+          "example": "관세가 낮아졌더라도 까다로운 환경 인증이나 위생 검역 같은 비관세 장벽이 시장 진입을 가로막곤 한다.",
+          "exampleVi": "Dù thuế quan giảm, các hàng rào phi thuế quan như chứng nhận môi trường khắt khe hay kiểm dịch vệ sinh vẫn thường cản trở gia nhập thị trường."
+        },
+        {
+          "id": "l5-international-trade-13",
+          "korean": "국제 분업",
+          "meaning": "phân công lao động quốc tế",
+          "romanization": "gukje buneop",
+          "english": "international division of labor",
+          "example": "첨단 반도체 산업은 설계, 제조, 패키징이 여러 국가에 걸쳐 이루어지는 고도의 국제 분업 체계를 갖춘다.",
+          "exampleVi": "Ngành bán dẫn tiên tiến sở hữu hệ thống phân công lao động quốc tế cao độ khi thiết kế, sản xuất và đóng gói diễn ra tại nhiều quốc gia."
+        }
+      ]
+    },
+    {
+      "id": "u5-modern-history",
+      "title": "Lịch sử cận đại & Di sản",
+      "words": [
+        {
+          "id": "l5-modern-history-01",
+          "korean": "근대화",
+          "meaning": "hiện đại hóa",
+          "romanization": "geundaehwa",
+          "english": "modernization",
+          "example": "20세기 후반 압축적인 경제 근대화를 이룬 과정에서 전통 사회의 생활 양식도 급격히 변모했다.",
+          "exampleVi": "Trong quá trình hiện đại hóa kinh tế thần tốc cuối thế kỷ 20, lối sống của xã hội truyền thống cũng biến đổi nhanh chóng."
+        },
+        {
+          "id": "l5-modern-history-02",
+          "korean": "산업 혁명",
+          "meaning": "cách mạng công nghiệp",
+          "romanization": "saneop hyeongmyeong",
+          "english": "industrial revolution",
+          "example": "증기 기관의 발명으로 촉발된 산업 혁명은 농업 중심의 인류 문명을 기계화·도시화 시대로 전환시켰다.",
+          "exampleVi": "Cách mạng công nghiệp khởi phát từ phát minh động cơ hơi nước đã chuyển nền văn minh nông nghiệp sang kỷ nguyên cơ giới hóa và đô thị hóa."
+        },
+        {
+          "id": "l5-modern-history-03",
+          "korean": "식민지 지배",
+          "meaning": "ách đô hộ thực dân",
+          "romanization": "singminji jibae",
+          "english": "colonial rule",
+          "example": "오랜 식민지 지배의 상흔을 청산하고 자주적인 국가를 건설하는 것은 해방 직후 최대의 과제였다.",
+          "exampleVi": "Xóa bỏ vết thương của ách đô hộ thực dân kéo dài và xây dựng quốc gia tự chủ là nhiệm vụ lớn nhất ngay sau ngày giải phóng."
+        },
+        {
+          "id": "l5-modern-history-04",
+          "korean": "독립 운동",
+          "meaning": "phong trào độc lập",
+          "romanization": "dongnip undong",
+          "english": "independence movement",
+          "example": "수많은 선열이 국권을 되찾기 위해 국내외에서 목숨을 바쳐 치열한 독립 운동을 전개했다.",
+          "exampleVi": "Vô số bậc tiền nhân đã hy sinh thân mình trong và ngoài nước để tiến hành phong trào độc lập quyết liệt giành lại chủ quyền."
+        },
+        {
+          "id": "l5-modern-history-05",
+          "korean": "민주화 운동",
+          "meaning": "phong trào dân chủ hóa",
+          "romanization": "minjuhwa undong",
+          "english": "democratization movement",
+          "example": "시민들의 헌신적인 민주화 운동 덕분에 권위주의 체제가 종식되고 대통령 직선제가 쟁취되었다.",
+          "exampleVi": "Nhờ phong trào dân chủ hóa đầy cống hiến của người dân, chế độ độc tài chấm dứt và chế độ bầu cử tổng thống trực tiếp được thiết lập."
+        },
+        {
+          "id": "l5-modern-history-06",
+          "korean": "역사적 사료",
+          "meaning": "sử liệu lịch sử",
+          "romanization": "yeoksajeok saryo",
+          "english": "historical source material",
+          "example": "당시 외교 문서가 새롭게 발굴되면서 근대사 연구에 결정적인 역사적 사료가 확보되었다.",
+          "exampleVi": "Khi tài liệu ngoại giao thời bấy giờ được phát hiện mới, nguồn sử liệu mang tính quyết định cho nghiên cứu lịch sử cận đại đã được bổ sung."
+        },
+        {
+          "id": "l5-modern-history-07",
+          "korean": "무형 문화재",
+          "meaning": "di sản văn hóa phi vật thể",
+          "romanization": "muhyeong munhwajae",
+          "english": "intangible cultural heritage",
+          "example": "전통 공예 기술과 판소리 같은 무형 문화재는 전승자 부족으로 맥이 끊길 위기에 처해 있다.",
+          "exampleVi": "Các di sản văn hóa phi vật thể như nghề thủ công truyền thống và pansori đang đối mặt nguy cơ thất truyền do thiếu người kế thừa."
+        },
+        {
+          "id": "l5-modern-history-08",
+          "korean": "문화유산 보존",
+          "meaning": "bảo tồn di sản văn hóa",
+          "romanization": "munhwayusan bojon",
+          "english": "preservation of cultural heritage",
+          "example": "도시 개발의 논리와 문화유산 보존의 가치가 충돌할 때 사회적 합의를 찾는 지혜가 요구된다.",
+          "exampleVi": "Khi logic phát triển đô thị xung đột với giá trị bảo tồn di sản văn hóa, cần sự sáng suốt để tìm ra đồng thuận xã hội."
+        },
+        {
+          "id": "l5-modern-history-09",
+          "korean": "역사 왜곡",
+          "meaning": "xuyên tạc lịch sử",
+          "romanization": "yeoksa waegok",
+          "english": "historical distortion",
+          "example": "객관적인 사실을 의도적으로 누락하거나 미화하는 역사 왜곡은 인접국 간의 신뢰를 근본적으로 해친다.",
+          "exampleVi": "Việc xuyên tạc lịch sử bằng cách cố ý bỏ sót hoặc tô hồng sự thật khách quan làm tổn hại tận gốc niềm tin giữa các nước láng giềng."
+        },
+        {
+          "id": "l5-modern-history-10",
+          "korean": "민족 정체성",
+          "meaning": "bản sắc dân tộc",
+          "romanization": "minjok jeongcheseong",
+          "english": "national identity",
+          "example": "세계화가 진전될수록 고유한 언어와 역사를 바탕으로 한 민족 정체성을 성찰하는 노력이 중요하다.",
+          "exampleVi": "Khi toàn cầu hóa tiến sâu, nỗ lực suy ngẫm và giữ gìn bản sắc dân tộc dựa trên ngôn ngữ và lịch sử riêng càng quan trọng."
+        },
+        {
+          "id": "l5-modern-history-11",
+          "korean": "개화기",
+          "meaning": "thời kỳ khai hóa / mở cửa",
+          "romanization": "gaehwagi",
+          "english": "enlightenment era",
+          "example": "19세기 말 개화기에는 서구 문물이 본격적으로 유입되며 전통 질서와 새로운 사상이 격렬히 충돌했다.",
+          "exampleVi": "Vào thời kỳ khai hóa cuối thế kỷ 19, văn minh phương Tây du nhập mạnh mẽ khiến trật tự truyền thống và tư tưởng mới va chạm dữ dội."
+        },
+        {
+          "id": "l5-modern-history-12",
+          "korean": "분단 현실",
+          "meaning": "thực tại chia cắt đất nước",
+          "romanization": "bundan hyeonsil",
+          "english": "reality of national division",
+          "example": "이산가족의 아픔을 다룬 이 소설은 반세기 넘게 이어진 한반도의 분단 현실을 생생하게 고발한다.",
+          "exampleVi": "Cuốn tiểu thuyết viết về nỗi đau gia đình ly tán phơi bày sống động thực tại chia cắt hơn nửa thế kỷ trên bán đảo Triều Tiên."
+        },
+        {
+          "id": "l5-modern-history-13",
+          "korean": "구술사",
+          "meaning": "lịch sử truyền khẩu",
+          "romanization": "gusulsa",
+          "english": "oral history",
+          "example": "공식 기록에 남지 않은 평범한 민중의 삶을 복원하기 위해 생존자들의 증언을 채록하는 구술사 연구가 활발하다.",
+          "exampleVi": "Nghiên cứu lịch sử truyền khẩu ghi chép lời kể của nhân chứng đang diễn ra sôi nổi để phục dựng đời sống thường dân không có trong chính sử."
+        }
+      ]
+    },
+    {
+      "id": "u5-essay-writing",
+      "title": "Văn phong nghị luận (Bài viết 54)",
+      "words": [
+        {
+          "id": "l5-essay-writing-01",
+          "korean": "전제하다",
+          "meaning": "lấy làm tiền đề",
+          "romanization": "jeonjehada",
+          "english": "to presuppose / premise",
+          "example": "진정한 소통은 상대방의 다름을 인정하고 존중하는 태도를 전제해야 비로소 가능하다.",
+          "exampleVi": "Giao tiếp đích thực chỉ có thể thực hiện khi lấy thái độ thừa nhận và tôn trọng sự khác biệt của đối phương làm tiền đề."
+        },
+        {
+          "id": "l5-essay-writing-02",
+          "korean": "반박하다",
+          "meaning": "phản bác",
+          "romanization": "banbakhada",
+          "english": "to refute",
+          "example": "필자는 구체적인 통계 자료를 제시하며 기존 학설의 한계를 조목조목 반박했다.",
+          "exampleVi": "Tác giả đã đưa ra số liệu thống kê cụ thể để phản bác từng điểm hạn chế của học thuyết cũ."
+        },
+        {
+          "id": "l5-essay-writing-03",
+          "korean": "논거",
+          "meaning": "luận cứ",
+          "romanization": "nongeo",
+          "english": "grounds of argument",
+          "example": "주장의 설득력을 높이려면 주관적인 감상보다 객관적이고 검증된 논거를 뒷받침해야 한다.",
+          "exampleVi": "Để tăng sức thuyết phục cho lập luận, cần củng cố bằng những luận cứ khách quan, đã kiểm chứng thay vì cảm nhận chủ quan."
+        },
+        {
+          "id": "l5-essay-writing-04",
+          "korean": "타당성",
+          "meaning": "tính xác đáng / tính hợp lý",
+          "romanization": "tadangseong",
+          "english": "validity",
+          "example": "정책을 본격적으로 시행하기에 앞서 경제적·사회적 타당성을 다각도로 검토할 필요가 있다.",
+          "exampleVi": "Trước khi chính thức triển khai chính sách, cần xem xét đa chiều tính xác đáng về kinh tế và xã hội."
+        },
+        {
+          "id": "l5-essay-writing-05",
+          "korean": "시사점",
+          "meaning": "bài học gợi mở / hàm ý",
+          "romanization": "sisajeom",
+          "english": "implication",
+          "example": "북유럽 국가들의 복지 개혁 사례는 초고령화를 앞둔 우리 사회에 중요한 시사점을 던져 준다.",
+          "exampleVi": "Trường hợp cải cách phúc lợi của các nước Bắc Âu mang lại bài học gợi mở quan trọng cho xã hội chúng ta trước ngưỡng siêu già hóa."
+        },
+        {
+          "id": "l5-essay-writing-06",
+          "korean": "대안",
+          "meaning": "giải pháp thay thế",
+          "romanization": "daean",
+          "english": "alternative solution",
+          "example": "현 제도의 문제점을 비판하는 데 그치지 않고 실현 가능한 구체적인 대안을 제시해야 한다.",
+          "exampleVi": "Không nên chỉ dừng lại ở việc phê phán bất cập của chế độ hiện tại mà phải đề xuất giải pháp thay thế cụ thể và khả thi."
+        },
+        {
+          "id": "l5-essay-writing-07",
+          "korean": "양면성",
+          "meaning": "tính hai mặt",
+          "romanization": "yangmyeonseong",
+          "english": "duality / two-sidedness",
+          "example": "과학 기술의 발전은 인류에게 편리함을 주는 동시에 새로운 위험을 낳는 양면성을 지닌다.",
+          "exampleVi": "Sự phát triển khoa học công nghệ mang tính hai mặt: vừa đem lại tiện ích cho nhân loại vừa sản sinh rủi ro mới."
+        },
+        {
+          "id": "l5-essay-writing-08",
+          "korean": "당위성",
+          "meaning": "tính tất yếu / tính chính đáng phải làm",
+          "romanization": "dangwiseong",
+          "english": "necessity / justification",
+          "example": "환경 보호의 당위성에는 모두가 공감하지만 실천 비용을 분담하는 문제에서는 이견이 크다.",
+          "exampleVi": "Ai cũng đồng tình với tính tất yếu của việc bảo vệ môi trường nhưng lại có nhiều bất đồng khi phân chia chi phí thực hiện."
+        },
+        {
+          "id": "l5-essay-writing-09",
+          "korean": "합리성",
+          "meaning": "tính hợp lý",
+          "romanization": "hamniseong",
+          "english": "rationality",
+          "example": "효율과 합리성만을 최우선 가치로 삼다 보면 인간적인 배려와 연대가 소외될 수 있다.",
+          "exampleVi": "Nếu chỉ coi hiệu suất và tính hợp lý là giá trị tối thượng thì sự quan tâm nhân văn và tình đoàn kết có thể bị gạt ra ngoài."
+        },
+        {
+          "id": "l5-essay-writing-10",
+          "korean": "인과성",
+          "meaning": "tính nhân quả",
+          "romanization": "ingwaseong",
+          "english": "causality",
+          "example": "단순한 상관관계와 명확한 인과성을 구분하지 못하면 잘못된 정책적 결론에 이르기 쉽다.",
+          "exampleVi": "Nếu không phân biệt được tương quan đơn thuần và tính nhân quả rõ ràng thì rất dễ đi tới kết luận chính sách sai lầm."
+        },
+        {
+          "id": "l5-essay-writing-11",
+          "korean": "귀결되다",
+          "meaning": "dẫn đến kết cục là",
+          "romanization": "gwigyeoldoeda",
+          "english": "to result in / boil down to",
+          "example": "치열한 토론 끝에 결국 모든 쟁점은 교육의 본질이 무엇인가라는 근본적인 질문으로 귀결되었다.",
+          "exampleVi": "Sau cuộc tranh luận gay gắt, cuối cùng mọi vấn đề đều quy về câu hỏi căn bản là bản chất của giáo dục là gì."
+        },
+        {
+          "id": "l5-essay-writing-12",
+          "korean": "절충안",
+          "meaning": "phương án dung hòa / thỏa hiệp",
+          "romanization": "jeolchungan",
+          "english": "compromise plan",
+          "example": "개발과 보존 사이에서 양측의 요구를 일정 부분 수용한 현실적인 절충안이 마련되었다.",
+          "exampleVi": "Giữa phát triển và bảo tồn, một phương án dung hòa thực tế tiếp thu một phần yêu cầu của cả hai bên đã được xây dựng."
+        },
+        {
+          "id": "l5-essay-writing-13",
+          "korean": "맥락",
+          "meaning": "bối cảnh / mạch văn",
+          "romanization": "maengnak",
+          "english": "context",
+          "example": "특정 발언의 일부만 떼어 내어 비판하기보다 전체적인 사회적 맥락 속에서 의미를 파악해야 한다.",
+          "exampleVi": "Thay vì cắt lấy một phần phát ngôn để chỉ trích, cần nắm bắt ý nghĩa trong toàn bộ bối cảnh xã hội."
+        }
+      ]
+    },
+    {
+      "id": "u5-idioms-hanja",
+      "title": "Thành ngữ bốn chữ (사자성어) 1",
+      "words": [
+        {
+          "id": "l5-idioms-hanja-01",
+          "korean": "일석이조",
+          "meaning": "một mũi tên trúng hai đích (nhất thạch nhị điểu)",
+          "romanization": "ilseogijo",
+          "english": "killing two birds with one stone",
+          "example": "자전거로 출퇴근하면 교통비도 아끼고 건강도 챙길 수 있어 일석이조의 효과를 거둘 수 있다.",
+          "exampleVi": "Đi làm bằng xe đạp vừa tiết kiệm tiền đi lại vừa rèn luyện sức khỏe nên đạt hiệu quả một mũi tên trúng hai đích."
+        },
+        {
+          "id": "l5-idioms-hanja-02",
+          "korean": "역지사지",
+          "meaning": "đặt mình vào vị trí người khác (dịch địa tư chi)",
+          "romanization": "yeokjisaji",
+          "english": "putting oneself in another's shoes",
+          "example": "갈등이 생겼을 때 자신의 입장만 고수하기보다 역지사지의 자세로 상대를 이해하려는 노력이 필요하다.",
+          "exampleVi": "Khi phát sinh mâu thuẫn, thay vì khăng khăng lập trường của mình, cần nỗ lực hiểu đối phương với thái độ đặt mình vào vị trí họ."
+        },
+        {
+          "id": "l5-idioms-hanja-03",
+          "korean": "과유불급",
+          "meaning": "thái quá cũng như bất cập (quá do bất cập)",
+          "romanization": "gwayubulgeup",
+          "english": "too much is as bad as too little",
+          "example": "아무리 좋은 의도의 규제라도 지나치면 부작용을 낳는 법이니 과유불급의 교훈을 새겨야 한다.",
+          "exampleVi": "Dù quy định có ý định tốt đến đâu nhưng nếu quá mức cũng sinh tác dụng phụ, nên cần ghi nhớ bài học quá do bất cập."
+        },
+        {
+          "id": "l5-idioms-hanja-04",
+          "korean": "자업자득",
+          "meaning": "tự làm tự chịu (tự nghiệp tự đắc)",
+          "romanization": "jaeopjadeuk",
+          "english": "reaping what one sows",
+          "example": "경고를 무시하고 부실 공사를 강행했다가 기업 신뢰를 잃은 것은 전형적인 자업자득이다.",
+          "exampleVi": "Phớt lờ cảnh báo, cố tình thi công ẩu rồi đánh mất uy tín doanh nghiệp là điển hình của việc tự làm tự chịu."
+        },
+        {
+          "id": "l5-idioms-hanja-05",
+          "korean": "유비무환",
+          "meaning": "có phòng bị thì không lo họa (hữu bị vô hoạn)",
+          "romanization": "yubimuhwan",
+          "english": "preparedness prevents calamity",
+          "example": "평소에 재난 대응 훈련을 철저히 해 두면 위기 상황에서도 피해를 최소화할 수 있으니 유비무환이다.",
+          "exampleVi": "Nếu thường ngày diễn tập ứng phó thiên tai kỹ lưỡng thì khi khủng hoảng sẽ giảm thiểu thiệt hại, đúng là hữu bị vô hoạn."
+        },
+        {
+          "id": "l5-idioms-hanja-06",
+          "korean": "어부지리",
+          "meaning": "ngư ông đắc lợi",
+          "romanization": "eobujiri",
+          "english": "a third party benefiting from a dispute",
+          "example": "선두 기업 둘이 출혈 경쟁을 벌이는 사이 신흥 업체가 시장 점유율을 높이며 어부지리를 얻었다.",
+          "exampleVi": "Trong lúc hai doanh nghiệp dẫn đầu cạnh tranh khốc liệt, hãng mới nổi đã tăng thị phần và hưởng lợi ngư ông."
+        },
+        {
+          "id": "l5-idioms-hanja-07",
+          "korean": "진퇴양난",
+          "meaning": "tiến thoái lưỡng nan",
+          "romanization": "jintoeyangnan",
+          "english": "caught in a dilemma",
+          "example": "금리를 올리면 경기가 위축되고 내리면 물가가 치솟는 진퇴양난의 상황에 중앙은행이 놓였다.",
+          "exampleVi": "Ngân hàng trung ương rơi vào thế tiến thoái lưỡng nan: tăng lãi suất thì kinh tế thu hẹp, giảm thì giá cả tăng vọt."
+        },
+        {
+          "id": "l5-idioms-hanja-08",
+          "korean": "금상첨화",
+          "meaning": "thêm hoa trên gấm (cẩm thượng thiêm hoa)",
+          "romanization": "geumsangcheomhwa",
+          "english": "icing on the cake",
+          "example": "뛰어난 기술력에 세련된 디자인까지 더해졌으니 그야말로 금상첨화라 할 만하다.",
+          "exampleVi": "Công nghệ vượt trội lại cộng thêm thiết kế tinh tế, quả thực đúng là thêm hoa trên gấm."
+        },
+        {
+          "id": "l5-idioms-hanja-09",
+          "korean": "설상가상",
+          "meaning": "họa vô đơn chí / tuyết lại thêm sương",
+          "romanization": "seolsanggasang",
+          "english": "adding insult to injury / out of the frying pan",
+          "example": "가뭄으로 농작물 피해가 큰데 설상가상으로 태풍까지 북상하고 있어 농민들의 시름이 깊다.",
+          "exampleVi": "Hạn hán đã gây thiệt hại lớn cho mùa màng, họa vô đơn chí lại thêm bão tiến lên khiến nông dân vô cùng lo âu."
+        },
+        {
+          "id": "l5-idioms-hanja-10",
+          "korean": "동문서답",
+          "meaning": "hỏi một đằng trả lời một nẻo (đông vấn tây đáp)",
+          "romanization": "dongmunseodap",
+          "english": "irrelevant answer",
+          "example": "핵심 의혹에 대한 기자의 질문에 관계자가 동문서답으로 일관해 오히려 논란을 키웠다.",
+          "exampleVi": "Trước câu hỏi của phóng viên về nghi vấn cốt lõi, người phụ trách cứ trả lời lạc đề khiến tranh cãi càng lớn thêm."
+        },
+        {
+          "id": "l5-idioms-hanja-11",
+          "korean": "새옹지마",
+          "meaning": "tái ông thất mã (trong họa có phúc)",
+          "romanization": "saeongjima",
+          "english": "a blessing in disguise / fortune is unpredictable",
+          "example": "당장의 실패가 오히려 더 큰 도약의 계기가 되기도 하니 인생사는 참으로 새옹지마이다.",
+          "exampleVi": "Thất bại trước mắt đôi khi lại trở thành bước đệm cho cú nhảy vọt lớn hơn, chuyện đời quả thật như tái ông thất mã."
+        },
+        {
+          "id": "l5-idioms-hanja-12",
+          "korean": "대기만성",
+          "meaning": "đại khí vãn thành (tài lớn thành muộn)",
+          "romanization": "daegimanseong",
+          "english": "great talents mature late",
+          "example": "젊은 시절 오랫동안 무명이었으나 끝내 거장이 된 그의 삶은 대기만성의 표본이다.",
+          "exampleVi": "Cuộc đời ông, vốn vô danh suốt thời trẻ nhưng cuối cùng trở thành bậc thầy, là tấm gương tiêu biểu của đại khí vãn thành."
+        },
+        {
+          "id": "l5-idioms-hanja-13",
+          "korean": "각골난망",
+          "meaning": "khắc cốt ghi tâm không quên ơn",
+          "romanization": "gakgolnanmang",
+          "english": "eternal gratitude etched in one's bones",
+          "example": "가장 힘들었던 시기에 조건 없이 손을 내밀어 준 은인의 도움은 평생 각골난망할 것이다.",
+          "exampleVi": "Sự giúp đỡ vô điều kiện của ân nhân trong giai đoạn khó khăn nhất tôi sẽ khắc cốt ghi tâm suốt đời không quên."
+        }
+      ]
+    },
+    {
+      "id": "u5-idiomatic-expressions",
+      "title": "Quán dụng ngữ (관용어) 1",
+      "words": [
+        {
+          "id": "l5-idiomatic-expressions-01",
+          "korean": "눈에 띄다",
+          "meaning": "nổi bật / đập vào mắt",
+          "romanization": "nune ttuida",
+          "english": "to stand out / catch the eye",
+          "example": "최근 친환경 소비를 지향하는 젊은 세대의 가치 소비 경향이 눈에 띄게 증가했다.",
+          "exampleVi": "Gần đây xu hướng tiêu dùng theo giá trị hướng tới thân thiện môi trường của giới trẻ tăng lên nổi bật."
+        },
+        {
+          "id": "l5-idiomatic-expressions-02",
+          "korean": "발을 넓히다",
+          "meaning": "mở rộng quan hệ / phạm vi hoạt động",
+          "romanization": "bareul neolpida",
+          "english": "to broaden one's network",
+          "example": "국내 시장에 안주하지 않고 동남아시아와 유럽으로 발을 넓힌 전략이 주효했다.",
+          "exampleVi": "Chiến lược không dừng lại ở thị trường nội địa mà mở rộng sang Đông Nam Á và châu Âu đã phát huy hiệu quả."
+        },
+        {
+          "id": "l5-idiomatic-expressions-03",
+          "korean": "손을 떼다",
+          "meaning": "rút tay khỏi / chấm dứt dính líu",
+          "romanization": "soneul tteda",
+          "english": "to wash one's hands of / withdraw",
+          "example": "수익성이 지속적으로 악화되자 본사는 결국 해당 사업에서 완전히 손을 떼기로 결정했다.",
+          "exampleVi": "Khi khả năng sinh lời liên tục giảm sút, trụ sở chính cuối cùng quyết định rút hẳn khỏi mảng kinh doanh đó."
+        },
+        {
+          "id": "l5-idiomatic-expressions-04",
+          "korean": "귀를 기울이다",
+          "meaning": "lắng nghe chăm chú",
+          "romanization": "gwireul giurida",
+          "english": "to listen attentively",
+          "example": "정부는 정책 수립 단계부터 현장의 작은 목소리에도 성실히 귀를 기울여야 한다.",
+          "exampleVi": "Chính phủ cần chân thành lắng nghe cả những tiếng nói nhỏ nhất từ thực tế ngay từ khâu xây dựng chính sách."
+        },
+        {
+          "id": "l5-idiomatic-expressions-05",
+          "korean": "입을 모으다",
+          "meaning": "đồng thanh / nhất trí chung một ý kiến",
+          "romanization": "ibeul moeuda",
+          "english": "to agree unanimously",
+          "example": "전문가들은 기후 변화 대응을 더 이상 미룰 수 없다며 한목소리로 입을 모았다.",
+          "exampleVi": "Các chuyên gia đồng thanh khẳng định không thể trì hoãn việc ứng phó với biến đổi khí hậu thêm nữa."
+        },
+        {
+          "id": "l5-idiomatic-expressions-06",
+          "korean": "발목을 잡다",
+          "meaning": "níu chân / cản trở tiến bước",
+          "romanization": "balmogeul japda",
+          "english": "to hold back / hinder",
+          "example": "과도한 행정 규제와 경직된 노동 시장이 기업들의 투자 확대를 발목 잡고 있다는 지적이 나온다.",
+          "exampleVi": "Có ý kiến chỉ ra rằng quy định hành chính quá mức và thị trường lao động cứng nhắc đang níu chân doanh nghiệp mở rộng đầu tư."
+        },
+        {
+          "id": "l5-idiomatic-expressions-07",
+          "korean": "눈살을 찌푸리다",
+          "meaning": "nhăn mặt tỏ vẻ khó chịu",
+          "romanization": "nunsareul jjipurida",
+          "english": "to frown in disapproval",
+          "example": "공공장소에서 타인을 배려하지 않는 이기적인 행동에 주변 시민들이 눈살을 찌푸렸다.",
+          "exampleVi": "Người dân xung quanh nhăn mặt khó chịu trước hành vi ích kỷ thiếu ý thức với người khác nơi công cộng."
+        },
+        {
+          "id": "l5-idiomatic-expressions-08",
+          "korean": "찬물을 끼얹다",
+          "meaning": "dội gáo nước lạnh",
+          "romanization": "chanmureul kkieonda",
+          "english": "to pour cold water on",
+          "example": "모처럼 회복세를 보이던 증시에 예기치 못한 지정학적 악재가 찬물을 끼얹었다.",
+          "exampleVi": "Tin xấu địa chính trị bất ngờ đã dội gáo nước lạnh vào thị trường chứng khoán vừa mới có dấu hiệu phục hồi."
+        },
+        {
+          "id": "l5-idiomatic-expressions-09",
+          "korean": "제 살 깎아 먹기",
+          "meaning": "tự hại mình / cạnh tranh tự hủy",
+          "romanization": "je sal kkakka meokgi",
+          "english": "self-defeating competition",
+          "example": "업체 간의 무분별한 가격 인하 경쟁은 결국 업계 전체의 수익을 악화시키는 제 살 깎아 먹기에 불과하다.",
+          "exampleVi": "Cuộc đua giảm giá bừa bãi giữa các hãng rốt cuộc chỉ là hành động tự hại mình làm suy giảm lợi nhuận toàn ngành."
+        },
+        {
+          "id": "l5-idiomatic-expressions-10",
+          "korean": "도마 위에 오르다",
+          "meaning": "trở thành tâm điểm chỉ trích / mổ xẻ",
+          "romanization": "doma wie oreuda",
+          "english": "to come under fire / scrutiny",
+          "example": "대규모 회계 부정 의혹이 불거지면서 해당 기업의 도덕성이 여론의 도마 위에 올랐다.",
+          "exampleVi": "Khi nghi vấn gian lận kế toán quy mô lớn bùng nổ, đạo đức của doanh nghiệp đó lập tức trở thành tâm điểm mổ xẻ của dư luận."
+        },
+        {
+          "id": "l5-idiomatic-expressions-11",
+          "korean": "맥이 빠지다",
+          "meaning": "nhụt chí / mất hết sức lực",
+          "romanization": "maegi ppajida",
+          "english": "to lose heart / feel deflated",
+          "example": "수개월간 준비한 프로젝트가 예산 삭감으로 전면 보류되자 연구원들은 맥이 빠졌다.",
+          "exampleVi": "Khi dự án chuẩn bị suốt nhiều tháng bị hoãn toàn bộ do cắt giảm ngân sách, các nhà nghiên cứu đều nhụt chí."
+        },
+        {
+          "id": "l5-idiomatic-expressions-12",
+          "korean": "빛을 발하다",
+          "meaning": "tỏa sáng / phát huy giá trị",
+          "romanization": "bicheul balhada",
+          "english": "to shine / prove one's worth",
+          "example": "위기 국면에서 그동안 묵묵히 쌓아 온 위기 대응 매뉴얼과 팀워크가 진가를 드러내며 빛을 발했다.",
+          "exampleVi": "Trong giai đoạn khủng hoảng, quy trình ứng phó và tinh thần đồng đội tích lũy thầm lặng bấy lâu đã tỏa sáng phát huy giá trị."
+        },
+        {
+          "id": "l5-idiomatic-expressions-13",
+          "korean": "갈피를 못 잡다",
+          "meaning": "lúng túng mất phương hướng",
+          "romanization": "galpireul mot japda",
+          "english": "to be at a loss / disoriented",
+          "example": "정책 방향이 수시로 바뀌면서 현장 교사들과 학부모들은 갈피를 못 잡고 혼란스러워하고 있다.",
+          "exampleVi": "Do định hướng chính sách thay đổi liên tục, giáo viên và phụ huynh đều lúng túng mất phương hướng và hoang mang."
+        }
+      ]
+    },
+    {
+      "id": "u5-formal-verbs",
+      "title": "Động từ trang trọng văn viết",
+      "words": [
+        {
+          "id": "l5-formal-verbs-01",
+          "korean": "초래하다",
+          "meaning": "gây ra (hậu quả xấu)",
+          "romanization": "choraehada",
+          "english": "to bring about / cause",
+          "example": "안전 점검 소홀은 돌이킬 수 없는 대형 참사를 초래할 수 있다.",
+          "exampleVi": "Sự lơ là trong kiểm tra an toàn có thể gây ra thảm họa lớn không thể cứu vãn."
+        },
+        {
+          "id": "l5-formal-verbs-02",
+          "korean": "야기하다",
+          "meaning": "làm nảy sinh / châm ngòi",
+          "romanization": "yagihada",
+          "english": "to trigger / provoke",
+          "example": "부정확한 정보의 무분별한 확산은 불필요한 사회적 갈등과 혼란을 야기한다.",
+          "exampleVi": "Việc lan truyền bừa bãi thông tin thiếu chính xác làm nảy sinh xung đột và hỗn loạn xã hội không đáng có."
+        },
+        {
+          "id": "l5-formal-verbs-03",
+          "korean": "도출하다",
+          "meaning": "rút ra / đi đến (kết luận, thỏa thuận)",
+          "romanization": "dochulhada",
+          "english": "to derive / reach",
+          "example": "노사 양측은 마라톤협상 끝에 모두가 수용할 수 있는 합리적인 타협안을 도출했다.",
+          "exampleVi": "Sau cuộc đàm phán kéo dài, đại diện người lao động và chủ sử dụng đã đi đến phương án thỏa hiệp hợp lý mà hai bên đều chấp nhận."
+        },
+        {
+          "id": "l5-formal-verbs-04",
+          "korean": "촉구하다",
+          "meaning": "kêu gọi khẩn thiết / hối thúc",
+          "romanization": "chokguhada",
+          "english": "to urge / call for",
+          "example": "시민 단체들은 정부에 실효성 있는 기후 위기 대책 마련을 강력히 촉구했다.",
+          "exampleVi": "Các tổ chức dân sự mạnh mẽ kêu gọi chính phủ sớm đề ra biện pháp ứng phó khủng hoảng khí hậu hiệu quả."
+        },
+        {
+          "id": "l5-formal-verbs-05",
+          "korean": "규명하다",
+          "meaning": "làm sáng tỏ / xác minh rõ",
+          "romanization": "gyumyeonghada",
+          "english": "to clarify / investigate thoroughly",
+          "example": "조사위원회는 사고의 정확한 원인과 책임 소재를 한 점 의혹 없이 규명하겠다고 밝혔다.",
+          "exampleVi": "Ủy ban điều tra tuyên bố sẽ làm sáng tỏ nguyên nhân chính xác và trách nhiệm vụ tai nạn mà không để sót bất kỳ nghi vấn nào."
+        },
+        {
+          "id": "l5-formal-verbs-06",
+          "korean": "저해하다",
+          "meaning": "cản trở / làm suy giảm",
+          "romanization": "jeohaehada",
+          "english": "to impede / undermine",
+          "example": "불공정한 거래 관행은 시장의 건전한 경쟁과 혁신 의지를 심각하게 저해한다.",
+          "exampleVi": "Tập quán giao dịch bất công cản trở nghiêm trọng sự cạnh tranh lành mạnh và ý chí đổi mới của thị trường."
+        },
+        {
+          "id": "l5-formal-verbs-07",
+          "korean": "함양하다",
+          "meaning": "bồi dưỡng / trau dồi",
+          "romanization": "hamyanghada",
+          "english": "to cultivate / foster",
+          "example": "학교 교육은 단순한 지식 암기를 넘어 민주시민으로서의 소양을 함양하는 데 초점을 맞춰야 한다.",
+          "exampleVi": "Giáo dục nhà trường cần vượt lên trên việc học thuộc lòng đơn thuần để tập trung bồi dưỡng phẩm chất công dân dân chủ."
+        },
+        {
+          "id": "l5-formal-verbs-08",
+          "korean": "고취하다",
+          "meaning": "khơi dậy / cổ vũ tinh thần",
+          "romanization": "gochwihada",
+          "english": "to inspire / instill",
+          "example": "이번 문화 축제는 지역 주민들의 자긍심을 고취하고 공동체 의식을 강화하는 계기가 되었다.",
+          "exampleVi": "Lễ hội văn hóa lần này đã trở thành dịp khơi dậy lòng tự hào của cư dân địa phương và củng cố ý thức cộng đồng."
+        },
+        {
+          "id": "l5-formal-verbs-09",
+          "korean": "모색하다",
+          "meaning": "tìm kiếm / mày mò giải pháp",
+          "romanization": "mosaekhada",
+          "english": "to seek / explore solutions",
+          "example": "전통 산업이 디지털 전환의 파고 속에서 생존할 수 있는 새로운 활로를 모색하고 있다.",
+          "exampleVi": "Các ngành công nghiệp truyền thống đang tìm kiếm lối ra mới để tồn tại giữa làn sóng chuyển đổi số."
+        },
+        {
+          "id": "l5-formal-verbs-10",
+          "korean": "수반하다",
+          "meaning": "kéo theo / đi kèm với",
+          "romanization": "subanhada",
+          "english": "to accompany / entail",
+          "example": "구조 개혁은 단기적으로 고통과 비용을 수반하지만 장기적인 발전을 위해 반드시 필요하다.",
+          "exampleVi": "Cải cách cơ cấu kéo theo khó khăn và chi phí trong ngắn hạn nhưng tất yếu cần thiết cho sự phát triển lâu dài."
+        },
+        {
+          "id": "l5-formal-verbs-11",
+          "korean": "직면하다",
+          "meaning": "đối mặt trực tiếp với",
+          "romanization": "jingmyeonhada",
+          "english": "to face / confront",
+          "example": "인류는 기후 위기와 인구 구조 변화라는 전례 없는 복합적 도전에 직면해 있다.",
+          "exampleVi": "Nhân loại đang đối mặt với thách thức phức hợp chưa từng có là khủng hoảng khí hậu và biến đổi cơ cấu dân số."
+        },
+        {
+          "id": "l5-formal-verbs-12",
+          "korean": "대두되다",
+          "meaning": "nổi lên (như một vấn đề lớn)",
+          "romanization": "daedudoeda",
+          "english": "to emerge prominently",
+          "example": "원격 근무가 보편화되면서 직장과 사생활의 경계 모호화가 새로운 노동 문제로 대두되었다.",
+          "exampleVi": "Khi làm việc từ xa phổ biến, việc mờ ranh giới giữa công việc và đời tư đã nổi lên thành vấn đề lao động mới."
+        },
+        {
+          "id": "l5-formal-verbs-13",
+          "korean": "결여되다",
+          "meaning": "thiếu hụt / thiếu vắng",
+          "romanization": "gyeolyeodoeda",
+          "english": "to be lacking / devoid of",
+          "example": "공감과 책임 의식이 결여된 리더십은 위기 상황에서 구성원들의 신뢰를 얻지 못한다.",
+          "exampleVi": "Năng lực lãnh đạo thiếu vắng sự thấu cảm và tinh thần trách nhiệm sẽ không nhận được niềm tin từ tập thể khi khủng hoảng."
+        }
+      ]
+    },
+    {
+      "id": "u5-nuanced-adjectives",
+      "title": "Tính từ sắc thái cao cấp",
+      "words": [
+        {
+          "id": "l5-nuanced-adjectives-01",
+          "korean": "불가피하다",
+          "meaning": "không thể tránh khỏi",
+          "romanization": "bulgapihada",
+          "english": "inevitable / unavoidable",
+          "example": "원자재 가격이 급등한 상황에서 제품 단가 인상은 기업 입장에서 불가피한 선택이었다.",
+          "exampleVi": "Trong bối cảnh giá nguyên liệu tăng vọt, việc tăng đơn giá sản phẩm là lựa chọn không thể tránh khỏi của doanh nghiệp."
+        },
+        {
+          "id": "l5-nuanced-adjectives-02",
+          "korean": "지배적이다",
+          "meaning": "chiếm ưu thế / mang tính chi phối",
+          "romanization": "jibaejeogida",
+          "english": "dominant / prevailing",
+          "example": "전문가들 사이에서는 당분간 고금리 기조가 유지될 것이라는 전망이 지배적이다.",
+          "exampleVi": "Trong giới chuyên gia, nhận định rằng mặt bằng lãi suất cao sẽ còn duy trì trong thời gian tới đang chiếm ưu thế."
+        },
+        {
+          "id": "l5-nuanced-adjectives-03",
+          "korean": "팽배하다",
+          "meaning": "lan tràn / bao trùm (thường tiêu cực)",
+          "romanization": "paengbaehada",
+          "english": "prevalent / rampant",
+          "example": "결과만을 중시하는 성과 지상주의가 사회 전반에 팽배해지면서 과정의 공정성이 훼손되고 있다.",
+          "exampleVi": "Khi chủ nghĩa thành tích chỉ coi trọng kết quả lan tràn khắp xã hội, tính công bằng của quá trình đang bị tổn hại."
+        },
+        {
+          "id": "l5-nuanced-adjectives-04",
+          "korean": "미흡하다",
+          "meaning": "chưa đầy đủ / còn thiếu sót",
+          "romanization": "miheupada",
+          "english": "insufficient / inadequate",
+          "example": "신종 금융 사기 수법이 날로 교묘해지고 있으나 이에 대응할 법적 제도는 여전히 미흡하다.",
+          "exampleVi": "Thủ đoạn lừa đảo tài chính mới ngày càng tinh vi nhưng khung pháp lý ứng phó vẫn còn nhiều thiếu sót."
+        },
+        {
+          "id": "l5-nuanced-adjectives-05",
+          "korean": "막대하다",
+          "meaning": "to lớn / khổng lồ",
+          "romanization": "makdaehada",
+          "english": "enormous / immense",
+          "example": "초기 대응이 늦어지면서 전염병 확산으로 인한 사회·경제적 손실이 막대하게 불어났다.",
+          "exampleVi": "Do ứng phó ban đầu chậm trễ, thiệt hại kinh tế – xã hội từ sự lây lan dịch bệnh đã phình to khổng lồ."
+        },
+        {
+          "id": "l5-nuanced-adjectives-06",
+          "korean": "현저하다",
+          "meaning": "rõ rệt / đáng kể",
+          "romanization": "hyeonjeohada",
+          "english": "marked / conspicuous",
+          "example": "신규 설비를 도입한 이후 생산 효율이 이전보다 현저하게 향상된 것으로 나타났다.",
+          "exampleVi": "Sau khi đưa vào thiết bị mới, hiệu suất sản xuất cho thấy sự cải thiện rõ rệt so với trước đây."
+        },
+        {
+          "id": "l5-nuanced-adjectives-07",
+          "korean": "치열하다",
+          "meaning": "quyết liệt / gay gắt",
+          "romanization": "chiyeolhada",
+          "english": "fierce / intense",
+          "example": "미래 모빌리티 시장의 주도권을 선점하기 위한 글로벌 완성차 업체들의 경쟁이 치열하다.",
+          "exampleVi": "Cuộc cạnh tranh giành quyền dẫn đầu thị trường di chuyển tương lai giữa các hãng xe toàn cầu diễn ra vô cùng gay gắt."
+        },
+        {
+          "id": "l5-nuanced-adjectives-08",
+          "korean": "시급하다",
+          "meaning": "cấp bách / khẩn thiết",
+          "romanization": "sigeupada",
+          "english": "urgent / pressing",
+          "example": "지역 소멸 위기를 막기 위해서는 지방 청년 일자리 창출과 정주 여건 개선이 시급하다.",
+          "exampleVi": "Để ngăn chặn nguy cơ biến mất của các địa phương, việc tạo việc làm cho thanh niên và cải thiện điều kiện định cư là rất cấp bách."
+        },
+        {
+          "id": "l5-nuanced-adjectives-09",
+          "korean": "확고하다",
+          "meaning": "vững chắc / kiên định",
+          "romanization": "hwakgohada",
+          "english": "firm / steadfast",
+          "example": "어떠한 외압에도 흔들리지 않는 확고한 원칙이 있어야 조직의 신뢰를 지킬 수 있다.",
+          "exampleVi": "Phải có nguyên tắc vững chắc không lung lay trước bất kỳ sức ép nào từ bên ngoài mới giữ được uy tín của tổ chức."
+        },
+        {
+          "id": "l5-nuanced-adjectives-10",
+          "korean": "모호하다",
+          "meaning": "mơ hồ / không rõ ràng",
+          "romanization": "mohohada",
+          "english": "ambiguous / vague",
+          "example": "책임 범위가 모호하게 규정된 계약 조항은 추후 당사자 간 분쟁의 불씨가 되기 쉽다.",
+          "exampleVi": "Điều khoản hợp đồng quy định phạm vi trách nhiệm mơ hồ rất dễ trở thành mồi lửa cho tranh chấp sau này."
+        },
+        {
+          "id": "l5-nuanced-adjectives-11",
+          "korean": "방대하다",
+          "meaning": "đồ sộ / bao la (dữ liệu, kiến thức)",
+          "romanization": "bangdaehada",
+          "english": "vast / massive",
+          "example": "인공 지능은 방대한 문헌 자료를 순식간에 분석해 핵심 정보를 요약하는 데 강점을 보인다.",
+          "exampleVi": "Trí tuệ nhân tạo thể hiện thế mạnh trong việc phân tích khối lượng tài liệu đồ sộ trong chớp mắt để tóm tắt thông tin cốt lõi."
+        },
+        {
+          "id": "l5-nuanced-adjectives-12",
+          "korean": "절실하다",
+          "meaning": "thiết tha / bức thiết",
+          "romanization": "jeolsilhada",
+          "english": "desperate / keenly needed",
+          "example": "재난 피해 주민들의 일상 회복을 위해서는 단발성 지원보다 지속적인 심리 치료가 절실하다.",
+          "exampleVi": "Để người dân vùng thiên tai trở lại nhịp sống thường nhật, điều trị tâm lý lâu dài là vô cùng bức thiết hơn là hỗ trợ một lần."
+        },
+        {
+          "id": "l5-nuanced-adjectives-13",
+          "korean": "단호하다",
+          "meaning": "dứt khoát / kiên quyết",
+          "romanization": "danhohada",
+          "english": "resolute / firm",
+          "example": "당국은 시장 질서를 교란하는 불법 행위에 대해 무관용 원칙으로 단호하게 대처하겠다고 선언했다.",
+          "exampleVi": "Cơ quan chức năng tuyên bố sẽ xử lý dứt khoát theo nguyên tắc không khoan nhượng đối với hành vi trái phép gây rối loạn thị trường."
+        }
+      ]
+    },
+    {
+      "id": "u5-chart-analysis",
+      "title": "Từ vựng phân tích biểu đồ (Bài viết 53)",
+      "words": [
+        {
+          "id": "l5-chart-analysis-01",
+          "korean": "급증하다",
+          "meaning": "tăng vọt đột ngột",
+          "romanization": "geupjeunghada",
+          "english": "to surge sharply",
+          "example": "비대면 거래가 확산되면서 최근 5년간 모바일 결제 이용액이 3배 이상 급증했다.",
+          "exampleVi": "Khi giao dịch không tiếp xúc lan rộng, giá trị thanh toán di động trong 5 năm gần đây đã tăng vọt hơn 3 lần."
+        },
+        {
+          "id": "l5-chart-analysis-02",
+          "korean": "급감하다",
+          "meaning": "giảm mạnh đột ngột",
+          "romanization": "geupgamhada",
+          "english": "to plummet / drop sharply",
+          "example": "감염병 유행 기간 동안 해외 출국자 수가 전년 대비 80% 가까이 급감하는 추세를 보였다.",
+          "exampleVi": "Trong thời kỳ dịch bệnh bùng phát, số người xuất cảnh ra nước ngoài giảm mạnh gần 80% so với năm trước."
+        },
+        {
+          "id": "l5-chart-analysis-03",
+          "korean": "완만하다",
+          "meaning": "thoai thoải / tăng giảm nhẹ đều",
+          "romanization": "wanmanhada",
+          "english": "gradual / moderate",
+          "example": "초기에는 가파르게 상승하던 가입자 수가 2022년 이후에는 완만한 증가세로 돌아섰다.",
+          "exampleVi": "Số lượng người đăng ký vốn tăng dốc giai đoạn đầu đã chuyển sang đà tăng nhẹ đều kể từ sau năm 2022."
+        },
+        {
+          "id": "l5-chart-analysis-04",
+          "korean": "정체되다",
+          "meaning": "chững lại / trì trệ",
+          "romanization": "jeongchedoeda",
+          "english": "to stagnate",
+          "example": "신규 수요가 포화 상태에 이르면서 해당 시장의 매출 규모는 3년째 정체된 상태를 유지하고 있다.",
+          "exampleVi": "Khi nhu cầu mới đạt ngưỡng bão hòa, quy mô doanh thu thị trường đó duy trì trạng thái chững lại sang năm thứ 3."
+        },
+        {
+          "id": "l5-chart-analysis-05",
+          "korean": "육박하다",
+          "meaning": "tiến sát / xấp xỉ chạm mức",
+          "romanization": "yukbakhada",
+          "english": "to approach / near",
+          "example": "지난해 기준 국내 스마트폰 보급률은 전 연령대에서 평균 95%에 육박하는 것으로 조사되었다.",
+          "exampleVi": "Tính đến năm ngoái, tỷ lệ phổ cập điện thoại thông minh trong nước được khảo sát tiến sát mức trung bình 95% ở mọi độ tuổi."
+        },
+        {
+          "id": "l5-chart-analysis-06",
+          "korean": "상회하다",
+          "meaning": "vượt lên trên / cao hơn mức",
+          "romanization": "sanghoehada",
+          "english": "to exceed / surpass",
+          "example": "올해 2분기 수출 실적은 시장의 당초 예상치를 크게 상회하며 호조세를 기록했다.",
+          "exampleVi": "Kết quả xuất khẩu quý 2 năm nay vượt xa mức dự báo ban đầu của thị trường, ghi nhận đà tăng trưởng khả quan."
+        },
+        {
+          "id": "l5-chart-analysis-07",
+          "korean": "하회하다",
+          "meaning": "thấp hơn / dưới mức",
+          "romanization": "hahoehada",
+          "english": "to fall below",
+          "example": "청년층의 경제 활동 참가율이 전국 평균을 크게 하회하는 현상이 지속되고 있다.",
+          "exampleVi": "Hiện tượng tỷ lệ tham gia hoạt động kinh tế của thanh niên thấp hơn nhiều so với mức trung bình toàn quốc vẫn tiếp diễn."
+        },
+        {
+          "id": "l5-chart-analysis-08",
+          "korean": "과반수",
+          "meaning": "quá bán (trên 50%)",
+          "romanization": "gwabansu",
+          "english": "majority (over half)",
+          "example": "설문 조사 결과 응답자의 과반수인 62%가 주 4일제 도입에 찬성하는 것으로 나타났다.",
+          "exampleVi": "Kết quả khảo sát cho thấy quá bán số người trả lời, chiếm 62%, ủng hộ áp dụng chế độ làm việc 4 ngày một tuần."
+        },
+        {
+          "id": "l5-chart-analysis-09",
+          "korean": "압도적이다",
+          "meaning": "áp đảo",
+          "romanization": "apdojeogida",
+          "english": "overwhelming",
+          "example": "온라인 쇼핑 이용 이유로는 '시간과 장소의 제약 없음'이 압도적인 1위를 차지했다.",
+          "exampleVi": "Về lý do sử dụng mua sắm trực tuyến, 'không bị giới hạn thời gian và địa điểm' chiếm vị trí số 1 áp đảo."
+        },
+        {
+          "id": "l5-chart-analysis-10",
+          "korean": "추이",
+          "meaning": "xu hướng biến thiên theo thời gian",
+          "romanization": "chui",
+          "english": "trend / trajectory",
+          "example": "위 그래프는 최근 10년간 연령별 독서율의 변화 추이를 한눈에 보여 준다.",
+          "exampleVi": "Biểu đồ trên cho thấy bao quát xu hướng biến thiên tỷ lệ đọc sách theo độ tuổi trong 10 năm gần đây."
+        },
+        {
+          "id": "l5-chart-analysis-11",
+          "korean": "격차",
+          "meaning": "khoảng cách / độ chênh lệch",
+          "romanization": "gyeokcha",
+          "english": "gap / disparity",
+          "example": "수도권과 비수도권 간의 의료 인프라 격차가 해를 거듭할수록 더욱 벌어지고 있다.",
+          "exampleVi": "Khoảng cách về hạ tầng y tế giữa vùng thủ đô và ngoài thủ đô ngày càng nới rộng qua từng năm."
+        },
+        {
+          "id": "l5-chart-analysis-12",
+          "korean": "비중",
+          "meaning": "tỷ trọng",
+          "romanization": "bijung",
+          "english": "proportion / share",
+          "example": "전체 에너지 소비에서 신재생 에너지가 차지하는 비중은 아직 10% 미만에 머물러 있다.",
+          "exampleVi": "Tỷ trọng năng lượng tái tạo trong tổng tiêu thụ năng lượng vẫn đang dừng ở mức dưới 10%."
+        },
+        {
+          "id": "l5-chart-analysis-13",
+          "korean": "반등하다",
+          "meaning": "bật tăng trở lại / đảo chiều tăng",
+          "romanization": "bandeunghada",
+          "english": "to rebound",
+          "example": "하락세를 이어 가던 소비 지수가 연말 할인 행사에 힘입어 4분기에 소폭 반등했다.",
+          "exampleVi": "Chỉ số tiêu dùng vốn duy trì đà giảm đã bật tăng nhẹ trở lại vào quý 4 nhờ các chương trình giảm giá cuối năm."
+        }
+      ]
+    }
+  ]
+}

@@ -54,12 +54,12 @@ function isReadingResult(val: unknown): val is ReadingResult {
   return typeof obj.passage === 'string' && Array.isArray(obj.questions);
 }
 
-function inferDeckLevel(deck?: Deck): 1 | 2 | 3 | 4 {
+function inferDeckLevel(deck?: Deck): 1 | 2 | 3 | 4 | 5 | 6 {
   if (!deck) return 1;
   const unit = getUnit(deck.id);
-  if (unit) return Math.min(4, Math.max(1, unit.level)) as 1 | 2 | 3 | 4;
-  const match = deck.name.match(/TOPIK\s+([1-4])/i);
-  if (match) return Number(match[1]) as 1 | 2 | 3 | 4;
+  if (unit) return Math.min(6, Math.max(1, unit.level)) as 1 | 2 | 3 | 4 | 5 | 6;
+  const match = deck.name.match(/TOPIK\s+([1-6])/i);
+  if (match) return Number(match[1]) as 1 | 2 | 3 | 4 | 5 | 6;
   return 1;
 }
 

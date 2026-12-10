@@ -4,6 +4,10 @@ import hangulData from './hangul.json';
 import imagesList from './images.json';
 import level1Data from './levels/level-1.json';
 import level2Data from './levels/level-2.json';
+import level3Data from './levels/level-3.json';
+import level4Data from './levels/level-4.json';
+import level5Data from './levels/level-5.json';
+import level6Data from './levels/level-6.json';
 
 type RawUnitFile = {
   level: number;
@@ -20,6 +24,10 @@ const sources: RawUnitFile[] = [
   hangulData as RawUnitFile,
   level1Data as RawUnitFile,
   level2Data as RawUnitFile,
+  level3Data as RawUnitFile,
+  level4Data as RawUnitFile,
+  level5Data as RawUnitFile,
+  level6Data as RawUnitFile,
 ];
 
 const units: Unit[] = [];

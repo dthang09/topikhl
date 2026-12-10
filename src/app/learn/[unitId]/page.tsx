@@ -3,15 +3,66 @@
 import Link from 'next/link';
 import { useParams, useSearchParams } from 'next/navigation';
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { ExercisePlayer, type ExerciseCompletePayload } from '@/components/ExercisePlayer';
 import { Flashcard, VoiceGuideBanner } from '@/components/Flashcard';
 import { useSettings } from '@/components/SettingsProvider';
 import { getDeck, getDeckAsync, getUnit } from '@/data/roadmap';
 import { db } from '@/lib/db';
-import { markUnitLearned } from '@/lib/progress';
+import {
+  availableTypes,
+  generateExercises,
+  type Exercise,
+  type ExerciseType,
+  type Section,
+} from '@/lib/exercises';
+import {
+  markUnitLearned,
+  orderedUnits,
+  saveQuizScore,
+  UNLOCK_THRESHOLD,
+} from '@/lib/progress';
 import { localDate, newCard, review, type Grade } from '@/lib/srs';
 import { logActivity } from '@/lib/streak';
 import { hasKoreanVoice } from '@/lib/tts';
 import type { CardState, Deck, Unit, Word } from '@/lib/types';
+
+function buildMixedSections(
+  words: Word[],
+  total: number,
+  hasVoice: boolean,
+): Section[] {
+  const excluded = new Set<ExerciseType>(['trace', 'reading']);
+  if (!hasVoice) excluded.add('listen-write');
+
+  const pool = availableTypes(words).filter((t) => !excluded.has(t));
+  if (pool.length === 0) return [];
+
+  const counts = new Map<ExerciseType, number>();
+  let remaining = total;
+
+  if (pool.includes('match') && pool.length > 1) {
+    counts.set('match', 1);
+    remaining -= 1;
+  }
+
+  const others = pool.filter((t) => !counts.has(t));
+  if (others.length > 0 && remaining > 0) {
+    const base = Math.floor(remaining / others.length);
+    let rem = remaining % others.length;
+    for (const type of others) {
+      const extra = rem > 0 ? 1 : 0;
+      if (rem > 0) rem -= 1;
+      const c = base + extra;
+      if (c > 0) counts.set(type, c);
+    }
+  } else if (pool.length === 1) {
+    counts.set(pool[0], total);
+  }
+
+  return pool
+    .map((type) => ({ type, count: counts.get(type) ?? 0 }))
+    .filter((s) => s.count > 0);
+}
 
 type Stage = 'flashcard' | 'practice' | 'quiz';
 
@@ -49,6 +100,22 @@ function LearnContent() {
   const [stats, setStats] = useState<SessionStats>({ graded: 0, againCount: 0 });
   const [finished, setFinished] = useState(false);
 
+  const [practiceExercises, setPracticeExercises] = useState<Exercise[]>([]);
+  const [practiceRunId, setPracticeRunId] = useState(0);
+  const [quizExercises, setQuizExercises] = useState<Exercise[]>([]);
+  const [quizRunId, setQuizRunId] = useState(0);
+  const [quizOutcome, setQuizOutcome] = useState<{
+    passed: boolean;
+    percent: number;
+  } | null>(null);
+
+  const nextUnit = useMemo(() => {
+    if (!unit) return undefined;
+    const sorted = orderedUnits();
+    const idx = sorted.findIndex((u) => u.id === unit.id);
+    return idx >= 0 && idx + 1 < sorted.length ? sorted[idx + 1] : undefined;
+  }, [unit]);
+
   useEffect(() => {
     let active = true;
     void hasKoreanVoice().then((available) => {
@@ -71,6 +138,9 @@ function LearnContent() {
       setStage('flashcard');
       setCompletedIds([]);
       setStats({ graded: 0, againCount: 0 });
+      setPracticeExercises([]);
+      setQuizExercises([]);
+      setQuizOutcome(null);
 
       const targetDeckId = deckIdParam ?? unit?.deckId ?? unitId;
       const resolvedDeck =
@@ -180,6 +250,91 @@ function LearnContent() {
     setStage('flashcard');
   };
 
+  const startPracticeStage = useCallback(() => {
+    if (!deck) return;
+    const sections = buildMixedSections(deck.words, 10, hasVoice);
+    const seed = Date.now() & 0xffffffff;
+    setPracticeExercises(
+      generateExercises(deck.words, sections, {
+        seed,
+        direction: 'mixed',
+        order: 'shuffled',
+      }),
+    );
+    setPracticeRunId((prev) => prev + 1);
+    setStage('practice');
+  }, [deck, hasVoice]);
+
+  const startQuizStage = useCallback(() => {
+    if (!deck) return;
+    const sections = buildMixedSections(deck.words, 10, hasVoice);
+    const seed = (Date.now() ^ 0x5a5a5a5a) & 0xffffffff;
+    setQuizExercises(
+      generateExercises(deck.words, sections, {
+        seed,
+        direction: 'mixed',
+        order: 'shuffled',
+      }),
+    );
+    setQuizOutcome(null);
+    setQuizRunId((prev) => prev + 1);
+    setStage('quiz');
+  }, [deck, hasVoice]);
+
+  const handleStageSelect = (target: Stage) => {
+    if (target === 'practice') {
+      if (practiceExercises.length === 0) {
+        startPracticeStage();
+      } else {
+        setStage('practice');
+      }
+      return;
+    }
+    if (target === 'quiz') {
+      if (quizExercises.length === 0) {
+        startQuizStage();
+      } else {
+        setStage('quiz');
+      }
+      return;
+    }
+    setStage('flashcard');
+  };
+
+  const handleQuizComplete = useCallback(
+    async ({ score, total, wrongWords }: ExerciseCompletePayload) => {
+      const ratio = total > 0 ? score / total : 0;
+      const passed = ratio >= UNLOCK_THRESHOLD;
+      setQuizOutcome({
+        passed,
+        percent: Math.round(ratio * 100),
+      });
+
+      const today = localDate();
+      if (unit) {
+        await saveQuizScore(unit.id, ratio);
+      }
+
+      if (wrongWords.length > 0) {
+        const updates: Record<string, CardState> = {};
+        for (const w of wrongWords) {
+          const existing = await db.cards.get(w.id);
+          const resetCard = review(
+            existing ?? newCard(w.id, today),
+            'again',
+            today,
+          );
+          await db.cards.put(resetCard);
+          updates[w.id] = resetCard;
+        }
+        setCardsMap((prev) => ({ ...prev, ...updates }));
+      }
+
+      await logActivity('review', today);
+    },
+    [unit],
+  );
+
   if (loading) {
     return (
       <div className="mx-auto max-w-3xl space-y-6">
@@ -253,7 +408,7 @@ function LearnContent() {
             <button
               key={item.id}
               type="button"
-              onClick={() => setStage(item.id)}
+              onClick={() => handleStageSelect(item.id)}
               className={`flex items-center justify-center gap-1.5 rounded-xl px-2 py-2.5 text-xs font-bold transition sm:text-sm ${
                 active
                   ? 'bg-indigo-600 text-white shadow-sm dark:bg-indigo-500'
@@ -331,12 +486,13 @@ function LearnContent() {
               </div>
 
               <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-                <Link
-                  href="/review"
+                <button
+                  type="button"
+                  onClick={startPracticeStage}
                   className="rounded-2xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-400"
                 >
-                  Ôn tập hôm nay
-                </Link>
+                  Sang bước 2: Luyện tập →
+                </button>
                 <button
                   type="button"
                   onClick={handleRestart}
@@ -370,48 +526,106 @@ function LearnContent() {
         </div>
       )}
 
-      {/* Stage 2 & 3 placeholders for Task 6 */}
+      {/* Stage 2: Practice */}
       {stage === 'practice' && (
-        <div className="mx-auto max-w-xl rounded-3xl border border-slate-200 bg-white p-8 text-center shadow-sm dark:border-slate-800 dark:bg-slate-900">
-          <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-indigo-50 text-2xl dark:bg-indigo-500/15">
-            ⚡
+        <div className="space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-xs dark:border-slate-800 dark:bg-slate-900">
+            <span className="font-semibold text-slate-600 dark:text-slate-300">
+              Luyện tập nhanh các từ trong bài này
+            </span>
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={startPracticeStage}
+                className="font-bold text-indigo-600 hover:underline dark:text-indigo-400"
+              >
+                Tạo bộ câu hỏi mới
+              </button>
+              <Link
+                href={`/practice?deckId=${encodeURIComponent(deck.id)}`}
+                className="rounded-xl bg-indigo-50 px-3 py-1.5 font-bold text-indigo-700 transition hover:bg-indigo-100 dark:bg-indigo-500/15 dark:text-indigo-300"
+              >
+                Tuỳ chỉnh bài tập ↗
+              </Link>
+            </div>
           </div>
-          <h2 className="text-lg font-bold text-slate-900 dark:text-white">
-            Bước 2: Luyện tập
-          </h2>
-          <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
-            Sẽ kích hoạt ở bước luyện tập (trắc nghiệm, gõ từ, nghe chọn và điền
-            chỗ trống).
-          </p>
-          <button
-            type="button"
-            onClick={() => setStage('flashcard')}
-            className="mt-5 rounded-2xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-400"
-          >
-            Quay lại học Flashcard
-          </button>
+
+          <ExercisePlayer
+            key={`practice-${practiceRunId}`}
+            exercises={practiceExercises}
+            hasVoice={hasVoice}
+            showRomanization={settings.showRomanization}
+            title="Luyện tập"
+            onComplete={() => {
+              void logActivity('review');
+            }}
+            onExit={startQuizStage}
+            exitLabel="Sang bước 3: Kiểm tra →"
+          />
         </div>
       )}
 
+      {/* Stage 3: Unlock Quiz (fixed 10 questions, >= 80% unlocks next unit) */}
       {stage === 'quiz' && (
-        <div className="mx-auto max-w-xl rounded-3xl border border-slate-200 bg-white p-8 text-center shadow-sm dark:border-slate-800 dark:bg-slate-900">
-          <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-teal-50 text-2xl dark:bg-teal-500/15">
-            🎯
+        <div className="space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-teal-200/80 bg-teal-50/70 px-4 py-3 text-xs text-teal-900 dark:border-teal-500/30 dark:bg-teal-500/10 dark:text-teal-200">
+            <span className="font-semibold">
+              Bài kiểm tra gồm 10 câu trộn nhiều dạng · Đạt tối thiểu 80% để mở
+              khoá bài tiếp theo.
+            </span>
+            <button
+              type="button"
+              onClick={startQuizStage}
+              className="font-bold text-teal-700 hover:underline dark:text-teal-300"
+            >
+              Làm đề mới
+            </button>
           </div>
-          <h2 className="text-lg font-bold text-slate-900 dark:text-white">
-            Bước 3: Kiểm tra mở khoá bài tiếp theo
-          </h2>
-          <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
-            Sẽ kích hoạt ở bước luyện tập (đạt tối thiểu 80% để mở khoá bài tiếp
-            theo).
-          </p>
-          <button
-            type="button"
-            onClick={() => setStage('flashcard')}
-            className="mt-5 rounded-2xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-400"
-          >
-            Quay lại học Flashcard
-          </button>
+
+          <ExercisePlayer
+            key={`quiz-${quizRunId}`}
+            exercises={quizExercises}
+            hasVoice={hasVoice}
+            showRomanization={settings.showRomanization}
+            title="Kiểm tra mở khoá"
+            onComplete={(payload) => {
+              void handleQuizComplete(payload);
+            }}
+            summaryExtra={
+              quizOutcome && (
+                <div
+                  className={`rounded-2xl border p-4 text-sm font-semibold ${
+                    quizOutcome.passed
+                      ? 'border-emerald-300 bg-emerald-50 text-emerald-900 dark:border-emerald-500/40 dark:bg-emerald-500/15 dark:text-emerald-200'
+                      : 'border-amber-300 bg-amber-50 text-amber-900 dark:border-amber-500/40 dark:bg-amber-500/15 dark:text-amber-200'
+                  }`}
+                >
+                  {quizOutcome.passed ? (
+                    <div className="space-y-3">
+                      <p className="text-base font-bold">
+                        Đã mở khoá bài tiếp theo! 🎉
+                      </p>
+                      {nextUnit && (
+                        <Link
+                          href={`/learn/${nextUnit.id}`}
+                          className="inline-flex items-center justify-center rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white transition hover:bg-emerald-700"
+                        >
+                          Học tiếp: {nextUnit.title} →
+                        </Link>
+                      )}
+                    </div>
+                  ) : (
+                    <p>
+                      Bạn đạt {quizOutcome.percent}%. Cần tối thiểu 80% để mở
+                      khoá bài tiếp theo — các từ sai đã được đưa về ôn ngay!
+                    </p>
+                  )}
+                </div>
+              )
+            }
+            onExit={startQuizStage}
+            exitLabel="Thử lại bài kiểm tra"
+          />
         </div>
       )}
     </div>

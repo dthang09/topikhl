@@ -255,6 +255,7 @@ export async function aiReading(
 export async function generateDeckImages(
   deckId: string,
   onProgress: (done: number, total: number) => void,
+  maxImages?: number,
 ): Promise<{ generated: number; stoppedByQuota: boolean }> {
   const deck = await db.decks.get(deckId);
   if (!deck) {
@@ -262,9 +263,19 @@ export async function generateDeckImages(
     return { generated: 0, stoppedByQuota: false };
   }
 
-  const targets = deck.words.filter(
+  const candidates = deck.words.filter(
     (w) => Boolean(w.english?.trim()) && !w.image,
   );
+  const targets =
+    typeof maxImages === 'number' && maxImages > 0
+      ? candidates.slice(
+          0,
+          Math.max(
+            0,
+            maxImages - deck.words.filter((w) => Boolean(w.image)).length,
+          ),
+        )
+      : candidates;
   const total = targets.length;
   onProgress(0, total);
 

@@ -31,6 +31,8 @@ export function ExercisePicker({
   allowedTypes,
   hasVoice = true,
   allowReading = false,
+  locked = false,
+  allowAllPlanned = false,
 }: {
   value: Section[];
   onChange: (next: Section[]) => void;
@@ -38,12 +40,20 @@ export function ExercisePicker({
   allowedTypes?: ExerciseType[];
   hasVoice?: boolean;
   allowReading?: boolean;
+  locked?: boolean;
+  allowAllPlanned?: boolean;
 }) {
   const types =
     allowedTypes ??
     (allowReading ? [...DEFAULT_TYPES, 'reading'] : DEFAULT_TYPES);
 
   const getDisabledReason = (type: ExerciseType): string | null => {
+    if (allowAllPlanned) {
+      if (type === 'listen-write' && !hasVoice) {
+        return 'Thiết bị chưa có giọng đọc tiếng Hàn';
+      }
+      return null;
+    }
     if (type === 'reading' && allowReading) {
       return words.length === 0 ? 'Chưa có từ vựng nào' : null;
     }
@@ -65,6 +75,7 @@ export function ExercisePicker({
   }, 0);
 
   const toggleType = (type: ExerciseType) => {
+    if (locked) return;
     if (sectionMap.has(type)) {
       onChange(value.filter((s) => s.type !== type));
     } else {
@@ -74,6 +85,7 @@ export function ExercisePicker({
   };
 
   const updateCount = (type: ExerciseType, raw: string) => {
+    if (locked) return;
     const parsed = Number.parseInt(raw, 10);
     const clamped = Number.isFinite(parsed)
       ? Math.min(50, Math.max(1, parsed))
@@ -84,6 +96,7 @@ export function ExercisePicker({
   };
 
   const applyPreset = (targetTotal: number) => {
+    if (locked) return;
     const enabled = types.filter((t) => getDisabledReason(t) === null);
     const preferred = enabled.filter((t) => t !== 'trace' && t !== 'reading');
     const pool = preferred.length > 0 ? preferred : enabled;
@@ -139,8 +152,9 @@ export function ExercisePicker({
             <button
               key={preset.label}
               type="button"
+              disabled={locked}
               onClick={() => applyPreset(preset.total)}
-              className="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 transition hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-indigo-500 dark:hover:bg-indigo-500/15"
+              className="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 transition hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-indigo-500 dark:hover:bg-indigo-500/15"
             >
               {preset.label}
             </button>
@@ -156,30 +170,35 @@ export function ExercisePicker({
         {types.map((type) => {
           const reason = getDisabledReason(type);
           const disabled = reason !== null;
+          const isLockedOrDisabled = disabled || locked;
           const checked = !disabled && sectionMap.has(type);
           const count = sectionMap.get(type) ?? (type === 'match' ? 1 : 5);
 
           return (
             <div
               key={type}
-              className={`flex items-center justify-between gap-3 rounded-2xl border p-3.5 transition ${
+              className={`flex flex-col justify-between gap-2.5 rounded-2xl border p-3.5 transition ${
                 disabled
                   ? 'border-slate-200/70 bg-slate-50/70 opacity-60 dark:border-slate-800 dark:bg-slate-900/50'
                   : checked
-                    ? 'border-indigo-400 bg-indigo-50/50 dark:border-indigo-500/60 dark:bg-indigo-500/10'
-                    : 'border-slate-200 bg-white hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900'
+                    ? `border-indigo-400 bg-indigo-50/50 dark:border-indigo-500/60 dark:bg-indigo-500/10 ${locked ? 'opacity-75' : ''}`
+                    : `border-slate-200 bg-white hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900 ${locked ? 'opacity-65' : ''}`
               }`}
             >
-              <label className="flex min-w-0 flex-1 cursor-pointer items-start gap-3">
+              <label
+                className={`flex min-w-0 items-start gap-3 ${
+                  isLockedOrDisabled ? 'cursor-not-allowed' : 'cursor-pointer'
+                }`}
+              >
                 <input
                   type="checkbox"
                   checked={checked}
-                  disabled={disabled}
+                  disabled={isLockedOrDisabled}
                   onChange={() => toggleType(type)}
-                  className="mt-0.5 h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 disabled:cursor-not-allowed"
+                  className="mt-0.5 h-4 w-4 shrink-0 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 disabled:cursor-not-allowed"
                 />
-                <div className="min-w-0">
-                  <p className="text-sm font-bold text-slate-900 dark:text-white">
+                <div className="min-w-0 flex-1">
+                  <p className="text-sm font-bold leading-snug text-slate-900 dark:text-white">
                     {EXERCISE_LABELS[type]}
                   </p>
                   {reason && (
@@ -191,7 +210,7 @@ export function ExercisePicker({
               </label>
 
               {checked && (
-                <div className="flex items-center gap-1.5">
+                <div className="flex items-center gap-1.5 pl-7">
                   {type === 'reading' ? (
                     <span className="rounded-lg bg-indigo-100 px-2.5 py-1 text-xs font-bold text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300">
                       1 bài
@@ -203,9 +222,10 @@ export function ExercisePicker({
                         min={1}
                         max={50}
                         value={count}
+                        disabled={locked}
                         onChange={(e) => updateCount(type, e.target.value)}
                         aria-label={`Số câu ${EXERCISE_LABELS[type]}`}
-                        className="w-16 rounded-xl border border-slate-300 bg-white px-2.5 py-1 text-center text-sm font-bold text-slate-900 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                        className="w-16 rounded-xl border border-slate-300 bg-white px-2.5 py-1 text-center text-sm font-bold text-slate-900 outline-none focus:border-indigo-500 disabled:cursor-not-allowed disabled:opacity-60 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                       />
                       <span className="text-xs text-slate-500 dark:text-slate-400">
                         {type === 'match' ? 'nhóm' : 'câu'}

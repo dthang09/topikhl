@@ -195,6 +195,55 @@ describe('aiClient', () => {
     expect(saved?.words.find((w) => w.id === 'w3')?.image).toBeUndefined();
   });
 
+  it('generateDeckImages respects maxImages minus existing images', async () => {
+    await savePassword('ok-pw');
+    const deck: Deck = {
+      id: 'upload-max',
+      name: 'Max Test',
+      source: 'upload',
+      createdAt: 1,
+      words: [
+        { id: 'w1', korean: '물', meaning: 'nước', english: 'water', image: 'https://existing/water.png' },
+        { id: 'w2', korean: '사과', meaning: 'táo', english: 'apple' },
+        { id: 'w3', korean: '책', meaning: 'sách', english: 'book' },
+        { id: 'w4', korean: '집', meaning: 'nhà', english: 'house' },
+      ],
+    };
+    await db.decks.put(deck);
+
+    const fetchMock = vi
+      .fn<typeof fetch>()
+      .mockResolvedValueOnce(jsonResponse({ url: 'https://blob.example/apple.png' }))
+      .mockResolvedValueOnce(jsonResponse({ url: 'https://blob.example/book.png' }));
+    vi.stubGlobal('fetch', fetchMock);
+
+    const progress: [number, number][] = [];
+    const result = await generateDeckImages(
+      'upload-max',
+      (done, total) => {
+        progress.push([done, total]);
+      },
+      3,
+    );
+
+    expect(result).toEqual({ generated: 2, stoppedByQuota: false });
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(progress).toEqual([
+      [0, 2],
+      [1, 2],
+      [2, 2],
+    ]);
+
+    const saved = await db.decks.get('upload-max');
+    expect(saved?.words.find((w) => w.id === 'w2')?.image).toBe(
+      'https://blob.example/apple.png',
+    );
+    expect(saved?.words.find((w) => w.id === 'w3')?.image).toBe(
+      'https://blob.example/book.png',
+    );
+    expect(saved?.words.find((w) => w.id === 'w4')?.image).toBeUndefined();
+  });
+
   it('aiGenerateVocab sends options to /api/ai/vocab and returns generated words', async () => {
     await savePassword('ok-pw');
     const words = [

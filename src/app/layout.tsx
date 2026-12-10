@@ -5,14 +5,14 @@ import { SettingsProvider } from '@/components/SettingsProvider';
 import './globals.css';
 
 const beVietnamPro = Be_Vietnam_Pro({
-  variable: '--font-vi',
+  variable: '--font-be-vn',
   subsets: ['vietnamese', 'latin'],
   weight: ['400', '500', '600', '700'],
   display: 'swap',
 });
 
 const notoSansKR = Noto_Sans_KR({
-  variable: '--font-kr',
+  variable: '--font-noto-kr',
   subsets: ['latin'],
   weight: ['400', '500', '700'],
   display: 'swap',
@@ -30,10 +30,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="vi" suppressHydrationWarning>
-      <body
-        className={`${beVietnamPro.variable} ${notoSansKR.variable} antialiased`}
-      >
+    <html
+      lang="vi"
+      suppressHydrationWarning
+      className={`${beVietnamPro.variable} ${notoSansKR.variable}`}
+    >
+      <body className="antialiased">
         <SettingsProvider>
           <AppShell>{children}</AppShell>
         </SettingsProvider>

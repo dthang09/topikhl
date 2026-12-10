@@ -16,7 +16,7 @@ const NAV_ITEMS: NavItem[] = [
   {
     href: '/',
     label: 'Trang chủ',
-    shortLabel: 'Trang chủ',
+    shortLabel: 'Học',
     icon: (active) => (
       <svg
         viewBox="0 0 24 24"
@@ -36,7 +36,7 @@ const NAV_ITEMS: NavItem[] = [
   {
     href: '/review',
     label: 'Ôn tập',
-    shortLabel: 'Ôn tập',
+    shortLabel: 'Ôn',
     icon: (active) => (
       <svg
         viewBox="0 0 24 24"
@@ -56,7 +56,7 @@ const NAV_ITEMS: NavItem[] = [
   {
     href: '/practice',
     label: 'Luyện tập',
-    shortLabel: 'Luyện tập',
+    shortLabel: 'Luyện',
     icon: (active) => (
       <svg
         viewBox="0 0 24 24"
@@ -95,7 +95,7 @@ const NAV_ITEMS: NavItem[] = [
   {
     href: '/worksheet',
     label: 'Tạo phiếu',
-    shortLabel: 'Tạo phiếu',
+    shortLabel: 'Phiếu',
     icon: (active) => (
       <svg
         viewBox="0 0 24 24"

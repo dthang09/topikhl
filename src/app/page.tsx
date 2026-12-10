@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { RoadmapMap } from '@/components/RoadmapMap';
 import { useSettings } from '@/components/SettingsProvider';
 import { UNITS } from '@/data/roadmap';
@@ -30,33 +30,47 @@ export default function HomePage() {
   const [stats, setStats] = useState<DashboardStats>(EMPTY_STATS);
   const [loading, setLoading] = useState(true);
 
-  const loadDashboard = useCallback(async () => {
-    const today = localDate();
-    const [days, dueCards, progressRows] = await Promise.all([
-      db.days.toArray(),
-      db.cards.where('due').belowOrEqual(today).count(),
-      db.progress.toArray(),
-    ]);
-
-    const todayLog = days.find((d) => d.date === today);
-    const todayWords = (todayLog?.reviews ?? 0) + (todayLog?.newWords ?? 0);
-    const progressMap: Record<string, UnitProgress> = {};
-    for (const row of progressRows) {
-      progressMap[row.unitId] = row;
-    }
-
-    setStats({
-      streak: computeStreak(days, today),
-      todayWords,
-      dueCards,
-      progress: progressMap,
-    });
-    setLoading(false);
-  }, []);
-
   useEffect(() => {
+    let cancelled = false;
+
+    const loadDashboard = async () => {
+      try {
+        const today = localDate();
+        const [days, dueCards, progressRows] = await Promise.all([
+          db.days.toArray(),
+          db.cards.where('due').belowOrEqual(today).count(),
+          db.progress.toArray(),
+        ]);
+
+        if (cancelled) return;
+
+        const todayLog = days.find((d) => d.date === today);
+        const todayWords = (todayLog?.reviews ?? 0) + (todayLog?.newWords ?? 0);
+        const progressMap: Record<string, UnitProgress> = {};
+        for (const row of progressRows) {
+          progressMap[row.unitId] = row;
+        }
+
+        setStats({
+          streak: computeStreak(days, today),
+          todayWords,
+          dueCards,
+          progress: progressMap,
+        });
+      } catch {
+        // IndexedDB unavailable or rejected; keep default empty stats
+      } finally {
+        if (!cancelled) {
+          setLoading(false);
+        }
+      }
+    };
+
     void loadDashboard();
-  }, [loadDashboard]);
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const dailyGoal = Math.max(1, settings.dailyGoal);
   const goalRatio = Math.min(100, Math.round((stats.todayWords / dailyGoal) * 100));

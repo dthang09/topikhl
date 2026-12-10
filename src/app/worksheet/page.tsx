@@ -5,6 +5,7 @@ import { useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useMemo, useState } from 'react';
 import { AiDeckGenerator } from '@/components/AiDeckGenerator';
 import { ExercisePicker } from '@/components/ExercisePicker';
+import { AnswerKey } from '@/components/worksheet/AnswerKey';
 import { WorksheetSheet } from '@/components/worksheet/WorksheetSection';
 import { BUILTIN_DECKS, getUnit } from '@/data/roadmap';
 import {
@@ -116,6 +117,7 @@ function WorksheetBuilderContent() {
   const [direction, setDirection] = useState<Direction | 'mixed'>('ko-vi');
   const [seed, setSeed] = useState<number>(() => 246810);
   const [answerKey, setAnswerKey] = useState<boolean>(true);
+  const [previewTab, setPreviewTab] = useState<'all' | 'answer'>('all');
 
   const [sourceTab, setSourceTab] = useState<'deck' | 'ai'>('deck');
   const [enrichLoading, setEnrichLoading] = useState(false);
@@ -760,26 +762,64 @@ function WorksheetBuilderContent() {
 
         {/* Right: Live A4 Preview */}
         <section className="rounded-3xl border border-slate-200/90 bg-slate-100/80 p-4 dark:border-slate-800 dark:bg-slate-900/60">
-          <div className="mb-3 flex items-center justify-between gap-2 px-1">
-            <h2 className="text-sm font-bold text-slate-700 dark:text-slate-200">
-              Xem trước bản in A4
-            </h2>
-            <span className="text-xs text-slate-500 dark:text-slate-400">
-              {builtSections.length} phần
-              {answerKey && builtSections.length > 0 ? ' + trang đáp án' : ''}
-            </span>
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2 px-1">
+            <div>
+              <h2 className="text-sm font-bold text-slate-700 dark:text-slate-200">
+                Xem trước bản in A4
+              </h2>
+              <span className="text-xs text-slate-500 dark:text-slate-400">
+                {builtSections.length} phần
+                {answerKey && builtSections.length > 0 ? ' + trang đáp án' : ''}
+              </span>
+            </div>
+            {builtSections.length > 0 && (
+              <div className="inline-flex rounded-xl border border-slate-200 bg-white p-0.5 dark:border-slate-700 dark:bg-slate-800">
+                <button
+                  type="button"
+                  onClick={() => setPreviewTab('all')}
+                  className={`rounded-lg px-2.5 py-1 text-xs font-bold transition ${
+                    previewTab === 'all'
+                      ? 'bg-indigo-600 text-white'
+                      : 'text-slate-600 hover:text-slate-900 dark:text-slate-300'
+                  }`}
+                >
+                  📄 Đề + Đáp án
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPreviewTab('answer')}
+                  className={`rounded-lg px-2.5 py-1 text-xs font-bold transition ${
+                    previewTab === 'answer'
+                      ? 'bg-emerald-600 text-white'
+                      : 'text-slate-600 hover:text-slate-900 dark:text-slate-300'
+                  }`}
+                >
+                  ✅ Xem Đáp án
+                </button>
+              </div>
+            )}
           </div>
 
           <div className="max-h-[78vh] overflow-auto rounded-2xl border border-slate-200/80 bg-slate-200/60 p-3 dark:border-slate-800 dark:bg-slate-950/60">
-            <div className="origin-top scale-[0.72] sm:scale-[0.82] xl:scale-[0.74]">
-              <WorksheetSheet
-                title={title}
-                deckName={currentDeck?.name}
-                sections={builtSections}
-                seed={seed}
-                answerKey={answerKey}
-              />
-            </div>
+            {previewTab === 'answer' && builtSections.length > 0 ? (
+              <article className="mx-auto rounded-xl border border-slate-200 bg-white p-6 text-slate-900 shadow-lg">
+                <AnswerKey
+                  title={title}
+                  sections={builtSections}
+                  seed={seed}
+                />
+              </article>
+            ) : (
+              <div className="origin-top scale-[0.72] sm:scale-[0.82] xl:scale-[0.74]">
+                <WorksheetSheet
+                  title={title}
+                  deckName={currentDeck?.name}
+                  sections={builtSections}
+                  seed={seed}
+                  answerKey={answerKey}
+                />
+              </div>
+            )}
           </div>
         </section>
       </div>

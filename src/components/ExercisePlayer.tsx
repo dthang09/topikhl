@@ -20,6 +20,54 @@ export type ExerciseCompletePayload = {
   isRetry: boolean;
 };
 
+const CIRCLE_NUMS = ['①', '②', '③', '④', '⑤'];
+
+function describeExercise(ex: Exercise): { prompt: string; answer: string } {
+  switch (ex.type) {
+    case 'mcq': {
+      const prompt =
+        ex.direction === 'ko-vi' ? ex.word.korean : ex.word.meaning;
+      const opt = ex.options[ex.answer] ?? '';
+      return {
+        prompt,
+        answer: `${CIRCLE_NUMS[ex.answer] ?? `${ex.answer + 1})`} ${opt}`,
+      };
+    }
+    case 'match':
+      return {
+        prompt: `Nối ${ex.pairs.length} cặp từ`,
+        answer: ex.pairs.map((p) => `${p.korean} = ${p.meaning}`).join(' · '),
+      };
+    case 'scramble':
+    case 'listen-write':
+    case 'picture-write':
+      return {
+        prompt: ex.word.meaning,
+        answer: `${ex.word.korean}${ex.word.romanization ? ` (${ex.word.romanization})` : ''}`,
+      };
+    case 'cloze':
+      return {
+        prompt: ex.sentence,
+        answer: `${ex.word.korean} (${ex.word.meaning})`,
+      };
+    case 'reading':
+      return {
+        prompt: `Bài đọc (${ex.questions.length} câu hỏi)`,
+        answer: ex.questions
+          .map(
+            (q, i) =>
+              `Câu ${i + 1}: ${CIRCLE_NUMS[q.answer] ?? `${q.answer + 1})`} ${q.options[q.answer] ?? ''}`,
+          )
+          .join(' · '),
+      };
+    case 'trace':
+      return {
+        prompt: 'Tập viết',
+        answer: ex.text,
+      };
+  }
+}
+
 export function ExercisePlayer({
   exercises,
   onComplete,
@@ -48,6 +96,8 @@ export function ExercisePlayer({
   const [wrongExercises, setWrongExercises] = useState<Exercise[]>([]);
   const [stepResult, setStepResult] = useState<boolean | null>(null);
   const [stepSavedMistake, setStepSavedMistake] = useState(false);
+  const [stepOutcomes, setStepOutcomes] = useState<boolean[]>([]);
+  const [showAnswers, setShowAnswers] = useState(true);
   const [finished, setFinished] = useState(false);
 
   const total = activeList.length;
@@ -60,6 +110,7 @@ export function ExercisePlayer({
   }) => {
     if (stepResult !== null) return;
     setStepResult(res.correct);
+    setStepOutcomes((prev) => [...prev, res.correct]);
 
     if (res.correct) {
       setScore((prev) => prev + 1);
@@ -120,6 +171,7 @@ export function ExercisePlayer({
     setWrongExercises([]);
     setStepResult(null);
     setStepSavedMistake(false);
+    setStepOutcomes([]);
     setFinished(false);
   };
 
@@ -133,6 +185,7 @@ export function ExercisePlayer({
     setWrongExercises([]);
     setStepResult(null);
     setStepSavedMistake(false);
+    setStepOutcomes([]);
     setFinished(false);
   };
 
@@ -200,6 +253,56 @@ export function ExercisePlayer({
             </ul>
           </div>
         )}
+
+        <div className="rounded-2xl border border-slate-200/90 bg-slate-50/70 p-4 text-left dark:border-slate-800 dark:bg-slate-950/50">
+          <div className="flex items-center justify-between gap-2">
+            <p className="text-xs font-bold uppercase tracking-wide text-slate-700 dark:text-slate-300">
+              📋 Bảng đáp án chi tiết ({activeList.length} câu)
+            </p>
+            <button
+              type="button"
+              onClick={() => setShowAnswers((v) => !v)}
+              className="text-xs font-bold text-indigo-600 hover:underline dark:text-indigo-400"
+            >
+              {showAnswers ? 'Thu gọn' : 'Hiện đáp án'}
+            </button>
+          </div>
+          {showAnswers && (
+            <ol className="mt-3 max-h-80 space-y-2 overflow-y-auto pr-1 text-sm">
+              {activeList.map((ex, i) => {
+                const { prompt, answer } = describeExercise(ex);
+                const ok = stepOutcomes[i];
+                return (
+                  <li
+                    key={`ans-${runId}-${i}`}
+                    className="rounded-xl border border-slate-200/80 bg-white px-3 py-2 dark:border-slate-800 dark:bg-slate-900"
+                  >
+                    <div className="flex items-center justify-between gap-2 text-xs">
+                      <span className="font-bold text-slate-500 dark:text-slate-400">
+                        Câu {i + 1} · {EXERCISE_LABELS[ex.type]}
+                      </span>
+                      <span
+                        className={`font-bold ${
+                          ok
+                            ? 'text-emerald-600 dark:text-emerald-400'
+                            : 'text-rose-600 dark:text-rose-400'
+                        }`}
+                      >
+                        {ok ? '✓ Đúng' : '✕ Sai'}
+                      </span>
+                    </div>
+                    <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                      {prompt}
+                    </p>
+                    <p className="font-kr mt-0.5 text-sm font-bold text-slate-900 dark:text-white">
+                      Đáp án: {answer}
+                    </p>
+                  </li>
+                );
+              })}
+            </ol>
+          )}
+        </div>
 
         <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
           {wrongWords.length > 0 && wrongExercises.length > 0 && (

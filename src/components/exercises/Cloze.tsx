@@ -21,7 +21,7 @@ export function Cloze({
   const [submitted, setSubmitted] = useState<boolean | null>(null);
   const locked = submitted !== null;
 
-  const parts = exercise.sentence.split('___');
+  const parts = exercise.sentence.split(/_{2,}/);
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -29,7 +29,7 @@ export function Cloze({
     const correct = isCorrectKo(value, exercise.word.korean);
     setSubmitted(correct);
     if (hasVoice) {
-      speak(exercise.sentence.replace('___', exercise.word.korean));
+      speak(exercise.sentence.replace(/_{2,}/, exercise.word.korean));
     }
     onResult({ correct, wrongWord: correct ? undefined : exercise.word });
   };

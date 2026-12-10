@@ -49,33 +49,38 @@ export default function ReviewPage() {
 
     async function loadDueCards() {
       setLoading(true);
-      const today = localDate();
-      const [dueCards, customDecks] = await Promise.all([
-        db.cards.where('due').belowOrEqual(today).toArray(),
-        db.decks.toArray(),
-      ]);
+      try {
+        const today = localDate();
+        const [dueCards, customDecks] = await Promise.all([
+          db.cards.where('due').belowOrEqual(today).toArray(),
+          db.decks.toArray(),
+        ]);
 
-      const wordMap = new Map<string, Word>();
-      for (const deck of [...BUILTIN_DECKS, ...customDecks]) {
-        for (const word of deck.words) {
-          if (!wordMap.has(word.id)) {
-            wordMap.set(word.id, word);
+        const wordMap = new Map<string, Word>();
+        for (const deck of [...BUILTIN_DECKS, ...customDecks]) {
+          for (const word of deck.words) {
+            if (!wordMap.has(word.id)) {
+              wordMap.set(word.id, word);
+            }
           }
         }
-      }
 
-      const resolved: ReviewItem[] = [];
-      for (const card of dueCards) {
-        const word = wordMap.get(card.wordId);
-        if (word) {
-          resolved.push({ word, card });
+        const resolved: ReviewItem[] = [];
+        for (const card of dueCards) {
+          const word = wordMap.get(card.wordId);
+          if (word) {
+            resolved.push({ word, card });
+          }
         }
-      }
 
-      if (!active) return;
-      setDueItems(resolved);
-      setQueue(resolved);
-      setLoading(false);
+        if (!active) return;
+        setDueItems(resolved);
+        setQueue(resolved);
+      } catch {
+        // IndexedDB unavailable
+      } finally {
+        if (active) setLoading(false);
+      }
     }
 
     void loadDueCards();

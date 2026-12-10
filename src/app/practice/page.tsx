@@ -70,7 +70,7 @@ function PracticeContent() {
   const [mistakeIds, setMistakeIds] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
 
-  const [hasVoice, setHasVoice] = useState(true);
+  const [hasVoice, setHasVoice] = useState(false);
   const [voiceChecked, setVoiceChecked] = useState(false);
 
   const [sourceKind, setSourceKind] = useState<SourceKind>('deck');
@@ -109,63 +109,67 @@ function PracticeContent() {
     let active = true;
 
     async function load() {
-      const today = localDate();
-      const [uploadedDecks, allCards, recentMistakes, savedRow] =
-        await Promise.all([
-          db.decks.toArray(),
-          db.cards.toArray(),
-          getRecentMistakeIds(today),
-          db.kv.get(LAST_PRACTICE_KEY),
-        ]);
+      try {
+        const today = localDate();
+        const [uploadedDecks, allCards, recentMistakes, savedRow] =
+          await Promise.all([
+            db.decks.toArray(),
+            db.cards.toArray(),
+            getRecentMistakeIds(today),
+            db.kv.get(LAST_PRACTICE_KEY),
+          ]);
 
-      if (!active) return;
+        if (!active) return;
 
-      const mergedDecks = [
-        ...BUILTIN_DECKS,
-        ...uploadedDecks.filter(
-          (d) => !BUILTIN_DECKS.some((b) => b.id === d.id),
-        ),
-      ];
-      setAllDecks(mergedDecks);
+        const mergedDecks = [
+          ...BUILTIN_DECKS,
+          ...uploadedDecks.filter(
+            (d) => !BUILTIN_DECKS.some((b) => b.id === d.id),
+          ),
+        ];
+        setAllDecks(mergedDecks);
 
-      setStarredIds(allCards.filter((c) => c.starred).map((c) => c.wordId));
-      setDueIds(allCards.filter((c) => c.due <= today).map((c) => c.wordId));
-      setMistakeIds(recentMistakes);
+        setStarredIds(allCards.filter((c) => c.starred).map((c) => c.wordId));
+        setDueIds(allCards.filter((c) => c.due <= today).map((c) => c.wordId));
+        setMistakeIds(recentMistakes);
 
-      const saved = savedRow?.value as Partial<PracticeConfig> | undefined;
-      if (saved?.sections && Array.isArray(saved.sections)) {
-        setSections(saved.sections);
-      }
-      if (saved?.direction) {
-        setDirection(saved.direction);
-      }
-      if (saved?.order) {
-        setOrder(saved.order);
-      }
-
-      if (deckIdParam && mergedDecks.some((d) => d.id === deckIdParam)) {
-        setSourceKind('deck');
-        setSelectedDeckId(deckIdParam);
-        setCustomWordIds(null);
-      } else if (
-        sourceParam === 'starred' ||
-        sourceParam === 'due' ||
-        sourceParam === 'mistakes'
-      ) {
-        setSourceKind(sourceParam);
-      } else if (saved?.source) {
-        const savedSource = saved.source;
-        setSourceKind(savedSource.kind);
-        if (
-          savedSource.kind === 'deck' &&
-          mergedDecks.some((d) => d.id === savedSource.deckId)
-        ) {
-          setSelectedDeckId(savedSource.deckId);
-          setCustomWordIds(savedSource.wordIds ?? null);
+        const saved = savedRow?.value as Partial<PracticeConfig> | undefined;
+        if (saved?.sections && Array.isArray(saved.sections)) {
+          setSections(saved.sections);
         }
-      }
+        if (saved?.direction) {
+          setDirection(saved.direction);
+        }
+        if (saved?.order) {
+          setOrder(saved.order);
+        }
 
-      setLoading(false);
+        if (deckIdParam && mergedDecks.some((d) => d.id === deckIdParam)) {
+          setSourceKind('deck');
+          setSelectedDeckId(deckIdParam);
+          setCustomWordIds(null);
+        } else if (
+          sourceParam === 'starred' ||
+          sourceParam === 'due' ||
+          sourceParam === 'mistakes'
+        ) {
+          setSourceKind(sourceParam);
+        } else if (saved?.source) {
+          const savedSource = saved.source;
+          setSourceKind(savedSource.kind);
+          if (
+            savedSource.kind === 'deck' &&
+            mergedDecks.some((d) => d.id === savedSource.deckId)
+          ) {
+            setSelectedDeckId(savedSource.deckId);
+            setCustomWordIds(savedSource.wordIds ?? null);
+          }
+        }
+      } catch {
+        // IndexedDB unavailable; keep defaults
+      } finally {
+        if (active) setLoading(false);
+      }
     }
 
     void load();

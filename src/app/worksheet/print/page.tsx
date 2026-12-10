@@ -76,28 +76,35 @@ function WorksheetPrintContent() {
       setLoading(true);
       setNotFound(false);
 
-      const loadedDeck = await getDeckAsync(config.deckId);
-      if (!active) return;
+      try {
+        const loadedDeck = await getDeckAsync(config.deckId);
+        if (!active) return;
 
-      if (!loadedDeck) {
-        setDeck(null);
-        setNotFound(true);
-        setLoading(false);
-        return;
-      }
-
-      let loadedReading: ReadingResult | undefined;
-      if (config.readingKey) {
-        const row = await db.kv.get(config.readingKey);
-        if (row && isReadingResult(row.value)) {
-          loadedReading = row.value;
+        if (!loadedDeck) {
+          setDeck(null);
+          setNotFound(true);
+          return;
         }
-      }
 
-      if (!active) return;
-      setDeck(loadedDeck);
-      setReading(loadedReading);
-      setLoading(false);
+        let loadedReading: ReadingResult | undefined;
+        if (config.readingKey) {
+          const row = await db.kv.get(config.readingKey);
+          if (row && isReadingResult(row.value)) {
+            loadedReading = row.value;
+          }
+        }
+
+        if (!active) return;
+        setDeck(loadedDeck);
+        setReading(loadedReading);
+      } catch {
+        if (active) {
+          setDeck(null);
+          setNotFound(true);
+        }
+      } finally {
+        if (active) setLoading(false);
+      }
     }
 
     void load();

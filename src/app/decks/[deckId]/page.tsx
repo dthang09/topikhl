@@ -12,6 +12,7 @@ import {
   generateDeckImages,
   type EnrichedWord,
 } from '@/lib/aiClient';
+import { normalizeKo } from '@/lib/answer';
 import { db } from '@/lib/db';
 import { hasKoreanVoice, speak } from '@/lib/tts';
 import type { Deck, Word } from '@/lib/types';
@@ -95,10 +96,15 @@ export default function DeckDetailPage() {
     let active = true;
     async function load() {
       setLoading(true);
-      const found = deckId ? await getDeckAsync(deckId) : undefined;
-      if (!active) return;
-      setDeck(found ?? null);
-      setLoading(false);
+      try {
+        const found = deckId ? await getDeckAsync(deckId) : undefined;
+        if (!active) return;
+        setDeck(found ?? null);
+      } catch {
+        if (active) setDeck(null);
+      } finally {
+        if (active) setLoading(false);
+      }
     }
     void load();
     return () => {
@@ -146,15 +152,16 @@ export default function DeckDetailPage() {
 
         const byKorean = new Map<string, EnrichedWord>();
         for (const item of enrichedList) {
-          if (item.korean?.trim()) {
-            byKorean.set(item.korean.trim(), item);
+          const key = normalizeKo(item.korean ?? '');
+          if (key) {
+            byKorean.set(key, item);
           }
         }
 
         const chunkIds = new Set(chunk.map((w) => w.id));
         const nextWords = currentDeck.words.map((w) => {
           if (!chunkIds.has(w.id)) return w;
-          const match = byKorean.get(w.korean.trim());
+          const match = byKorean.get(normalizeKo(w.korean));
           return match ? mergeEnriched(w, match) : w;
         });
 
@@ -501,8 +508,11 @@ export default function DeckDetailPage() {
                       word={word}
                       size={52}
                       deckId={deck.source === 'upload' ? deck.id : undefined}
-                      onImageGenerated={(url) =>
-                        handleWordImageGenerated(word.id, url)
+                      allowGenerate={deck.source === 'upload'}
+                      onImageGenerated={
+                        deck.source === 'upload'
+                          ? (url) => handleWordImageGenerated(word.id, url)
+                          : undefined
                       }
                     />
                   </td>

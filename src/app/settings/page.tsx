@@ -55,6 +55,7 @@ function heatmapCellClass(total: number): string {
 export default function SettingsPage() {
   const { settings, refreshSettings, updateSettings } = useSettings();
   const [stats, setStats] = useState<StatsState>(EMPTY_STATS);
+  const [today, setToday] = useState<string | null>(null);
   const [loadingStats, setLoadingStats] = useState(true);
   const [hasPassword, setHasPassword] = useState(false);
   const [goalInput, setGoalInput] = useState(String(settings.dailyGoal));
@@ -76,8 +77,9 @@ export default function SettingsPage() {
 
   const loadPageData = useCallback(async () => {
     setLoadingStats(true);
+    const currentToday = localDate();
+    setToday(currentToday);
     try {
-      const today = localDate();
       const [learnedWords, days, progressRows, savedPw] = await Promise.all([
         db.cards.count(),
         db.days.toArray(),
@@ -97,7 +99,7 @@ export default function SettingsPage() {
 
       setStats({
         learnedWords,
-        streak: computeStreak(days, today),
+        streak: computeStreak(days, currentToday),
         totalReviews,
         completedUnits,
         days,
@@ -115,7 +117,7 @@ export default function SettingsPage() {
   }, [loadPageData]);
 
   const heatmapWeeks = useMemo(() => {
-    const today = localDate();
+    if (!today) return [];
     const dayMap = new Map<string, DayLog>();
     for (const d of stats.days) {
       dayMap.set(d.date, d);
@@ -135,7 +137,7 @@ export default function SettingsPage() {
       weeks.push(cells.slice(i, i + 7));
     }
     return weeks;
-  }, [stats.days]);
+  }, [stats.days, today]);
 
   const handleGoalChange = (raw: string) => {
     setGoalInput(raw);
@@ -308,30 +310,38 @@ export default function SettingsPage() {
           </div>
 
           <div className="overflow-x-auto pb-1">
-            <div
-              role="img"
-              aria-label="Biểu đồ nhiệt hoạt động học tập 12 tuần gần nhất"
-              className="inline-grid grid-flow-col gap-1.5"
-            >
-              {heatmapWeeks.map((week, weekIdx) => (
-                <div key={weekIdx} className="grid grid-rows-7 gap-1.5">
-                  {week.map((cell) => {
-                    const label =
-                      cell.total > 0
-                        ? `${formatViDate(cell.date)}: ${cell.total} lượt (${cell.reviews} ôn tập, ${cell.newWords} từ mới)`
-                        : `${formatViDate(cell.date)}: Chưa học`;
-                    return (
-                      <div
-                        key={cell.date}
-                        title={label}
-                        aria-label={label}
-                        className={`h-4 w-4 rounded-[4px] transition-colors sm:h-4.5 sm:w-4.5 ${heatmapCellClass(cell.total)}`}
-                      />
-                    );
-                  })}
-                </div>
-              ))}
-            </div>
+            {loadingStats || !today ? (
+              <div
+                aria-busy="true"
+                aria-label="Đang tải biểu đồ nhiệt hoạt động học tập"
+                className="h-[146px] w-full max-w-[280px] animate-pulse rounded-xl bg-slate-100 dark:bg-slate-800"
+              />
+            ) : (
+              <div
+                role="img"
+                aria-label="Biểu đồ nhiệt hoạt động học tập 12 tuần gần nhất"
+                className="inline-grid grid-flow-col gap-1.5"
+              >
+                {heatmapWeeks.map((week, weekIdx) => (
+                  <div key={weekIdx} className="grid grid-rows-7 gap-1.5">
+                    {week.map((cell) => {
+                      const label =
+                        cell.total > 0
+                          ? `${formatViDate(cell.date)}: ${cell.total} lượt (${cell.reviews} ôn tập, ${cell.newWords} từ mới)`
+                          : `${formatViDate(cell.date)}: Chưa học`;
+                      return (
+                        <div
+                          key={cell.date}
+                          title={label}
+                          aria-label={label}
+                          className={`h-4 w-4 rounded-[4px] transition-colors sm:h-4.5 sm:w-4.5 ${heatmapCellClass(cell.total)}`}
+                        />
+                      );
+                    })}
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       </section>

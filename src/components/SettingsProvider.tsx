@@ -44,6 +44,8 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
       const next = await getSettings();
       setSettings(next);
       applyDocumentSettings(next);
+    } catch {
+      // IndexedDB unavailable; keep default settings
     } finally {
       setLoaded(true);
     }

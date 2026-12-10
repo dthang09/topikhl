@@ -86,19 +86,23 @@ function WorksheetBuilderContent() {
   useEffect(() => {
     let active = true;
     async function loadDecks() {
-      const uploaded = await db.decks.toArray();
-      if (!active) return;
-      const merged = [...BUILTIN_DECKS, ...uploaded];
-      setAllDecks(merged);
+      try {
+        const uploaded = await db.decks.toArray();
+        if (!active) return;
+        const merged = [...BUILTIN_DECKS, ...uploaded];
+        setAllDecks(merged);
 
-      if (deckIdParam) {
-        const matched = merged.find((d) => d.id === deckIdParam);
-        if (matched) {
-          setSelectedDeckId(matched.id);
-          setTitle(`Phiếu bài tập Tiếng Hàn – ${matched.name}`);
-          setCustomWordIds(null);
-          setSections(defaultSectionsFor(matched.words));
+        if (deckIdParam) {
+          const matched = merged.find((d) => d.id === deckIdParam);
+          if (matched) {
+            setSelectedDeckId(matched.id);
+            setTitle(`Phiếu bài tập Tiếng Hàn – ${matched.name}`);
+            setCustomWordIds(null);
+            setSections(defaultSectionsFor(matched.words));
+          }
         }
+      } catch {
+        // IndexedDB unavailable; keep built-in decks
       }
     }
     void loadDecks();
@@ -113,9 +117,13 @@ function WorksheetBuilderContent() {
     let active = true;
     setReadingError(null);
     async function loadCachedReading() {
-      const row = await db.kv.get(readingKey);
-      if (!active) return;
-      setCachedReading(row && isReadingResult(row.value) ? row.value : null);
+      try {
+        const row = await db.kv.get(readingKey);
+        if (!active) return;
+        setCachedReading(row && isReadingResult(row.value) ? row.value : null);
+      } catch {
+        if (active) setCachedReading(null);
+      }
     }
     void loadCachedReading();
     return () => {

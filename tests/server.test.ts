@@ -194,7 +194,12 @@ describe('server AI APIs', () => {
       expect(mockPut).toHaveBeenCalledWith(
         imageCacheKey('red apple'),
         expect.any(Buffer),
-        { access: 'public', addRandomSuffix: false, contentType: 'image/jpeg' },
+        {
+          access: 'public',
+          addRandomSuffix: false,
+          allowOverwrite: true,
+          contentType: 'image/jpeg',
+        },
       );
     });
 

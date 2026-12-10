@@ -152,50 +152,57 @@ function LearnContent() {
       setQuizExercises([]);
       setQuizOutcome(null);
 
-      const targetDeckId = deckIdParam ?? unit?.deckId ?? unitId;
-      const resolvedDeck =
-        (targetDeckId ? getDeck(targetDeckId) : undefined) ??
-        (targetDeckId ? await getDeckAsync(targetDeckId) : undefined);
+      try {
+        const targetDeckId = deckIdParam ?? unit?.deckId ?? unitId;
+        const resolvedDeck =
+          (targetDeckId ? getDeck(targetDeckId) : undefined) ??
+          (targetDeckId ? await getDeckAsync(targetDeckId) : undefined);
 
-      if (!active) return;
+        if (!active) return;
 
-      if (!resolvedDeck) {
-        setDeck(null);
-        setQueue([]);
-        setLoading(false);
-        return;
-      }
-
-      const existingCards = await db.cards.bulkGet(
-        resolvedDeck.words.map((w) => w.id),
-      );
-      const cachedReading = await db.kv.get(`reading:${resolvedDeck.id}`);
-      if (!active) return;
-
-      const nextMap: Record<string, CardState> = {};
-      for (const card of existingCards) {
-        if (card) {
-          nextMap[card.wordId] = card;
+        if (!resolvedDeck) {
+          setDeck(null);
+          setQueue([]);
+          return;
         }
-      }
 
-      const cachedVal = cachedReading?.value as Partial<ReadingResult> | undefined;
-      if (
-        cachedVal &&
-        typeof cachedVal.passage === 'string' &&
-        Array.isArray(cachedVal.questions)
-      ) {
-        setReadingData({
-          passage: cachedVal.passage,
-          translation: typeof cachedVal.translation === 'string' ? cachedVal.translation : '',
-          questions: cachedVal.questions,
-        });
-      }
+        const existingCards = await db.cards.bulkGet(
+          resolvedDeck.words.map((w) => w.id),
+        );
+        const cachedReading = await db.kv.get(`reading:${resolvedDeck.id}`);
+        if (!active) return;
 
-      setDeck(resolvedDeck);
-      setCardsMap(nextMap);
-      setQueue([...resolvedDeck.words]);
-      setLoading(false);
+        const nextMap: Record<string, CardState> = {};
+        for (const card of existingCards) {
+          if (card) {
+            nextMap[card.wordId] = card;
+          }
+        }
+
+        const cachedVal = cachedReading?.value as Partial<ReadingResult> | undefined;
+        if (
+          cachedVal &&
+          typeof cachedVal.passage === 'string' &&
+          Array.isArray(cachedVal.questions)
+        ) {
+          setReadingData({
+            passage: cachedVal.passage,
+            translation: typeof cachedVal.translation === 'string' ? cachedVal.translation : '',
+            questions: cachedVal.questions,
+          });
+        }
+
+        setDeck(resolvedDeck);
+        setCardsMap(nextMap);
+        setQueue([...resolvedDeck.words]);
+      } catch {
+        if (active) {
+          setDeck(null);
+          setQueue([]);
+        }
+      } finally {
+        if (active) setLoading(false);
+      }
     }
 
     void loadData();
@@ -246,6 +253,8 @@ function LearnContent() {
           }
           setFinished(true);
         }
+      } catch {
+        // IndexedDB unavailable
       } finally {
         gradingRef.current = false;
       }
@@ -256,13 +265,17 @@ function LearnContent() {
   const handleToggleStar = useCallback(async () => {
     if (!currentWord) return;
 
-    const today = localDate();
-    const existing = await db.cards.get(currentWord.id);
-    const base = existing ?? newCard(currentWord.id, today);
-    const updated: CardState = { ...base, starred: !base.starred };
+    try {
+      const today = localDate();
+      const existing = await db.cards.get(currentWord.id);
+      const base = existing ?? newCard(currentWord.id, today);
+      const updated: CardState = { ...base, starred: !base.starred };
 
-    await db.cards.put(updated);
-    setCardsMap((prev) => ({ ...prev, [updated.wordId]: updated }));
+      await db.cards.put(updated);
+      setCardsMap((prev) => ({ ...prev, [updated.wordId]: updated }));
+    } catch {
+      // IndexedDB unavailable
+    }
   }, [currentWord]);
 
   const handleRestart = () => {
@@ -363,35 +376,39 @@ function LearnContent() {
     async ({ score, total, wrongWords, isRetry }: ExerciseCompletePayload) => {
       const today = localDate();
 
-      if (!isRetry) {
-        const ratio = total > 0 ? score / total : 0;
-        const passed = ratio >= UNLOCK_THRESHOLD;
-        setQuizOutcome({
-          passed,
-          percent: Math.round(ratio * 100),
-        });
+      try {
+        if (!isRetry) {
+          const ratio = total > 0 ? score / total : 0;
+          const passed = ratio >= UNLOCK_THRESHOLD;
+          setQuizOutcome({
+            passed,
+            percent: Math.round(ratio * 100),
+          });
 
-        if (unit) {
-          await saveQuizScore(unit.id, ratio);
+          if (unit) {
+            await saveQuizScore(unit.id, ratio);
+          }
         }
-      }
 
-      if (wrongWords.length > 0) {
-        const updates: Record<string, CardState> = {};
-        for (const w of wrongWords) {
-          const existing = await db.cards.get(w.id);
-          const resetCard = review(
-            existing ?? newCard(w.id, today),
-            'again',
-            today,
-          );
-          await db.cards.put(resetCard);
-          updates[w.id] = resetCard;
+        if (wrongWords.length > 0) {
+          const updates: Record<string, CardState> = {};
+          for (const w of wrongWords) {
+            const existing = await db.cards.get(w.id);
+            const resetCard = review(
+              existing ?? newCard(w.id, today),
+              'again',
+              today,
+            );
+            await db.cards.put(resetCard);
+            updates[w.id] = resetCard;
+          }
+          setCardsMap((prev) => ({ ...prev, ...updates }));
         }
-        setCardsMap((prev) => ({ ...prev, ...updates }));
-      }
 
-      await logActivity('review', today);
+        await logActivity('review', today);
+      } catch {
+        // IndexedDB unavailable
+      }
     },
     [unit],
   );
@@ -772,7 +789,9 @@ function LearnContent() {
                   {quizOutcome.passed ? (
                     <div className="space-y-3">
                       <p className="text-base font-bold">
-                        Đã mở khoá bài tiếp theo! 🎉
+                        {nextUnit
+                          ? 'Đã mở khoá bài tiếp theo! 🎉'
+                          : 'Hoàn thành bài kiểm tra! 🎉'}
                       </p>
                       {nextUnit && (
                         <Link

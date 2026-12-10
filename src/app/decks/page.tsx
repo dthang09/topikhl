@@ -36,13 +36,18 @@ export default function DecksPage() {
     let active = true;
     async function loadDecks() {
       setLoading(true);
-      const all = await db.decks.toArray();
-      if (!active) return;
-      const custom = all
-        .filter((d) => d.source === 'upload')
-        .sort((a, b) => b.createdAt - a.createdAt);
-      setUploadedDecks(custom);
-      setLoading(false);
+      try {
+        const all = await db.decks.toArray();
+        if (!active) return;
+        const custom = all
+          .filter((d) => d.source === 'upload')
+          .sort((a, b) => b.createdAt - a.createdAt);
+        setUploadedDecks(custom);
+      } catch {
+        // IndexedDB unavailable
+      } finally {
+        if (active) setLoading(false);
+      }
     }
     void loadDecks();
     return () => {

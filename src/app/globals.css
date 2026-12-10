@@ -74,6 +74,10 @@ body {
 }
 
 @media print {
+  html {
+    font-size: 16px !important;
+  }
+
   html,
   body {
     background: #ffffff !important;

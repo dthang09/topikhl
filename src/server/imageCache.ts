@@ -26,6 +26,7 @@ export async function getOrCreateImage(english: string): Promise<string> {
   const blob = await put(key, Buffer.from(bytes), {
     access: 'public',
     addRandomSuffix: false,
+    allowOverwrite: true,
     contentType: 'image/jpeg',
   });
   return blob.url;

@@ -1,3 +1,7 @@
+'use client';
+
+import { useId } from 'react';
+
 export function BrandLogo({
   size = 40,
   className = '',
@@ -5,6 +9,10 @@ export function BrandLogo({
   size?: number;
   className?: string;
 }) {
+  const uid = useId();
+  const bgId = `${uid}-bg`;
+  const sparkId = `${uid}-spark`;
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -17,7 +25,7 @@ export function BrandLogo({
     >
       <defs>
         <linearGradient
-          id="hl-brand-bg"
+          id={bgId}
           x1="6"
           y1="4"
           x2="58"
@@ -29,7 +37,7 @@ export function BrandLogo({
           <stop offset="100%" stopColor="#0D9488" />
         </linearGradient>
         <linearGradient
-          id="hl-brand-spark"
+          id={sparkId}
           x1="34"
           y1="12"
           x2="50"
@@ -40,7 +48,7 @@ export function BrandLogo({
           <stop offset="100%" stopColor="#F59E0B" />
         </linearGradient>
       </defs>
-      <rect width="64" height="64" rx="16" fill="url(#hl-brand-bg)" />
+      <rect width="64" height="64" rx="16" fill={`url(#${bgId})`} />
       <rect
         x="13"
         y="13"
@@ -62,7 +70,7 @@ export function BrandLogo({
       />
       <path
         d="M35.8 18.5L26.2 33.2H32.6L28.6 45.8L38.4 30.8H32L35.8 18.5Z"
-        fill="url(#hl-brand-spark)"
+        fill={`url(#${sparkId})`}
       />
     </svg>
   );

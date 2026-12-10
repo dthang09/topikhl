@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import type { Grade } from '@/lib/srs';
 import { speak } from '@/lib/tts';
 import type { CardState, Word } from '@/lib/types';
@@ -113,6 +113,14 @@ export function Flashcard({
 }) {
   const [flipped, setFlipped] = useState(false);
 
+  const submitGrade = useCallback(
+    (grade: Grade) => {
+      setFlipped(false);
+      onGrade(grade);
+    },
+    [onGrade],
+  );
+
   useEffect(() => {
     setFlipped(false);
   }, [word.id]);
@@ -142,22 +150,22 @@ export function Flashcard({
 
       if (event.key === '1') {
         event.preventDefault();
-        onGrade('again');
+        submitGrade('again');
       } else if (event.key === '2') {
         event.preventDefault();
-        onGrade('hard');
+        submitGrade('hard');
       } else if (event.key === '3') {
         event.preventDefault();
-        onGrade('good');
+        submitGrade('good');
       } else if (event.key === '4') {
         event.preventDefault();
-        onGrade('easy');
+        submitGrade('easy');
       }
     };
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [flipped, onGrade]);
+  }, [flipped, submitGrade]);
 
   const isHangulJamo =
     !word.image && HANGUL_JAMO_RE.test(word.korean.trim());
@@ -306,7 +314,7 @@ export function Flashcard({
               <button
                 key={btn.grade}
                 type="button"
-                onClick={() => onGrade(btn.grade)}
+                onClick={() => submitGrade(btn.grade)}
                 className={`flex flex-col items-center justify-center rounded-2xl border px-3 py-3 text-center transition active:scale-[0.98] ${btn.classes}`}
               >
                 <span className="text-sm font-bold">{btn.label}</span>

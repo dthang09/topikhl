@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useParams, useSearchParams } from 'next/navigation';
-import { Suspense, useCallback, useEffect, useMemo, useState } from 'react';
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Flashcard, VoiceGuideBanner } from '@/components/Flashcard';
 import { useSettings } from '@/components/SettingsProvider';
 import { getDeck, getDeckAsync, getUnit } from '@/data/roadmap';
@@ -39,8 +39,9 @@ function LearnContent() {
   const [deck, setDeck] = useState<Deck | null>(null);
   const [loading, setLoading] = useState(true);
   const [stage, setStage] = useState<Stage>('flashcard');
-  const [hasVoice, setHasVoice] = useState(true);
+  const [hasVoice, setHasVoice] = useState(false);
   const [voiceChecked, setVoiceChecked] = useState(false);
+  const gradingRef = useRef(false);
 
   const [queue, setQueue] = useState<Word[]>([]);
   const [completedIds, setCompletedIds] = useState<string[]>([]);
@@ -113,41 +114,46 @@ function LearnContent() {
 
   const handleGrade = useCallback(
     async (grade: Grade) => {
-      if (!currentWord) return;
+      if (!currentWord || gradingRef.current) return;
+      gradingRef.current = true;
 
-      const today = localDate();
-      const existing = await db.cards.get(currentWord.id);
-      const updated = review(
-        existing ?? newCard(currentWord.id, today),
-        grade,
-        today,
-      );
+      try {
+        const today = localDate();
+        const existing = await db.cards.get(currentWord.id);
+        const updated = review(
+          existing ?? newCard(currentWord.id, today),
+          grade,
+          today,
+        );
 
-      await db.cards.put(updated);
-      await logActivity(existing ? 'review' : 'new', today);
+        await db.cards.put(updated);
+        await logActivity(existing && existing.reps > 0 ? 'review' : 'new', today);
 
-      setCardsMap((prev) => ({ ...prev, [updated.wordId]: updated }));
-      setStats((prev) => ({
-        graded: prev.graded + 1,
-        againCount: prev.againCount + (grade === 'again' ? 1 : 0),
-      }));
+        setCardsMap((prev) => ({ ...prev, [updated.wordId]: updated }));
+        setStats((prev) => ({
+          graded: prev.graded + 1,
+          againCount: prev.againCount + (grade === 'again' ? 1 : 0),
+        }));
 
-      const remaining = queue.slice(1);
-      if (grade === 'again') {
-        setQueue([...remaining, currentWord]);
-        return;
-      }
-
-      setCompletedIds((prev) =>
-        prev.includes(currentWord.id) ? prev : [...prev, currentWord.id],
-      );
-      setQueue(remaining);
-
-      if (remaining.length === 0) {
-        if (unit) {
-          await markUnitLearned(unit.id);
+        const remaining = queue.slice(1);
+        if (grade === 'again') {
+          setQueue([...remaining, currentWord]);
+          return;
         }
-        setFinished(true);
+
+        setCompletedIds((prev) =>
+          prev.includes(currentWord.id) ? prev : [...prev, currentWord.id],
+        );
+        setQueue(remaining);
+
+        if (remaining.length === 0) {
+          if (unit) {
+            await markUnitLearned(unit.id);
+          }
+          setFinished(true);
+        }
+      } finally {
+        gradingRef.current = false;
       }
     },
     [currentWord, queue, unit],
@@ -348,6 +354,7 @@ function LearnContent() {
             </div>
           ) : (
             <Flashcard
+              key={`${currentWord.id}-${stats.graded}`}
               word={currentWord}
               card={cardsMap[currentWord.id]}
               onGrade={(grade) => {

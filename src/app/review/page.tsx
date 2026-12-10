@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Flashcard, VoiceGuideBanner } from '@/components/Flashcard';
 import { useSettings } from '@/components/SettingsProvider';
 import { BUILTIN_DECKS } from '@/data/roadmap';
@@ -27,8 +27,9 @@ export default function ReviewPage() {
   const [queue, setQueue] = useState<ReviewItem[]>([]);
   const [reviewedCount, setReviewedCount] = useState(0);
   const [againCount, setAgainCount] = useState(0);
-  const [hasVoice, setHasVoice] = useState(true);
+  const [hasVoice, setHasVoice] = useState(false);
   const [voiceChecked, setVoiceChecked] = useState(false);
+  const gradingRef = useRef(false);
 
   useEffect(() => {
     let active = true;
@@ -99,37 +100,42 @@ export default function ReviewPage() {
 
   const handleGrade = useCallback(
     async (grade: Grade) => {
-      if (!currentItem) return;
+      if (!currentItem || gradingRef.current) return;
+      gradingRef.current = true;
 
-      const today = localDate();
-      const existing = await db.cards.get(currentItem.word.id);
-      const updated = review(existing ?? currentItem.card, grade, today);
+      try {
+        const today = localDate();
+        const existing = await db.cards.get(currentItem.word.id);
+        const updated = review(existing ?? currentItem.card, grade, today);
 
-      await db.cards.put(updated);
-      await logActivity('review', today);
+        await db.cards.put(updated);
+        await logActivity('review', today);
 
-      const remaining = queue.slice(1);
+        const remaining = queue.slice(1);
 
-      if (grade === 'again') {
-        const updatedItem: ReviewItem = {
-          word: currentItem.word,
-          card: updated,
-        };
-        setAgainCount((prev) => prev + 1);
+        if (grade === 'again') {
+          const updatedItem: ReviewItem = {
+            word: currentItem.word,
+            card: updated,
+          };
+          setAgainCount((prev) => prev + 1);
+          setDueItems((prev) =>
+            prev.map((item) =>
+              item.word.id === updated.wordId ? updatedItem : item,
+            ),
+          );
+          setQueue([...remaining, updatedItem]);
+          return;
+        }
+
+        setReviewedCount((prev) => prev + 1);
         setDueItems((prev) =>
-          prev.map((item) =>
-            item.word.id === updated.wordId ? updatedItem : item,
-          ),
+          prev.filter((item) => item.word.id !== currentItem.word.id),
         );
-        setQueue([...remaining, updatedItem]);
-        return;
+        setQueue(remaining);
+      } finally {
+        gradingRef.current = false;
       }
-
-      setReviewedCount((prev) => prev + 1);
-      setDueItems((prev) =>
-        prev.filter((item) => item.word.id !== currentItem.word.id),
-      );
-      setQueue(remaining);
     },
     [currentItem, queue],
   );
@@ -223,6 +229,7 @@ export default function ReviewPage() {
       {/* Main review body */}
       {currentItem ? (
         <Flashcard
+          key={`${currentItem.word.id}-${reviewedCount + againCount}`}
           word={currentItem.word}
           card={currentItem.card}
           onGrade={(grade) => {

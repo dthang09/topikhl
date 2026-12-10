@@ -1,103 +1,193 @@
-import Image from "next/image";
+'use client';
 
-export default function Home() {
+import Link from 'next/link';
+import { useCallback, useEffect, useState } from 'react';
+import { RoadmapMap } from '@/components/RoadmapMap';
+import { useSettings } from '@/components/SettingsProvider';
+import { UNITS } from '@/data/roadmap';
+import { db } from '@/lib/db';
+import { UNLOCK_THRESHOLD } from '@/lib/progress';
+import { localDate } from '@/lib/srs';
+import { computeStreak } from '@/lib/streak';
+import type { UnitProgress } from '@/lib/types';
+
+type DashboardStats = {
+  streak: number;
+  todayWords: number;
+  dueCards: number;
+  progress: Record<string, UnitProgress>;
+};
+
+const EMPTY_STATS: DashboardStats = {
+  streak: 0,
+  todayWords: 0,
+  dueCards: 0,
+  progress: {},
+};
+
+export default function HomePage() {
+  const { settings } = useSettings();
+  const [stats, setStats] = useState<DashboardStats>(EMPTY_STATS);
+  const [loading, setLoading] = useState(true);
+
+  const loadDashboard = useCallback(async () => {
+    const today = localDate();
+    const [days, dueCards, progressRows] = await Promise.all([
+      db.days.toArray(),
+      db.cards.where('due').belowOrEqual(today).count(),
+      db.progress.toArray(),
+    ]);
+
+    const todayLog = days.find((d) => d.date === today);
+    const todayWords = (todayLog?.reviews ?? 0) + (todayLog?.newWords ?? 0);
+    const progressMap: Record<string, UnitProgress> = {};
+    for (const row of progressRows) {
+      progressMap[row.unitId] = row;
+    }
+
+    setStats({
+      streak: computeStreak(days, today),
+      todayWords,
+      dueCards,
+      progress: progressMap,
+    });
+    setLoading(false);
+  }, []);
+
+  useEffect(() => {
+    void loadDashboard();
+  }, [loadDashboard]);
+
+  const dailyGoal = Math.max(1, settings.dailyGoal);
+  const goalRatio = Math.min(100, Math.round((stats.todayWords / dailyGoal) * 100));
+  const goalReached = stats.todayWords >= dailyGoal;
+  const completedUnits = UNITS.filter(
+    (u) => (stats.progress[u.id]?.bestScore ?? 0) >= UNLOCK_THRESHOLD,
+  ).length;
+
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <div className="space-y-8">
+      {/* Top dashboard card */}
+      <section
+        aria-label="Tổng quan học tập hôm nay"
+        className="overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900"
+      >
+        <div className="bg-gradient-to-r from-indigo-600 via-indigo-500 to-teal-500 px-5 py-6 text-white sm:px-7">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <p className="font-kr text-xs font-semibold tracking-wide text-indigo-100 uppercase">
+                안녕하세요 · Xin chào!
+              </p>
+              <h1 className="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">
+                Hôm nay học tiếng Hàn nhé
+              </h1>
+              <p className="mt-1 text-sm text-indigo-50/90">
+                Đã hoàn thành {completedUnits}/{UNITS.length} bài trong lộ trình
+                Hangul &amp; TOPIK I.
+              </p>
+            </div>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <Link
+                href="/review"
+                className="inline-flex items-center gap-2 rounded-2xl bg-white px-4 py-2.5 text-sm font-bold text-indigo-700 shadow-sm transition hover:bg-indigo-50"
+              >
+                <span>Ôn tập ngay</span>
+                <span className="inline-flex min-w-6 items-center justify-center rounded-full bg-rose-500 px-2 py-0.5 text-xs font-bold text-white">
+                  {loading ? '…' : stats.dueCards}
+                </span>
+              </Link>
+              <Link
+                href="/practice"
+                className="inline-flex items-center gap-2 rounded-2xl bg-white/15 px-4 py-2.5 text-sm font-bold text-white ring-1 ring-white/30 backdrop-blur-xs transition hover:bg-white/25"
+              >
+                <span aria-hidden="true">⚡</span>
+                <span>Luyện tập tuỳ chọn</span>
+              </Link>
+            </div>
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+
+        {/* Stat tiles */}
+        <div className="grid gap-4 p-5 sm:grid-cols-3 sm:p-6">
+          {/* Streak */}
+          <div className="flex items-center gap-4 rounded-2xl border border-orange-100 bg-orange-50/60 p-4 dark:border-orange-500/20 dark:bg-orange-500/10">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-orange-100 text-2xl dark:bg-orange-500/20">
+              🔥
+            </div>
+            <div>
+              <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                Chuỗi ngày học
+              </p>
+              <p className="mt-0.5 text-xl font-bold text-slate-900 dark:text-white">
+                {loading ? '…' : `${stats.streak} ngày`}
+              </p>
+            </div>
+          </div>
+
+          {/* Daily goal */}
+          <div className="rounded-2xl border border-teal-100 bg-teal-50/60 p-4 dark:border-teal-500/20 dark:bg-teal-500/10">
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                Mục tiêu hôm nay
+              </p>
+              <span
+                className={`text-xs font-bold ${
+                  goalReached
+                    ? 'text-emerald-600 dark:text-emerald-400'
+                    : 'text-teal-700 dark:text-teal-300'
+                }`}
+              >
+                {goalReached ? 'Đã đạt ✓' : `${goalRatio}%`}
+              </span>
+            </div>
+            <p className="mt-0.5 text-xl font-bold text-slate-900 dark:text-white">
+              {loading ? '…' : `${stats.todayWords} / ${dailyGoal} từ`}
+            </p>
+            <div
+              className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-teal-100 dark:bg-slate-800"
+              role="progressbar"
+              aria-valuenow={Math.min(stats.todayWords, dailyGoal)}
+              aria-valuemin={0}
+              aria-valuemax={dailyGoal}
+              aria-label="Tiến độ mục tiêu hôm nay"
+            >
+              <div
+                className="h-full rounded-full bg-gradient-to-r from-teal-500 to-emerald-500 transition-all"
+                style={{ width: `${goalRatio}%` }}
+              />
+            </div>
+          </div>
+
+          {/* Due cards */}
+          <Link
+            href="/review"
+            className="group flex items-center justify-between gap-3 rounded-2xl border border-indigo-100 bg-indigo-50/60 p-4 transition hover:border-indigo-300 hover:bg-indigo-50 dark:border-indigo-500/20 dark:bg-indigo-500/10 dark:hover:border-indigo-400/40"
+          >
+            <div>
+              <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                Thẻ cần ôn hôm nay
+              </p>
+              <div className="mt-0.5 flex items-center gap-2">
+                <p className="text-xl font-bold text-slate-900 dark:text-white">
+                  {loading ? '…' : `${stats.dueCards} thẻ`}
+                </p>
+                {stats.dueCards > 0 && (
+                  <span className="rounded-full bg-rose-500 px-2 py-0.5 text-[11px] font-bold text-white">
+                    Đến hạn
+                  </span>
+                )}
+              </div>
+            </div>
+            <span className="rounded-xl bg-white px-3 py-1.5 text-xs font-bold text-indigo-700 shadow-xs transition group-hover:translate-x-0.5 dark:bg-slate-800 dark:text-indigo-300">
+              Ôn →
+            </span>
+          </Link>
+        </div>
+      </section>
+
+      {/* Interactive Roadmap */}
+      <RoadmapMap progress={stats.progress} unlockAll={settings.unlockAll} />
     </div>
   );
 }

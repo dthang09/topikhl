@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parsePasted, parseRows } from '@/lib/importVocab';
+import { parsePasted, parseRows, readFile } from '@/lib/importVocab';
 
 describe('parseRows', () => {
   it('handles BOM, Vietnamese headers, empty rows, missing meaning, duplicates, and non-Hangul', () => {
@@ -146,6 +146,26 @@ describe('parsePasted', () => {
       { line: 4, error: 'Trùng với dòng 1' },
       { line: 5, error: 'Không có chữ Hàn' },
       { line: 6, error: 'Thiếu nghĩa' },
+    ]);
+  });
+});
+
+describe('readFile', () => {
+  it('decodes BOM-less UTF-8 CSV with Korean and Vietnamese characters cleanly', async () => {
+    const csv = 'Tiếng Hàn,Nghĩa\n사과,quả táo\n학교,trường học\n';
+    const bytes = new TextEncoder().encode(csv);
+    const file = new File([bytes], 'tu-vung.csv', { type: 'text/csv' });
+
+    const rows = await readFile(file);
+    expect(rows).toEqual([
+      ['Tiếng Hàn', 'Nghĩa'],
+      ['사과', 'quả táo'],
+      ['학교', 'trường học'],
+    ]);
+
+    expect(parseRows(rows)).toEqual([
+      { line: 2, word: { korean: '사과', meaning: 'quả táo' } },
+      { line: 3, word: { korean: '학교', meaning: 'trường học' } },
     ]);
   });
 });

@@ -45,7 +45,8 @@ export default function ImportDeckPage() {
   const errorCount = previewRows.length - validWords.length;
 
   const handleFileChange = async (e: ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
+    const input = e.target;
+    const file = input.files?.[0];
     if (!file) return;
 
     setReadingFile(true);
@@ -66,6 +67,7 @@ export default function ImportDeckPage() {
         'Không thể đọc file này. Vui lòng kiểm tra định dạng .csv, .xlsx hoặc .xls.',
       );
     } finally {
+      input.value = '';
       setReadingFile(false);
     }
   };

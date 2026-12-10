@@ -202,7 +202,7 @@ export function parsePasted(text: string): ImportRow[] {
 
 export async function readFile(file: File): Promise<string[][]> {
   const buf = await file.arrayBuffer();
-  const workbook = XLSX.read(buf, { type: 'array' });
+  const workbook = XLSX.read(buf, { type: 'array', codepage: 65001 });
   const firstSheetName = workbook.SheetNames[0];
   if (!firstSheetName) {
     return [];

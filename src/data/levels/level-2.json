@@ -1,0 +1,228 @@
+{
+  "level": 2,
+  "kind": "vocab",
+  "units": [
+    {
+      "id": "u2-shopping",
+      "title": "Mua sắm & Tiền bạc",
+      "words": [
+        { "id": "l2-shop-01", "korean": "돈", "meaning": "Tiền", "romanization": "don", "english": "Korean won banknotes and coins", "example": "지갑에 돈이 조금 있어요.", "exampleVi": "Trong ví có một ít tiền." },
+        { "id": "l2-shop-02", "korean": "가격", "meaning": "Giá cả", "romanization": "gagyeok", "english": "store price tag label", "example": "이 옷의 가격이 얼마예요?", "exampleVi": "Giá của chiếc áo này là bao nhiêu?" },
+        { "id": "l2-shop-03", "korean": "현금", "meaning": "Tiền mặt", "romanization": "hyeongeum", "english": "cash bills in wallet", "example": "현금으로 계산할게요.", "exampleVi": "Tôi sẽ thanh toán bằng tiền mặt." },
+        { "id": "l2-shop-04", "korean": "신용카드", "meaning": "Thẻ tín dụng", "romanization": "sinyongkadeu", "english": "credit card payment terminal", "example": "신용카드로 결제할 수 있어요?", "exampleVi": "Có thể thanh toán bằng thẻ tín dụng không?" },
+        { "id": "l2-shop-05", "korean": "영수증", "meaning": "Hóa đơn", "romanization": "yeongsujeung", "english": "printed paper store receipt", "example": "영수증을 꼭 챙기세요.", "exampleVi": "Nhớ giữ lại hóa đơn nhé." },
+        { "id": "l2-shop-06", "korean": "할인", "meaning": "Giảm giá", "romanization": "harin", "english": "retail discount sale sign", "example": "지금 겨울 옷을 할인하고 있어요.", "exampleVi": "Hiện đang giảm giá quần áo mùa đông." },
+        { "id": "l2-shop-07", "korean": "백화점", "meaning": "Trung tâm thương mại", "romanization": "baekhwajeom", "english": "modern multi-story department store", "example": "주말에 백화점에서 선물을 샀어요.", "exampleVi": "Cuối tuần tôi đã mua quà ở trung tâm thương mại." },
+        { "id": "l2-shop-08", "korean": "가게", "meaning": "Cửa hàng / Tiệm", "romanization": "gage", "english": "charming neighborhood shopfront", "example": "집 앞에 작은 빵 가게가 있어요.", "exampleVi": "Trước nhà có một tiệm bánh mì nhỏ." },
+        { "id": "l2-shop-09", "korean": "지갑", "meaning": "Cái ví", "romanization": "jigap", "english": "brown leather bifold wallet", "example": "가방에서 지갑을 꺼냈어요.", "exampleVi": "Tôi đã lấy ví từ trong túi ra." },
+        { "id": "l2-shop-10", "korean": "선물", "meaning": "Món quà", "romanization": "seonmul", "english": "wrapped gift box with ribbon", "example": "친구 생일 선물을 준비했어요.", "exampleVi": "Tôi đã chuẩn bị quà sinh nhật cho bạn." },
+        { "id": "l2-shop-11", "korean": "사다", "meaning": "Mua", "romanization": "sada", "english": "shopper holding shopping bag", "example": "마트에서 우유와 계란을 샀어요.", "exampleVi": "Tôi đã mua sữa và trứng ở siêu thị." },
+        { "id": "l2-shop-12", "korean": "팔다", "meaning": "Bán", "romanization": "palda", "english": "vendor selling fresh fruit", "example": "이 가게에서는 한국 책을 팔아요.", "exampleVi": "Cửa hàng này có bán sách tiếng Hàn." },
+        { "id": "l2-shop-13", "korean": "교환", "meaning": "Đổi hàng", "romanization": "gyohwan", "english": "exchanging a packaged item at counter", "example": "사이즈가 작아서 교환하고 싶어요.", "exampleVi": "Vì cỡ nhỏ nên tôi muốn đổi hàng." }
+      ]
+    },
+    {
+      "id": "u2-school",
+      "title": "Trường học & Học tập",
+      "words": [
+        { "id": "l2-sch-01", "korean": "선생님", "meaning": "Giáo viên / Thầy cô", "romanization": "seonsaengnim", "english": "friendly teacher at whiteboard", "example": "선생님이 아주 친절하세요.", "exampleVi": "Thầy cô giáo rất thân thiện." },
+        { "id": "l2-sch-02", "korean": "학생", "meaning": "Học sinh / Sinh viên", "romanization": "haksaeng", "english": "college student carrying books", "example": "저는 대학교 학생입니다.", "exampleVi": "Tôi là sinh viên đại học." },
+        { "id": "l2-sch-03", "korean": "교실", "meaning": "Phòng học / Lớp học", "romanization": "gyosil", "english": "bright classroom with desks", "example": "학생들이 교실에 모여 있어요.", "exampleVi": "Các học sinh đang tập trung trong lớp." },
+        { "id": "l2-sch-04", "korean": "수업", "meaning": "Buổi học / Tiết học", "romanization": "sueop", "english": "university lecture class", "example": "오전 아홉 시에 수업이 시작해요.", "exampleVi": "Tiết học bắt đầu lúc 9 giờ sáng." },
+        { "id": "l2-sch-05", "korean": "숙제", "meaning": "Bài tập về nhà", "romanization": "sukje", "english": "notebook and pen homework assignment", "example": "오늘 한국어 숙제가 많아요.", "exampleVi": "Hôm nay có nhiều bài tập tiếng Hàn." },
+        { "id": "l2-sch-06", "korean": "시험", "meaning": "Kỳ thi / Bài kiểm tra", "romanization": "siheom", "english": "exam paper with pencil", "example": "다음 주에 토픽 시험을 봐요.", "exampleVi": "Tuần sau tôi sẽ thi TOPIK." },
+        { "id": "l2-sch-07", "korean": "책", "meaning": "Quyển sách", "romanization": "chaek", "english": "hardcover textbook on desk", "example": "재미있는 한국어 책을 읽었어요.", "exampleVi": "Tôi đã đọc một quyển sách tiếng Hàn rất hay." },
+        { "id": "l2-sch-08", "korean": "공책", "meaning": "Quyển vở", "romanization": "gongchaek", "english": "spiral lined study notebook", "example": "공책에 새 단어를 적어요.", "exampleVi": "Tôi ghi từ mới vào vở." },
+        { "id": "l2-sch-09", "korean": "연필", "meaning": "Bút chì", "romanization": "yeonpil", "english": "sharpened yellow wooden pencil", "example": "연필로 정답을 쓰세요.", "exampleVi": "Hãy viết đáp án bằng bút chì." },
+        { "id": "l2-sch-10", "korean": "사전", "meaning": "Từ điển", "romanization": "sajeon", "english": "open bilingual dictionary book", "example": "모르는 단어는 사전에서 찾아요.", "exampleVi": "Từ nào không biết tôi tra trong từ điển." },
+        { "id": "l2-sch-11", "korean": "질문", "meaning": "Câu hỏi", "romanization": "jilmun", "english": "student raising hand to ask", "example": "질문이 있으면 손들어 주세요.", "exampleVi": "Nếu có câu hỏi xin hãy giơ tay." },
+        { "id": "l2-sch-12", "korean": "대답", "meaning": "Câu trả lời", "romanization": "daedap", "english": "speech bubble answer icon", "example": "선생님 질문에 크게 대답했어요.", "exampleVi": "Tôi đã trả lời to câu hỏi của giáo viên." },
+        { "id": "l2-sch-13", "korean": "연습", "meaning": "Luyện tập", "romanization": "yeonseup", "english": "person practicing writing Korean", "example": "매일 말하기 연습을 해요.", "exampleVi": "Mỗi ngày tôi đều luyện tập kỹ năng nói." }
+      ]
+    },
+    {
+      "id": "u2-work",
+      "title": "Công việc & Nghề nghiệp",
+      "words": [
+        { "id": "l2-work-01", "korean": "직업", "meaning": "Nghề nghiệp", "romanization": "jigeop", "english": "diverse career professions icons", "example": "장래 희망 직업이 뭐예요?", "exampleVi": "Nghề nghiệp mơ ước tương lai của bạn là gì?" },
+        { "id": "l2-work-02", "korean": "회사원", "meaning": "Nhân viên công ty", "romanization": "hoesawon", "english": "office worker with laptop", "example": "우리 형은 무역 회사원이에요.", "exampleVi": "Anh trai tôi là nhân viên công ty thương mại." },
+        { "id": "l2-work-03", "korean": "의사", "meaning": "Bác sĩ", "romanization": "uisa", "english": "doctor wearing white coat stethoscope", "example": "의사 선생님이 약을 처방했어요.", "exampleVi": "Bác sĩ đã kê đơn thuốc." },
+        { "id": "l2-work-04", "korean": "간호사", "meaning": "Y tá / Điều dưỡng", "romanization": "ganhosa", "english": "caring nurse holding clipboard", "example": "간호사가 친절하게 안내해 줬어요.", "exampleVi": "Y tá đã hướng dẫn rất tận tình." },
+        { "id": "l2-work-05", "korean": "요리사", "meaning": "Đầu bếp", "romanization": "yorisa", "english": "chef wearing white hat cooking", "example": "제 꿈은 유명한 요리사가 되는 거예요.", "exampleVi": "Ước mơ của tôi là trở thành đầu bếp nổi tiếng." },
+        { "id": "l2-work-06", "korean": "경찰", "meaning": "Cảnh sát", "romanization": "gyeongchal", "english": "friendly police officer badge", "example": "길을 잃어서 경찰에게 물어봤어요.", "exampleVi": "Vì bị lạc đường nên tôi đã hỏi cảnh sát." },
+        { "id": "l2-work-07", "korean": "가수", "meaning": "Ca sĩ", "romanization": "gasu", "english": "singer performing with microphone", "example": "한국 가수의 노래를 좋아해요.", "exampleVi": "Tôi thích bài hát của ca sĩ Hàn Quốc." },
+        { "id": "l2-work-08", "korean": "사무실", "meaning": "Văn phòng", "romanization": "samusil", "english": "bright modern office workspace", "example": "사무실이 아주 깨끗하고 넓어요.", "exampleVi": "Văn phòng rất sạch sẽ và rộng rãi." },
+        { "id": "l2-work-09", "korean": "회의", "meaning": "Cuộc họp", "romanization": "hoeui", "english": "business team meeting around table", "example": "오후 두 시에 팀 회의가 있어요.", "exampleVi": "2 giờ chiều có cuộc họp nhóm." },
+        { "id": "l2-work-10", "korean": "출근", "meaning": "Đi làm", "romanization": "chulgeun", "english": "commuter walking to office morning", "example": "매일 지하철로 출근해요.", "exampleVi": "Mỗi ngày tôi đi làm bằng tàu điện ngầm." },
+        { "id": "l2-work-11", "korean": "퇴근", "meaning": "Tan làm", "romanization": "toegeun", "english": "office worker leaving building evening", "example": "여섯 시에 퇴근하고 운동해요.", "exampleVi": "6 giờ tôi tan làm rồi đi tập thể dục." },
+        { "id": "l2-work-12", "korean": "월급", "meaning": "Tiền lương tháng", "romanization": "wolgeup", "english": "monthly paycheck envelope", "example": "월급을 받아서 부모님께 선물을 샀어요.", "exampleVi": "Nhận lương xong tôi mua quà cho bố mẹ." }
+      ]
+    },
+    {
+      "id": "u2-weather",
+      "title": "Thời tiết & Mùa",
+      "words": [
+        { "id": "l2-wea-01", "korean": "날씨", "meaning": "Thời tiết", "romanization": "nalssi", "english": "sunny and partly cloudy weather icon", "example": "오늘 날씨가 어때요?", "exampleVi": "Thời tiết hôm nay thế nào?" },
+        { "id": "l2-wea-02", "korean": "봄", "meaning": "Mùa xuân", "romanization": "bom", "english": "spring cherry blossom trees", "example": "봄에는 따뜻한 바람이 불어요.", "exampleVi": "Mùa xuân có gió ấm áp thổi." },
+        { "id": "l2-wea-03", "korean": "여름", "meaning": "Mùa hè", "romanization": "yeoreum", "english": "sunny summer beach scene", "example": "여름에는 날씨가 덥고 비가 자주 와요.", "exampleVi": "Mùa hè trời nóng và hay có mưa." },
+        { "id": "l2-wea-04", "korean": "가을", "meaning": "Mùa thu", "romanization": "gaeul", "english": "autumn red and gold maple leaves", "example": "가을에 단풍 구경을 가요.", "exampleVi": "Mùa thu tôi đi ngắm lá đỏ." },
+        { "id": "l2-wea-05", "korean": "겨울", "meaning": "Mùa đông", "romanization": "gyeoul", "english": "snowy winter pine forest", "example": "겨울에는 눈이 많이 내려요.", "exampleVi": "Mùa đông tuyết rơi rất nhiều." },
+        { "id": "l2-wea-06", "korean": "비", "meaning": "Mưa", "romanization": "bi", "english": "raindrops falling on umbrella", "example": "비가 와서 우산을 챙겼어요.", "exampleVi": "Vì trời mưa nên tôi đã mang theo ô." },
+        { "id": "l2-wea-07", "korean": "눈", "meaning": "Tuyết", "romanization": "nun", "english": "white snowflakes falling gently", "example": "첫눈이 내릴 때 기분이 좋아요.", "exampleVi": "Khi tuyết đầu mùa rơi tâm trạng rất vui." },
+        { "id": "l2-wea-08", "korean": "바람", "meaning": "Gió", "romanization": "baram", "english": "wind blowing green tree leaves", "example": "오늘 바람이 아주 시원해요.", "exampleVi": "Hôm nay gió thổi rất mát mẻ." },
+        { "id": "l2-wea-09", "korean": "구름", "meaning": "Đám mây", "romanization": "gureum", "english": "fluffy white clouds in blue sky", "example": "하늘에 구름이 하나도 없어요.", "exampleVi": "Trên trời không có một gợn mây nào." },
+        { "id": "l2-wea-10", "korean": "덥다", "meaning": "Nóng (thời tiết)", "romanization": "deopda", "english": "bright hot summer sun", "example": "너무 더워서 아이스크림을 먹었어요.", "exampleVi": "Vì nóng quá nên tôi đã ăn kem." },
+        { "id": "l2-wea-11", "korean": "춥다", "meaning": "Lạnh (thời tiết)", "romanization": "chupda", "english": "winter scarf and mittens", "example": "밖이 추우니까 코트를 입으세요.", "exampleVi": "Bên ngoài lạnh nên bạn hãy mặc áo khoác nhé." },
+        { "id": "l2-wea-12", "korean": "따뜻하다", "meaning": "Ấm áp", "romanization": "ttatteuthada", "english": "warm sunlight and tea cup", "example": "오늘은 어제보다 훨씬 따뜻해요.", "exampleVi": "Hôm nay ấm áp hơn hôm qua nhiều." },
+        { "id": "l2-wea-13", "korean": "시원하다", "meaning": "Mát mẻ", "romanization": "siwonhada", "english": "cool refreshing breeze in shade", "example": "가을 바람이 정말 시원해요.", "exampleVi": "Gió mùa thu thật sự mát mẻ." }
+      ]
+    },
+    {
+      "id": "u2-travel",
+      "title": "Du lịch & Khách sạn",
+      "words": [
+        { "id": "l2-trav-01", "korean": "여행", "meaning": "Du lịch / Chuyến đi", "romanization": "yeohaeng", "english": "travel suitcase and camera", "example": "방학에 제주도로 여행을 가요.", "exampleVi": "Kỳ nghỉ tôi sẽ đi du lịch đảo Jeju." },
+        { "id": "l2-trav-02", "korean": "호텔", "meaning": "Khách sạn", "romanization": "hotel", "english": "modern hotel lobby reception", "example": "바다가 보이는 호텔을 예약했어요.", "exampleVi": "Tôi đã đặt khách sạn nhìn ra biển." },
+        { "id": "l2-trav-03", "korean": "여권", "meaning": "Hộ chiếu", "romanization": "yeogwon", "english": "passport booklet with boarding pass", "example": "공항에 갈 때 여권을 꼭 챙기세요.", "exampleVi": "Khi ra sân bay nhất định phải mang hộ chiếu." },
+        { "id": "l2-trav-04", "korean": "표", "meaning": "Vé", "romanization": "pyo", "english": "printed train and flight tickets", "example": "기차 표를 미리 예매했어요.", "exampleVi": "Tôi đã đặt mua trước vé tàu hỏa." },
+        { "id": "l2-trav-05", "korean": "지도", "meaning": "Bản đồ", "romanization": "jido", "english": "folded paper city tourist map", "example": "지도를 보고 식당을 찾았어요.", "exampleVi": "Tôi đã nhìn bản đồ để tìm quán ăn." },
+        { "id": "l2-trav-06", "korean": "짐", "meaning": "Hành lý / Đồ đạc", "romanization": "jim", "english": "rolling travel luggage suitcase", "example": "호텔에 짐을 먼저 맡겼어요.", "exampleVi": "Tôi đã gửi hành lý ở khách sạn trước." },
+        { "id": "l2-trav-07", "korean": "예약", "meaning": "Đặt trước", "romanization": "yeyak", "english": "hotel booking confirmation screen", "example": "오늘 저녁 방을 예약했어요.", "exampleVi": "Tôi đã đặt phòng cho tối nay." },
+        { "id": "l2-trav-08", "korean": "사진", "meaning": "Bức ảnh", "romanization": "sajin", "english": "polaroid travel photos on desk", "example": "경치가 예뻐서 사진을 많이 찍었어요.", "exampleVi": "Cảnh đẹp quá nên tôi đã chụp rất nhiều ảnh." },
+        { "id": "l2-trav-09", "korean": "기념품", "meaning": "Quà lưu niệm", "romanization": "ginyeompum", "english": "Korean traditional souvenir keychain", "example": "인사동에서 기념품을 샀어요.", "exampleVi": "Tôi đã mua quà lưu niệm ở Insadong." },
+        { "id": "l2-trav-10", "korean": "출발", "meaning": "Khởi hành / Xuất phát", "romanization": "chulbal", "english": "airport departure board", "example": "비행기가 열 시에 출발해요.", "exampleVi": "Máy bay khởi hành lúc 10 giờ." },
+        { "id": "l2-trav-11", "korean": "도착", "meaning": "Đến nơi", "romanization": "dochak", "english": "train arriving at station platform", "example": "오후 세 시에 서울에 도착했어요.", "exampleVi": "Tôi đã đến Seoul lúc 3 giờ chiều." },
+        { "id": "l2-trav-12", "korean": "관광", "meaning": "Tham quan / Du ngoạn", "romanization": "gwangwang", "english": "tourists visiting Korean palace", "example": "경복궁은 유명한 관광지예요.", "exampleVi": "Cung Gyeongbokgung là địa điểm tham quan nổi tiếng." },
+        { "id": "l2-trav-13", "korean": "안내", "meaning": "Hướng dẫn / Chỉ dẫn", "romanization": "annae", "english": "tourist information desk sign", "example": "안내 데스크에서 지도를 받았어요.", "exampleVi": "Tôi đã nhận bản đồ ở quầy hướng dẫn." }
+      ]
+    },
+    {
+      "id": "u2-restaurant",
+      "title": "Nhà hàng & Gọi món",
+      "words": [
+        { "id": "l2-rest-01", "korean": "메뉴", "meaning": "Thực đơn", "romanization": "menyu", "english": "open restaurant printed menu", "example": "메뉴판 좀 보여 주세요.", "exampleVi": "Cho tôi xem thực đơn với ạ." },
+        { "id": "l2-rest-02", "korean": "주문", "meaning": "Gọi món / Đặt hàng", "romanization": "jumun", "english": "waiter taking food order", "example": "저기요, 주문할게요.", "exampleVi": "Xin lỗi, tôi muốn gọi món." },
+        { "id": "l2-rest-03", "korean": "반찬", "meaning": "Món ăn kèm (banchan)", "romanization": "banchan", "english": "Korean side dishes banchan bowls", "example": "이 식당은 반찬이 아주 맛있어요.", "exampleVi": "Nhà hàng này các món ăn kèm rất ngon." },
+        { "id": "l2-rest-04", "korean": "숟가락", "meaning": "Cái thìa / Muỗng", "romanization": "sutgarak", "english": "Korean stainless steel spoon", "example": "숟가락으로 국을 떠 먹어요.", "exampleVi": "Tôi múc canh ăn bằng thìa." },
+        { "id": "l2-rest-05", "korean": "젓가락", "meaning": "Đôi đũa", "romanization": "jeotgarak", "english": "Korean metal chopsticks pair", "example": "젓가락을 잘 사용해요.", "exampleVi": "Tôi sử dụng đũa rất thành thạo." },
+        { "id": "l2-rest-06", "korean": "맵다", "meaning": "Cay", "romanization": "maepda", "english": "red chili pepper spicy icon", "example": "떡볶이가 조금 맵지만 맛있어요.", "exampleVi": "Bánh gạo cay hơi cay một chút nhưng rất ngon." },
+        { "id": "l2-rest-07", "korean": "달다", "meaning": "Ngọt", "romanization": "dalda", "english": "sweet honey jar and cake", "example": "이 케이크는 너무 달아요.", "exampleVi": "Chiếc bánh kem này ngọt quá." },
+        { "id": "l2-rest-08", "korean": "짜다", "meaning": "Mặn", "romanization": "jjada", "english": "salt shaker on dining table", "example": "국이 약간 짜서 물을 넣었어요.", "exampleVi": "Canh hơi mặn nên tôi đã thêm nước." },
+        { "id": "l2-rest-09", "korean": "시다", "meaning": "Chua", "romanization": "sida", "english": "sliced fresh yellow lemon", "example": "레몬 주스가 아주 셔요.", "exampleVi": "Nước chanh rất chua." },
+        { "id": "l2-rest-10", "korean": "포장", "meaning": "Đóng gói mang về", "romanization": "pojang", "english": "takeout food box bag", "example": "김밥 두 줄 포장해 주세요.", "exampleVi": "Làm ơn gói mang về cho tôi hai cuộn kimbap." },
+        { "id": "l2-rest-11", "korean": "배달", "meaning": "Giao hàng tận nơi", "romanization": "baedal", "english": "food delivery box at door", "example": "저녁에 치킨을 배달시켰어요.", "exampleVi": "Buổi tối tôi đã gọi giao gà rán tận nhà." },
+        { "id": "l2-rest-12", "korean": "계산", "meaning": "Tính tiền / Thanh toán", "romanization": "gyesan", "english": "paying bill at restaurant counter", "example": "잘 먹었습니다. 계산할게요.", "exampleVi": "Tôi đã ăn rất ngon. Cho tôi thanh toán ạ." }
+      ]
+    },
+    {
+      "id": "u2-hobbies",
+      "title": "Sở thích & Giải trí",
+      "words": [
+        { "id": "l2-hob-01", "korean": "취미", "meaning": "Sở thích", "romanization": "chwimi", "english": "painting guitar and camera hobbies", "example": "제 취미는 사진 찍기예요.", "exampleVi": "Sở thích của tôi là chụp ảnh." },
+        { "id": "l2-hob-02", "korean": "운동", "meaning": "Thể dục / Thể thao", "romanization": "undong", "english": "running shoes and dumbbells", "example": "건강을 위해 매일 운동해요.", "exampleVi": "Tôi tập thể dục mỗi ngày để giữ sức khỏe." },
+        { "id": "l2-hob-03", "korean": "영화", "meaning": "Phim điện ảnh", "romanization": "yeonghwa", "english": "cinema movie clapperboard and popcorn", "example": "주말에 친구와 영화를 봤어요.", "exampleVi": "Cuối tuần tôi đã đi xem phim với bạn." },
+        { "id": "l2-hob-04", "korean": "음악", "meaning": "Âm nhạc", "romanization": "eumak", "english": "musical notes and headphones", "example": "공부할 때 조용한 음악을 들어요.", "exampleVi": "Khi học bài tôi nghe nhạc nhẹ." },
+        { "id": "l2-hob-05", "korean": "노래", "meaning": "Bài hát", "romanization": "norae", "english": "karaoke microphone singing", "example": "노래방에서 한국 노래를 불렀어요.", "exampleVi": "Tôi đã hát nhạc Hàn ở quán karaoke." },
+        { "id": "l2-hob-06", "korean": "독서", "meaning": "Đọc sách", "romanization": "dokseo", "english": "cozy reading chair with book", "example": "조용한 카페에서 독서하는 걸 좋아해요.", "exampleVi": "Tôi thích đọc sách ở quán cà phê yên tĩnh." },
+        { "id": "l2-hob-07", "korean": "요리", "meaning": "Nấu ăn", "romanization": "yori", "english": "cooking pot and fresh ingredients", "example": "주말에는 집에서 한국 요리를 해요.", "exampleVi": "Cuối tuần tôi nấu món Hàn ở nhà." },
+        { "id": "l2-hob-08", "korean": "수영", "meaning": "Bơi lội", "romanization": "suyeong", "english": "clear blue swimming pool lanes", "example": "아침마다 수영장에 가서 수영해요.", "exampleVi": "Mỗi sáng tôi đi bể bơi để bơi." },
+        { "id": "l2-hob-09", "korean": "등산", "meaning": "Leo núi", "romanization": "deungsan", "english": "hiking trail backpack and mountain", "example": "가을에 아버지와 등산을 가요.", "exampleVi": "Mùa thu tôi đi leo núi cùng bố." },
+        { "id": "l2-hob-10", "korean": "게임", "meaning": "Trò chơi / Game", "romanization": "geim", "english": "video game controller", "example": "동생과 함께 게임을 해요.", "exampleVi": "Tôi chơi game cùng em." },
+        { "id": "l2-hob-11", "korean": "그림", "meaning": "Bức tranh / Vẽ", "romanization": "geurim", "english": "watercolor painting palette and brush", "example": "어릴 때부터 그림 그리기를 좋아했어요.", "exampleVi": "Từ nhỏ tôi đã thích vẽ tranh." },
+        { "id": "l2-hob-12", "korean": "산책", "meaning": "Đi dạo", "romanization": "sanchaek", "english": "walking peacefully along park path", "example": "저녁 먹고 공원을 산책해요.", "exampleVi": "Ăn tối xong tôi đi dạo ở công viên." },
+        { "id": "l2-hob-13", "korean": "공연", "meaning": "Buổi biểu diễn", "romanization": "gongyeon", "english": "concert stage spotlights", "example": "다음 달에 콘서트 공연을 봐요.", "exampleVi": "Tháng sau tôi đi xem buổi biểu diễn ca nhạc." }
+      ]
+    },
+    {
+      "id": "u2-emotions",
+      "title": "Cảm xúc & Tính cách",
+      "words": [
+        { "id": "l2-emo-01", "korean": "기쁘다", "meaning": "Vui mừng / Hân hoan", "romanization": "gippeuda", "english": "joyful person celebrating", "example": "시험에 합격해서 정말 기뻐요.", "exampleVi": "Đỗ kỳ thi nên tôi thật sự rất vui mừng." },
+        { "id": "l2-emo-02", "korean": "슬프다", "meaning": "Buồn bã", "romanization": "seulpeuda", "english": "rainy window melancholic mood", "example": "그 영화는 끝이 너무 슬퍼요.", "exampleVi": "Bộ phim đó có cái kết quá buồn." },
+        { "id": "l2-emo-03", "korean": "화나다", "meaning": "Tức giận", "romanization": "hwanada", "english": "frustrated angry expression icon", "example": "친구가 약속을 어겨서 화났어요.", "exampleVi": "Bạn thất hứa nên tôi đã tức giận." },
+        { "id": "l2-emo-04", "korean": "피곤하다", "meaning": "Mệt mỏi", "romanization": "pigonhada", "english": "sleepy tired person yawning", "example": "야근을 해서 오늘은 아주 피곤해요.", "exampleVi": "Vì làm thêm giờ nên hôm nay tôi rất mệt." },
+        { "id": "l2-emo-05", "korean": "행복하다", "meaning": "Hạnh phúc", "romanization": "haengbokhada", "english": "warm happy family smiling", "example": "가족과 함께 있어서 행복해요.", "exampleVi": "Ở bên gia đình tôi cảm thấy thật hạnh phúc." },
+        { "id": "l2-emo-06", "korean": "걱정하다", "meaning": "Lo lắng", "romanization": "geokjeonghada", "english": "thoughtful worried expression", "example": "너무 걱정하지 마세요.", "exampleVi": "Đừng quá lo lắng nhé." },
+        { "id": "l2-emo-07", "korean": "무섭다", "meaning": "Đáng sợ / Sợ hãi", "romanization": "museopda", "english": "dark spooky night forest", "example": "저는 무서운 영화를 못 봐요.", "exampleVi": "Tôi không xem được phim kinh dị." },
+        { "id": "l2-emo-08", "korean": "심심하다", "meaning": "Buồn chán / Nhàm chán", "romanization": "simsimhada", "english": "bored person resting chin on hand", "example": "혼자 집에 있으니까 심심해요.", "exampleVi": "Ở nhà một mình thấy chán quá." },
+        { "id": "l2-emo-09", "korean": "친절하다", "meaning": "Thân thiện / Tốt bụng", "romanization": "chinjeolhada", "english": "kind person helping neighbor", "example": "한국 사람들이 참 친절해요.", "exampleVi": "Người Hàn Quốc thật thân thiện." },
+        { "id": "l2-emo-10", "korean": "조용하다", "meaning": "Yên tĩnh / Trầm tính", "romanization": "joyonghada", "english": "peaceful quiet library room", "example": "도서관은 항상 조용해요.", "exampleVi": "Thư viện lúc nào cũng yên tĩnh." },
+        { "id": "l2-emo-11", "korean": "재미있다", "meaning": "Thú vị / Vui", "romanization": "jaemiitda", "english": "laughing friends enjoying game", "example": "한국어 공부가 점점 재미있어요.", "exampleVi": "Việc học tiếng Hàn ngày càng thú vị." },
+        { "id": "l2-emo-12", "korean": "부지런하다", "meaning": "Chăm chỉ / Siêng năng", "romanization": "bujireonhada", "english": "diligent early riser working", "example": "민수 씨는 아주 부지런해요.", "exampleVi": "Bạn Minsu rất chăm chỉ." },
+        { "id": "l2-emo-13", "korean": "성격", "meaning": "Tính cách", "romanization": "seonggyeok", "english": "colorful personality puzzle pieces", "example": "제 친구는 성격이 밝아요.", "exampleVi": "Bạn tôi có tính cách rất vui vẻ." }
+      ]
+    },
+    {
+      "id": "u2-clothing",
+      "title": "Quần áo & Thời trang",
+      "words": [
+        { "id": "l2-clo-01", "korean": "옷", "meaning": "Quần áo", "romanization": "ot", "english": "neatly hung clothes in wardrobe", "example": "날씨가 추워져서 따뜻한 옷을 샀어요.", "exampleVi": "Trời trở lạnh nên tôi đã mua quần áo ấm." },
+        { "id": "l2-clo-02", "korean": "셔츠", "meaning": "Áo sơ mi", "romanization": "syeocheu", "english": "crisp white button-down shirt", "example": "면접 때 깔끔한 셔츠를 입었어요.", "exampleVi": "Khi đi phỏng vấn tôi đã mặc áo sơ mi gọn gàng." },
+        { "id": "l2-clo-03", "korean": "바지", "meaning": "Cái quần", "romanization": "baji", "english": "classic blue denim jeans", "example": "편한 청바지를 자주 입어요.", "exampleVi": "Tôi thường mặc quần jean thoải mái." },
+        { "id": "l2-clo-04", "korean": "치마", "meaning": "Chân váy", "romanization": "chima", "english": "pleated pastel skirt", "example": "봄에 꽃무늬 치마를 입어요.", "exampleVi": "Mùa xuân tôi mặc chân váy hoa." },
+        { "id": "l2-clo-05", "korean": "코트", "meaning": "Áo khoác dạ / Áo măng tô", "romanization": "koteu", "english": "beige wool winter overcoat", "example": "겨울에 긴 코트를 입으면 따뜻해요.", "exampleVi": "Mùa đông mặc áo khoác dài thì rất ấm." },
+        { "id": "l2-clo-06", "korean": "신발", "meaning": "Giày dép", "romanization": "sinbal", "english": "clean white everyday sneakers", "example": "현관에서 신발을 벗으세요.", "exampleVi": "Hãy cởi giày ở lối vào nhà." },
+        { "id": "l2-clo-07", "korean": "모자", "meaning": "Cái mũ / Nón", "romanization": "moja", "english": "casual baseball cap", "example": "햇빛이 강해서 모자를 썼어요.", "exampleVi": "Nắng gắt nên tôi đã đội mũ." },
+        { "id": "l2-clo-08", "korean": "안경", "meaning": "Kính mắt", "romanization": "angyeong", "english": "minimalist round eyeglasses", "example": "책을 읽을 때 안경을 써요.", "exampleVi": "Khi đọc sách tôi đeo kính." },
+        { "id": "l2-clo-09", "korean": "양말", "meaning": "Tất / Vớ", "romanization": "yangmal", "english": "pair of cozy cotton socks", "example": "따뜻한 양말을 신었어요.", "exampleVi": "Tôi đã đi đôi tất ấm." },
+        { "id": "l2-clo-10", "korean": "입다", "meaning": "Mặc (quần áo)", "romanization": "ipda", "english": "putting on a cozy sweater", "example": "오늘은 무슨 옷을 입을까요?", "exampleVi": "Hôm nay nên mặc đồ gì nhỉ?" },
+        { "id": "l2-clo-11", "korean": "신다", "meaning": "Đi / Mang (giày, tất)", "romanization": "sinda", "english": "tying shoelaces on sneakers", "example": "오래 걸을 때는 운동화를 신어요.", "exampleVi": "Khi đi bộ lâu tôi đi giày thể thao." },
+        { "id": "l2-clo-12", "korean": "어울리다", "meaning": "Hợp / Phù hợp", "romanization": "eoullida", "english": "stylish outfit looking great in mirror", "example": "그 파란색 모자가 정말 잘 어울려요.", "exampleVi": "Chiếc mũ màu xanh đó hợp với bạn lắm." }
+      ]
+    },
+    {
+      "id": "u2-post-bank",
+      "title": "Bưu điện & Ngân hàng",
+      "words": [
+        { "id": "l2-post-01", "korean": "우체국", "meaning": "Bưu điện", "romanization": "ucheguk", "english": "red Korean post office mailbox", "example": "우체국에서 소포를 보냈어요.", "exampleVi": "Tôi đã gửi bưu kiện ở bưu điện." },
+        { "id": "l2-post-02", "korean": "편지", "meaning": "Bức thư", "romanization": "pyeonji", "english": "handwritten letter in envelope", "example": "고향 친구에게 편지를 썼어요.", "exampleVi": "Tôi đã viết thư cho bạn ở quê." },
+        { "id": "l2-post-03", "korean": "소포", "meaning": "Bưu kiện / Gói hàng", "romanization": "sopo", "english": "brown cardboard shipping parcel", "example": "베트남으로 소포를 보내고 싶어요.", "exampleVi": "Tôi muốn gửi bưu kiện về Việt Nam." },
+        { "id": "l2-post-04", "korean": "우표", "meaning": "Tem thư", "romanization": "upyo", "english": "vintage postage stamp", "example": "봉투에 우표를 붙였어요.", "exampleVi": "Tôi đã dán tem lên phong bì." },
+        { "id": "l2-post-05", "korean": "주소", "meaning": "Địa chỉ", "romanization": "juso", "english": "address label on envelope", "example": "여기에 집 주소를 적어 주세요.", "exampleVi": "Xin hãy ghi địa chỉ nhà vào đây." },
+        { "id": "l2-post-06", "korean": "보내다", "meaning": "Gửi đi", "romanization": "bonaeda", "english": "sending a package at post counter", "example": "어머니께 선물을 보냈어요.", "exampleVi": "Tôi đã gửi quà cho mẹ." },
+        { "id": "l2-post-07", "korean": "받다", "meaning": "Nhận được", "romanization": "batda", "english": "receiving a delivered parcel", "example": "오늘 아침에 택배를 받았어요.", "exampleVi": "Sáng nay tôi đã nhận được hàng giao." },
+        { "id": "l2-post-08", "korean": "통장", "meaning": "Sổ ngân hàng / Tài khoản", "romanization": "tongjang", "english": "bank passbook and card", "example": "은행에서 새 통장을 만들었어요.", "exampleVi": "Tôi đã mở sổ ngân hàng mới ở ngân hàng." },
+        { "id": "l2-post-09", "korean": "계좌", "meaning": "Số tài khoản", "romanization": "gyejwa", "english": "bank account transfer screen", "example": "계좌 번호를 문자로 보내 주세요.", "exampleVi": "Hãy nhắn số tài khoản cho tôi nhé." },
+        { "id": "l2-post-10", "korean": "환전", "meaning": "Đổi ngoại tệ", "romanization": "hwanjeon", "english": "currency exchange banknotes", "example": "공항에서 달러를 원화로 환전했어요.", "exampleVi": "Tôi đã đổi đô la sang tiền Won ở sân bay." },
+        { "id": "l2-post-11", "korean": "저축", "meaning": "Tiết kiệm tiền", "romanization": "jeochuk", "english": "ceramic piggy bank with coins", "example": "매달 월급의 일부를 저축해요.", "exampleVi": "Mỗi tháng tôi tiết kiệm một phần tiền lương." },
+        { "id": "l2-post-12", "korean": "비밀번호", "meaning": "Mật khẩu / Mã PIN", "romanization": "bimilbeonho", "english": "keypad padlock security icon", "example": "비밀번호를 눌러 주세요.", "exampleVi": "Xin hãy nhập mật khẩu." }
+      ]
+    },
+    {
+      "id": "u2-hospital",
+      "title": "Bệnh viện & Hiệu thuốc",
+      "words": [
+        { "id": "l2-hosp-01", "korean": "약국", "meaning": "Hiệu thuốc", "romanization": "yakguk", "english": "Korean pharmacy storefront sign", "example": "병원 옆 약국에서 약을 샀어요.", "exampleVi": "Tôi đã mua thuốc ở hiệu thuốc cạnh bệnh viện." },
+        { "id": "l2-hosp-02", "korean": "약", "meaning": "Thuốc", "romanization": "yak", "english": "medicine tablets and water glass", "example": "식사 후에 이 약을 드세요.", "exampleVi": "Hãy uống thuốc này sau bữa ăn." },
+        { "id": "l2-hosp-03", "korean": "감기", "meaning": "Bệnh cảm cúm", "romanization": "gamgi", "english": "tissues and hot lemon tea", "example": "감기에 걸려서 기침이 나요.", "exampleVi": "Tôi bị cảm nên bị ho." },
+        { "id": "l2-hosp-04", "korean": "열", "meaning": "Cơn sốt", "romanization": "yeol", "english": "digital fever thermometer", "example": "밤에 열이 많이 났어요.", "exampleVi": "Ban đêm tôi bị sốt rất cao." },
+        { "id": "l2-hosp-05", "korean": "기침", "meaning": "Ho", "romanization": "gichim", "english": "warm scarf soothing throat", "example": "기침이 계속 나서 병원에 갔어요.", "exampleVi": "Vì ho liên tục nên tôi đã đi bệnh viện." },
+        { "id": "l2-hosp-06", "korean": "두통", "meaning": "Đau đầu", "romanization": "dutong", "english": "person resting with headache relief", "example": "잠을 못 자서 두통이 심해요.", "exampleVi": "Không ngủ được nên tôi bị đau đầu dữ dội." },
+        { "id": "l2-hosp-07", "korean": "배탈", "meaning": "Đau bụng / Rối loạn tiêu hóa", "romanization": "baetal", "english": "soothing herbal tea for stomachache", "example": "찬 음식을 많이 먹어서 배탈이 났어요.", "exampleVi": "Ăn nhiều đồ lạnh nên tôi bị đau bụng." },
+        { "id": "l2-hosp-08", "korean": "처방전", "meaning": "Đơn thuốc", "romanization": "cheobangjeon", "english": "doctor medical prescription paper", "example": "약국에 처방전을 내야 해요.", "exampleVi": "Phải nộp đơn thuốc cho hiệu thuốc." },
+        { "id": "l2-hosp-09", "korean": "주사", "meaning": "Mũi tiêm", "romanization": "jusa", "english": "medical syringe and bandage", "example": "병원에서 감기 주사를 맞았어요.", "exampleVi": "Tôi đã tiêm mũi cảm cúm ở bệnh viện." },
+        { "id": "l2-hosp-10", "korean": "진료", "meaning": "Khám chữa bệnh", "romanization": "jillyo", "english": "doctor consulting patient in clinic", "example": "오전 진료는 아홉 시부터예요.", "exampleVi": "Giờ khám buổi sáng bắt đầu từ 9 giờ." },
+        { "id": "l2-hosp-11", "korean": "낫다", "meaning": "Khỏi bệnh / Lành lại", "romanization": "natda", "english": "recovered healthy smiling person", "example": "약을 먹고 푹 쉬니까 금방 나았어요.", "exampleVi": "Uống thuốc và nghỉ ngơi đầy đủ nên tôi khỏi ngay." },
+        { "id": "l2-hosp-12", "korean": "쉬다", "meaning": "Nghỉ ngơi", "romanization": "swida", "english": "relaxing on sofa with warm blanket", "example": "오늘은 무리하지 말고 집에서 쉬세요.", "exampleVi": "Hôm nay đừng gắng sức, hãy nghỉ ngơi ở nhà nhé." }
+      ]
+    },
+    {
+      "id": "u2-tech",
+      "title": "Công nghệ & Điện thoại",
+      "words": [
+        { "id": "l2-tech-01", "korean": "휴대전화", "meaning": "Điện thoại di động", "romanization": "hyudaejeonhwa", "english": "modern smartphone screen", "example": "휴대전화 배터리가 거의 없어요.", "exampleVi": "Pin điện thoại di động gần hết rồi." },
+        { "id": "l2-tech-02", "korean": "컴퓨터", "meaning": "Máy tính", "romanization": "keompyuteo", "english": "clean desktop computer monitor", "example": "컴퓨터로 숙제를 하고 있어요.", "exampleVi": "Tôi đang làm bài tập bằng máy tính." },
+        { "id": "l2-tech-03", "korean": "노트북", "meaning": "Máy tính xách tay (Laptop)", "romanization": "noteubuk", "english": "sleek silver laptop on cafe table", "example": "카페에서 노트북으로 일해요.", "exampleVi": "Tôi làm việc bằng laptop ở quán cà phê." },
+        { "id": "l2-tech-04", "korean": "인터넷", "meaning": "Mạng Internet", "romanization": "inteonet", "english": "global wifi internet network icon", "example": "인터넷으로 한국어 뉴스를 봐요.", "exampleVi": "Tôi xem tin tức tiếng Hàn trên Internet." },
+        { "id": "l2-tech-05", "korean": "와이파이", "meaning": "Wi-Fi", "romanization": "waipai", "english": "wifi signal symbol icon", "example": "여기 와이파이 비밀번호가 뭐예요?", "exampleVi": "Mật khẩu Wi-Fi ở đây là gì vậy?" },
+        { "id": "l2-tech-06", "korean": "문자", "meaning": "Tin nhắn văn bản", "romanization": "munja", "english": "text message chat bubbles on phone", "example": "도착하면 문자 보내 주세요.", "exampleVi": "Khi nào đến nơi hãy nhắn tin cho tôi nhé." },
+        { "id": "l2-tech-07", "korean": "전화", "meaning": "Cuộc gọi điện thoại", "romanization": "jeonhwa", "english": "phone call icon on mobile", "example": "저녁에 부모님께 전화할 거예요.", "exampleVi": "Buổi tối tôi sẽ gọi điện cho bố mẹ." },
+        { "id": "l2-tech-08", "korean": "이메일", "meaning": "Thư điện tử (Email)", "romanization": "imeil", "english": "email envelope icon on laptop", "example": "선생님께 이메일로 과제를 냈어요.", "exampleVi": "Tôi đã nộp bài tập cho giáo viên qua email." },
+        { "id": "l2-tech-09", "korean": "앱", "meaning": "Ứng dụng (App)", "romanization": "aep", "english": "mobile app icons on smartphone", "example": "한국어 공부 앱을 매일 써요.", "exampleVi": "Tôi dùng ứng dụng học tiếng Hàn mỗi ngày." },
+        { "id": "l2-tech-10", "korean": "충전기", "meaning": "Cục sạc pin", "romanization": "chungjeongi", "english": "USB smartphone charger cable", "example": "혹시 충전기 빌릴 수 있어요?", "exampleVi": "Bạn có thể cho tôi mượn cục sạc không?" },
+        { "id": "l2-tech-11", "korean": "검색", "meaning": "Tìm kiếm (trên mạng)", "romanization": "geomsaek", "english": "magnifying glass search bar", "example": "모르는 식당 위치를 검색했어요.", "exampleVi": "Tôi đã tìm kiếm vị trí quán ăn không biết." },
+        { "id": "l2-tech-12", "korean": "화면", "meaning": "Màn hình", "romanization": "hwamyeon", "english": "bright clear tablet display screen", "example": "화면이 너무 어두워서 밝게 했어요.", "exampleVi": "Màn hình tối quá nên tôi đã chỉnh sáng lên." }
+      ]
+    }
+  ]
+}

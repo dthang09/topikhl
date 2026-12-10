@@ -1,0 +1,82 @@
+{
+  "level": 0,
+  "kind": "hangul",
+  "units": [
+    {
+      "id": "u0-vowels-basic",
+      "title": "Nguyên âm cơ bản",
+      "words": [
+        { "id": "h0-v-01", "korean": "ㅏ", "meaning": "Nguyên âm 'a' (như 'a' trong 'ba')", "romanization": "a", "example": "아이 (em bé)", "exampleVi": "a-i (em bé)" },
+        { "id": "h0-v-02", "korean": "ㅑ", "meaning": "Nguyên âm 'ya' (như 'i-a' đọc nhanh)", "romanization": "ya", "example": "야구 (bóng chày)", "exampleVi": "ya-gu (bóng chày)" },
+        { "id": "h0-v-03", "korean": "ㅓ", "meaning": "Nguyên âm 'eo' (giữa 'ơ' và 'o', mở miệng)", "romanization": "eo", "example": "어머니 (mẹ)", "exampleVi": "eo-meo-ni (mẹ)" },
+        { "id": "h0-v-04", "korean": "ㅕ", "meaning": "Nguyên âm 'yeo' (như 'i-ơ' đọc nhanh)", "romanization": "yeo", "example": "여자 (phụ nữ)", "exampleVi": "yeo-ja (phụ nữ)" },
+        { "id": "h0-v-05", "korean": "ㅗ", "meaning": "Nguyên âm 'o' (như 'ô', tròn môi)", "romanization": "o", "example": "오이 (dưa chuột)", "exampleVi": "o-i (dưa chuột)" },
+        { "id": "h0-v-06", "korean": "ㅛ", "meaning": "Nguyên âm 'yo' (như 'i-ô' đọc nhanh)", "romanization": "yo", "example": "요리 (nấu ăn)", "exampleVi": "yo-ri (nấu ăn)" },
+        { "id": "h0-v-07", "korean": "ㅜ", "meaning": "Nguyên âm 'u' (như 'u', chu môi)", "romanization": "u", "example": "우유 (sữa)", "exampleVi": "u-yu (sữa)" },
+        { "id": "h0-v-08", "korean": "ㅠ", "meaning": "Nguyên âm 'yu' (như 'i-u' đọc nhanh)", "romanization": "yu", "example": "유리 (thủy tinh)", "exampleVi": "yu-ri (thủy tinh)" },
+        { "id": "h0-v-09", "korean": "ㅡ", "meaning": "Nguyên âm 'eu' (như 'ư', kéo ngang môi)", "romanization": "eu", "example": "으르렁 (tiếng gầm)", "exampleVi": "eu-reu-reong (tiếng gầm)" },
+        { "id": "h0-v-10", "korean": "ㅣ", "meaning": "Nguyên âm 'i' (như 'i' trong 'đi')", "romanization": "i", "example": "이름 (tên)", "exampleVi": "i-reum (tên)" }
+      ]
+    },
+    {
+      "id": "u0-consonants-basic",
+      "title": "Phụ âm cơ bản",
+      "words": [
+        { "id": "h0-c-01", "korean": "ㄱ", "meaning": "Phụ âm 'g/k' (đầu chữ nhẹ như 'k', giữa chữ như 'g')", "romanization": "g/k", "example": "가방 (cặp sách)", "exampleVi": "ga-bang (cặp sách)" },
+        { "id": "h0-c-02", "korean": "ㄴ", "meaning": "Phụ âm 'n' (như 'n' trong 'nam')", "romanization": "n", "example": "나무 (cái cây)", "exampleVi": "na-mu (cái cây)" },
+        { "id": "h0-c-03", "korean": "ㄷ", "meaning": "Phụ âm 'd/t' (đầu chữ như 't' nhẹ, giữa chữ như 'đ')", "romanization": "d/t", "example": "다리 (cây cầu / chân)", "exampleVi": "da-ri (cây cầu / chân)" },
+        { "id": "h0-c-04", "korean": "ㄹ", "meaning": "Phụ âm 'r/l' (đầu âm tiết như 'r' nhẹ, cuối như 'l')", "romanization": "r/l", "example": "라디오 (đài radio)", "exampleVi": "ra-di-o (đài radio)" },
+        { "id": "h0-c-05", "korean": "ㅁ", "meaning": "Phụ âm 'm' (như 'm' trong 'mẹ')", "romanization": "m", "example": "모자 (cái mũ)", "exampleVi": "mo-ja (cái mũ)" },
+        { "id": "h0-c-06", "korean": "ㅂ", "meaning": "Phụ âm 'b/p' (đầu chữ như 'p' nhẹ, giữa chữ như 'b')", "romanization": "b/p", "example": "바다 (biển)", "exampleVi": "ba-da (biển)" },
+        { "id": "h0-c-07", "korean": "ㅅ", "meaning": "Phụ âm 's' (như 'x' nhẹ; trước 'i' đọc gần 'sh')", "romanization": "s", "example": "사과 (quả táo)", "exampleVi": "sa-gwa (quả táo)" },
+        { "id": "h0-c-08", "korean": "ㅇ", "meaning": "Phụ âm câm ở đầu âm tiết; cuối âm tiết đọc 'ng'", "romanization": "ng (câm ở đầu)", "example": "아기 (em bé)", "exampleVi": "a-gi (em bé)" },
+        { "id": "h0-c-09", "korean": "ㅈ", "meaning": "Phụ âm 'j' (gần như 'ch' nhẹ)", "romanization": "j", "example": "지도 (bản đồ)", "exampleVi": "ji-do (bản đồ)" },
+        { "id": "h0-c-10", "korean": "ㅊ", "meaning": "Phụ âm bật hơi 'ch' (mạnh hơn ㅈ)", "romanization": "ch", "example": "차 (trà / xe)", "exampleVi": "cha (trà / xe)" },
+        { "id": "h0-c-11", "korean": "ㅋ", "meaning": "Phụ âm bật hơi 'k' (như 'kh' bật hơi mạnh)", "romanization": "k", "example": "커피 (cà phê)", "exampleVi": "keo-pi (cà phê)" },
+        { "id": "h0-c-12", "korean": "ㅌ", "meaning": "Phụ âm bật hơi 't' (như 'th' bật hơi mạnh)", "romanization": "t", "example": "토마토 (cà chua)", "exampleVi": "to-ma-to (cà chua)" },
+        { "id": "h0-c-13", "korean": "ㅍ", "meaning": "Phụ âm bật hơi 'p' (bật hơi mạnh từ hai môi)", "romanization": "p", "example": "포도 (quả nho)", "exampleVi": "po-do (quả nho)" },
+        { "id": "h0-c-14", "korean": "ㅎ", "meaning": "Phụ âm 'h' (như 'h' trong 'hoa')", "romanization": "h", "example": "하늘 (bầu trời)", "exampleVi": "ha-neul (bầu trời)" }
+      ]
+    },
+    {
+      "id": "u0-compound",
+      "title": "Nguyên âm & phụ âm kép",
+      "words": [
+        { "id": "h0-k-01", "korean": "ㄲ", "meaning": "Phụ âm căng 'kk' (đọc chắc, không bật hơi)", "romanization": "kk", "example": "꼬리 (cái đuôi)", "exampleVi": "kko-ri (cái đuôi)" },
+        { "id": "h0-k-02", "korean": "ㄸ", "meaning": "Phụ âm căng 'tt' (như 't' căng, không bật hơi)", "romanization": "tt", "example": "딸기 (dâu tây)", "exampleVi": "ttal-gi (dâu tây)" },
+        { "id": "h0-k-03", "korean": "ㅃ", "meaning": "Phụ âm căng 'pp' (như 'p' căng, không bật hơi)", "romanization": "pp", "example": "빵 (bánh mì)", "exampleVi": "ppang (bánh mì)" },
+        { "id": "h0-k-04", "korean": "ㅆ", "meaning": "Phụ âm căng 'ss' (như 'x' mạnh và sắc)", "romanization": "ss", "example": "쓰다 (viết / đắng)", "exampleVi": "sseu-da (viết / đắng)" },
+        { "id": "h0-k-05", "korean": "ㅉ", "meaning": "Phụ âm căng 'jj' (như 'ch' căng, không bật hơi)", "romanization": "jj", "example": "짜다 (mặn)", "exampleVi": "jja-da (mặn)" },
+        { "id": "h0-k-06", "korean": "ㅐ", "meaning": "Nguyên âm ghép 'ae' (như 'e' mở miệng)", "romanization": "ae", "example": "개 (con chó)", "exampleVi": "gae (con chó)" },
+        { "id": "h0-k-07", "korean": "ㅔ", "meaning": "Nguyên âm ghép 'e' (như 'ê' nhẹ)", "romanization": "e", "example": "세수 (rửa mặt)", "exampleVi": "se-su (rửa mặt)" },
+        { "id": "h0-k-08", "korean": "ㅒ", "meaning": "Nguyên âm ghép 'yae' (như 'i-e' đọc nhanh)", "romanization": "yae", "example": "얘기 (câu chuyện)", "exampleVi": "yae-gi (câu chuyện)" },
+        { "id": "h0-k-09", "korean": "ㅖ", "meaning": "Nguyên âm ghép 'ye' (như 'i-ê' đọc nhanh)", "romanization": "ye", "example": "시계 (đồng hồ)", "exampleVi": "si-gye (đồng hồ)" },
+        { "id": "h0-k-10", "korean": "ㅘ", "meaning": "Nguyên âm ghép 'wa' (ㅗ + ㅏ, như 'oa')", "romanization": "wa", "example": "과일 (trái cây)", "exampleVi": "gwa-il (trái cây)" },
+        { "id": "h0-k-11", "korean": "ㅙ", "meaning": "Nguyên âm ghép 'wae' (ㅗ + ㅐ, như 'oe')", "romanization": "wae", "example": "왜 (tại sao)", "exampleVi": "wae (tại sao)" },
+        { "id": "h0-k-12", "korean": "ㅚ", "meaning": "Nguyên âm ghép 'oe' (ㅗ + ㅣ, đọc gần 'uê')", "romanization": "oe", "example": "회사 (công ty)", "exampleVi": "hoe-sa (công ty)" },
+        { "id": "h0-k-13", "korean": "ㅝ", "meaning": "Nguyên âm ghép 'wo' (ㅜ + ㅓ, như 'uơ')", "romanization": "wo", "example": "원 (đồng Won)", "exampleVi": "won (đồng Won)" },
+        { "id": "h0-k-14", "korean": "ㅞ", "meaning": "Nguyên âm ghép 'we' (ㅜ + ㅔ, như 'uê')", "romanization": "we", "example": "스웨터 (áo len)", "exampleVi": "seu-we-teo (áo len)" },
+        { "id": "h0-k-15", "korean": "ㅟ", "meaning": "Nguyên âm ghép 'wi' (ㅜ + ㅣ, như 'uy')", "romanization": "wi", "example": "위 (phía trên)", "exampleVi": "wi (phía trên)" },
+        { "id": "h0-k-16", "korean": "ㅢ", "meaning": "Nguyên âm ghép 'ui' (ㅡ + ㅣ, như 'ưi')", "romanization": "ui", "example": "의자 (cái ghế)", "exampleVi": "ui-ja (cái ghế)" }
+      ]
+    },
+    {
+      "id": "u0-patchim",
+      "title": "Phụ âm cuối (Patchim)",
+      "words": [
+        { "id": "h0-p-01", "korean": "한", "meaning": "Patchim ㄴ đọc [n] — đầu lưỡi chạm lợi trên (한 = Hàn)", "romanization": "han", "example": "한국어 (tiếng Hàn)", "exampleVi": "han-gu-geo (tiếng Hàn)" },
+        { "id": "h0-p-02", "korean": "국", "meaning": "Patchim ㄱ đọc [k] — khép cuống họng, không bật hơi (국 = canh / nước)", "romanization": "guk", "example": "한국 (Hàn Quốc)", "exampleVi": "han-guk (Hàn Quốc)" },
+        { "id": "h0-p-03", "korean": "밥", "meaning": "Patchim ㅂ đọc [p] — khép hai môi lại (밥 = cơm)", "romanization": "bap", "example": "밥을 먹어요 (ăn cơm)", "exampleVi": "ba-beul meo-geo-yo (ăn cơm)" },
+        { "id": "h0-p-04", "korean": "물", "meaning": "Patchim ㄹ đọc [l] — cong nhẹ đầu lưỡi lên (물 = nước)", "romanization": "mul", "example": "물을 마셔요 (uống nước)", "exampleVi": "mu-reul ma-syeo-yo (uống nước)" },
+        { "id": "h0-p-05", "korean": "집", "meaning": "Patchim ㅂ đọc [p] — khép môi nhanh, nối âm khi sau là nguyên âm (집 = nhà)", "romanization": "jip", "example": "집에 가요 (về nhà)", "exampleVi": "ji-be ga-yo (về nhà)" },
+        { "id": "h0-p-06", "korean": "산", "meaning": "Patchim ㄴ đọc [n] — âm mũi nhẹ (산 = núi)", "romanization": "san", "example": "산에 올라가요 (leo núi)", "exampleVi": "sa-ne ol-la-ga-yo (leo núi)" },
+        { "id": "h0-p-07", "korean": "달", "meaning": "Patchim ㄹ đọc [l] — kết thúc bằng âm 'l' mềm (달 = mặt trăng / tháng)", "romanization": "dal", "example": "달이 밝아요 (trăng sáng)", "exampleVi": "da-ri bal-ga-yo (trăng sáng)" },
+        { "id": "h0-p-08", "korean": "책", "meaning": "Patchim ㄱ đọc [k] — dừng hơi ở cuống lưỡi (책 = sách)", "romanization": "chaek", "example": "책을 읽어요 (đọc sách)", "exampleVi": "chae-geul il-geo-yo (đọc sách)" },
+        { "id": "h0-p-09", "korean": "꽃", "meaning": "Patchim ㅊ đọc đại diện [t] khi đứng cuối từ (꽃 = hoa)", "romanization": "kkot", "example": "꽃이 예뻐요 (hoa đẹp)", "exampleVi": "kko-chi ye-ppeo-yo (hoa đẹp)" },
+        { "id": "h0-p-10", "korean": "옷", "meaning": "Patchim ㅅ đọc đại diện [t] khi đứng cuối từ (옷 = quần áo)", "romanization": "ot", "example": "새 옷을 사요 (mua quần áo mới)", "exampleVi": "sae o-seul sa-yo (mua quần áo mới)" },
+        { "id": "h0-p-11", "korean": "방", "meaning": "Patchim ㅇ đọc [ng] — âm mũi vang ở cuối (방 = phòng)", "romanization": "bang", "example": "방이 넓어요 (phòng rộng)", "exampleVi": "bang-i neol-beo-yo (phòng rộng)" },
+        { "id": "h0-p-12", "korean": "밤", "meaning": "Patchim ㅁ đọc [m] — khép môi tạo âm mũi (밤 = ban đêm / hạt dẻ)", "romanization": "bam", "example": "밤에 공부해요 (học vào ban đêm)", "exampleVi": "ba-me gong-bu-hae-yo (học vào ban đêm)" }
+      ]
+    }
+  ]
+}

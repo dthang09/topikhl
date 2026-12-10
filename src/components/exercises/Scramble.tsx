@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { isCorrectKo } from '@/lib/answer';
 import type { Exercise } from '@/lib/exercises';
+import { syllables } from '@/lib/hangul';
 import { speak } from '@/lib/tts';
 import type { Word } from '@/lib/types';
 
@@ -40,7 +41,8 @@ export function Scramble({
 
   const handleSubmit = () => {
     if (locked || pickedIndices.length === 0) return;
-    const correct = isCorrectKo(assembled, exercise.word.korean);
+    const expected = syllables(exercise.word.korean).join('');
+    const correct = isCorrectKo(assembled, expected);
     setSubmitted(correct);
     if (hasVoice) {
       speak(exercise.word.korean);

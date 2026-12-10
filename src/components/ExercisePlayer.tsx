@@ -17,6 +17,7 @@ export type ExerciseCompletePayload = {
   score: number;
   total: number;
   wrongWords: Word[];
+  isRetry: boolean;
 };
 
 export function ExercisePlayer({
@@ -39,12 +40,14 @@ export function ExercisePlayer({
   exitLabel?: string;
 }) {
   const [activeList, setActiveList] = useState<Exercise[]>(exercises);
+  const [isRetryWrong, setIsRetryWrong] = useState(false);
   const [runId, setRunId] = useState(0);
   const [index, setIndex] = useState(0);
   const [score, setScore] = useState(0);
   const [wrongWords, setWrongWords] = useState<Word[]>([]);
   const [wrongExercises, setWrongExercises] = useState<Exercise[]>([]);
   const [stepResult, setStepResult] = useState<boolean | null>(null);
+  const [stepSavedMistake, setStepSavedMistake] = useState(false);
   const [finished, setFinished] = useState(false);
 
   const total = activeList.length;
@@ -68,6 +71,7 @@ export function ExercisePlayer({
       ...(res.wrongWord ? [res.wrongWord] : []),
       ...(res.wrongWords ?? []),
     ];
+    setStepSavedMistake(newlyWrong.length > 0);
 
     if (newlyWrong.length > 0) {
       setWrongWords((prev) => {
@@ -92,6 +96,7 @@ export function ExercisePlayer({
     if (index + 1 < total) {
       setIndex((prev) => prev + 1);
       setStepResult(null);
+      setStepSavedMistake(false);
       return;
     }
 
@@ -100,29 +105,34 @@ export function ExercisePlayer({
       score,
       total,
       wrongWords,
+      isRetry: isRetryWrong,
     });
   };
 
   const handleRetryWrong = () => {
     if (wrongExercises.length === 0) return;
     setActiveList(wrongExercises);
+    setIsRetryWrong(true);
     setRunId((prev) => prev + 1);
     setIndex(0);
     setScore(0);
     setWrongWords([]);
     setWrongExercises([]);
     setStepResult(null);
+    setStepSavedMistake(false);
     setFinished(false);
   };
 
   const handleRestartAll = () => {
     setActiveList(exercises);
+    setIsRetryWrong(false);
     setRunId((prev) => prev + 1);
     setIndex(0);
     setScore(0);
     setWrongWords([]);
     setWrongExercises([]);
     setStepResult(null);
+    setStepSavedMistake(false);
     setFinished(false);
   };
 
@@ -359,7 +369,11 @@ export function ExercisePlayer({
           }`}
         >
           <p className="text-sm font-bold">
-            {stepResult ? '✓ Chính xác!' : '✕ Chưa chính xác — đã lưu vào từ hay sai.'}
+            {stepResult
+              ? '✓ Chính xác!'
+              : stepSavedMistake
+                ? '✕ Chưa chính xác — đã lưu vào từ hay sai.'
+                : '✕ Chưa chính xác.'}
           </p>
           <button
             type="button"

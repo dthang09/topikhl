@@ -302,17 +302,20 @@ function LearnContent() {
   };
 
   const handleQuizComplete = useCallback(
-    async ({ score, total, wrongWords }: ExerciseCompletePayload) => {
-      const ratio = total > 0 ? score / total : 0;
-      const passed = ratio >= UNLOCK_THRESHOLD;
-      setQuizOutcome({
-        passed,
-        percent: Math.round(ratio * 100),
-      });
-
+    async ({ score, total, wrongWords, isRetry }: ExerciseCompletePayload) => {
       const today = localDate();
-      if (unit) {
-        await saveQuizScore(unit.id, ratio);
+
+      if (!isRetry) {
+        const ratio = total > 0 ? score / total : 0;
+        const passed = ratio >= UNLOCK_THRESHOLD;
+        setQuizOutcome({
+          passed,
+          percent: Math.round(ratio * 100),
+        });
+
+        if (unit) {
+          await saveQuizScore(unit.id, ratio);
+        }
       }
 
       if (wrongWords.length > 0) {

@@ -173,4 +173,22 @@ describe('generateExercises', () => {
     );
     expect(list).toHaveLength(50);
   });
+
+  it('produces solvable Hangul-only tiles for multi-word Korean phrases', () => {
+    const phrase: Word[] = [
+      { id: 'p-1', korean: '안녕히 가세요', meaning: 'tạm biệt' },
+    ];
+    const list = generateExercises(phrase, [{ type: 'scramble', count: 1 }], {
+      seed: 3,
+    });
+    expect(list).toHaveLength(1);
+    const ex = list[0];
+    expect(ex.type).toBe('scramble');
+    if (ex.type === 'scramble') {
+      expect(ex.tiles.join('')).not.toBe('안녕히가세요');
+      expect([...ex.tiles].sort()).toEqual(
+        ['안', '녕', '히', '가', '세', '요'].sort(),
+      );
+    }
+  });
 });

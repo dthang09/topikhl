@@ -6,9 +6,51 @@ import { useEffect, useState } from 'react';
 import { VoiceGuideBanner } from '@/components/Flashcard';
 import { WordImage } from '@/components/WordImage';
 import { getDeckAsync } from '@/data/roadmap';
+import {
+  AiClientError,
+  aiEnrich,
+  generateDeckImages,
+  type EnrichedWord,
+} from '@/lib/aiClient';
 import { db } from '@/lib/db';
 import { hasKoreanVoice, speak } from '@/lib/tts';
-import type { Deck } from '@/lib/types';
+import type { Deck, Word } from '@/lib/types';
+
+type ToastState = {
+  kind: 'success' | 'error' | 'info';
+  text: string;
+};
+
+function needsEnrich(w: Word): boolean {
+  return (
+    !w.romanization?.trim() ||
+    !w.english?.trim() ||
+    !w.example?.trim() ||
+    !w.exampleVi?.trim() ||
+    !w.cloze?.trim()
+  );
+}
+
+function mergeEnriched(word: Word, enriched: EnrichedWord): Word {
+  return {
+    ...word,
+    romanization: word.romanization?.trim()
+      ? word.romanization
+      : enriched.romanization?.trim() || word.romanization,
+    english: word.english?.trim()
+      ? word.english
+      : enriched.english?.trim() || word.english,
+    example: word.example?.trim()
+      ? word.example
+      : enriched.example?.trim() || word.example,
+    exampleVi: word.exampleVi?.trim()
+      ? word.exampleVi
+      : enriched.exampleVi?.trim() || word.exampleVi,
+    cloze: word.cloze?.trim()
+      ? word.cloze
+      : enriched.cloze?.trim() || word.cloze,
+  };
+}
 
 export default function DeckDetailPage() {
   const params = useParams<{ deckId: string }>();
@@ -21,6 +63,20 @@ export default function DeckDetailPage() {
   const [voiceChecked, setVoiceChecked] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [deleting, setDeleting] = useState(false);
+
+  const [enriching, setEnriching] = useState(false);
+  const [enrichProgress, setEnrichProgress] = useState<{
+    done: number;
+    total: number;
+  } | null>(null);
+
+  const [generatingImages, setGeneratingImages] = useState(false);
+  const [imageProgress, setImageProgress] = useState<{
+    done: number;
+    total: number;
+  } | null>(null);
+
+  const [toast, setToast] = useState<ToastState | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -61,6 +117,160 @@ export default function DeckDetailPage() {
     }
   };
 
+  const handleAiEnrich = async () => {
+    if (!deck || deck.source !== 'upload' || enriching || generatingImages) return;
+
+    const targets = deck.words.filter(needsEnrich);
+    if (targets.length === 0) {
+      setToast({
+        kind: 'info',
+        text: 'Tất cả từ trong bộ đã có đầy đủ phiên âm, tiếng Anh và ví dụ.',
+      });
+      return;
+    }
+
+    setEnriching(true);
+    setToast(null);
+    setEnrichProgress({ done: 0, total: targets.length });
+
+    let currentDeck = deck;
+    let processed = 0;
+
+    try {
+      const CHUNK_SIZE = 30;
+      for (let i = 0; i < targets.length; i += CHUNK_SIZE) {
+        const chunk = targets.slice(i, i + CHUNK_SIZE);
+        const enrichedList = await aiEnrich(
+          chunk.map((w) => ({ korean: w.korean, meaning: w.meaning })),
+        );
+
+        const byKorean = new Map<string, EnrichedWord>();
+        for (const item of enrichedList) {
+          if (item.korean?.trim()) {
+            byKorean.set(item.korean.trim(), item);
+          }
+        }
+
+        const chunkIds = new Set(chunk.map((w) => w.id));
+        const nextWords = currentDeck.words.map((w) => {
+          if (!chunkIds.has(w.id)) return w;
+          const match = byKorean.get(w.korean.trim());
+          return match ? mergeEnriched(w, match) : w;
+        });
+
+        currentDeck = { ...currentDeck, words: nextWords };
+        await db.decks.put(currentDeck);
+        setDeck(currentDeck);
+
+        processed += chunk.length;
+        setEnrichProgress({ done: processed, total: targets.length });
+      }
+
+      setToast({
+        kind: 'success',
+        text: `Đã bổ sung thông tin AI cho ${processed} từ vựng!`,
+      });
+    } catch (err) {
+      if (err instanceof AiClientError) {
+        if (err.code === 'cancelled') {
+          if (processed > 0) {
+            setToast({
+              kind: 'info',
+              text: `Đã dừng. Đã lưu thông tin bổ sung cho ${processed} từ.`,
+            });
+          }
+        } else {
+          setToast({ kind: 'error', text: err.message });
+        }
+      } else {
+        setToast({ kind: 'error', text: 'AI đang lỗi, thử lại sau' });
+      }
+    } finally {
+      setEnriching(false);
+      setEnrichProgress(null);
+    }
+  };
+
+  const handleGenerateAllImages = async () => {
+    if (!deck || deck.source !== 'upload' || generatingImages || enriching) return;
+
+    const missingImages = deck.words.filter(
+      (w) => Boolean(w.english?.trim()) && !w.image,
+    );
+    if (missingImages.length === 0) {
+      const missingEnglish = deck.words.some((w) => !w.english?.trim() && !w.image);
+      setToast({
+        kind: 'info',
+        text: missingEnglish
+          ? 'Chưa có từ tiếng Anh để tạo tranh. Hãy bấm "✨ AI bổ sung thông tin" trước.'
+          : 'Tất cả từ trong bộ đã có tranh minh hoạ.',
+      });
+      return;
+    }
+
+    setGeneratingImages(true);
+    setToast(null);
+    setImageProgress({ done: 0, total: missingImages.length });
+
+    try {
+      const { generated, stoppedByQuota } = await generateDeckImages(
+        deck.id,
+        (done, total) => {
+          setImageProgress({ done, total });
+          if (done > 0) {
+            void db.decks.get(deck.id).then((latest) => {
+              if (latest) setDeck(latest);
+            });
+          }
+        },
+      );
+
+      const latest = await db.decks.get(deck.id);
+      if (latest) setDeck(latest);
+
+      if (stoppedByQuota) {
+        setToast({
+          kind: 'error',
+          text:
+            generated > 0
+              ? `Hết lượt AI hôm nay, mai thử lại (đã lưu ${generated} tranh).`
+              : 'Hết lượt AI hôm nay, mai thử lại',
+        });
+      } else if (generated > 0) {
+        setToast({
+          kind: 'success',
+          text: `Đã tạo thành công ${generated} tranh minh hoạ!`,
+        });
+      }
+    } catch (err) {
+      const latest = await db.decks.get(deck.id);
+      if (latest) setDeck(latest);
+
+      if (err instanceof AiClientError) {
+        if (err.code !== 'cancelled') {
+          setToast({ kind: 'error', text: err.message });
+        }
+      } else {
+        setToast({ kind: 'error', text: 'AI đang lỗi, thử lại sau' });
+      }
+    } finally {
+      setGeneratingImages(false);
+      setImageProgress(null);
+    }
+  };
+
+  const handleWordImageGenerated = (wordId: string, url: string) => {
+    setDeck((prev) => {
+      if (!prev) return prev;
+      return {
+        ...prev,
+        words: prev.words.map((w) =>
+          w.id === wordId ? { ...w, image: url } : w,
+        ),
+      };
+    });
+  };
+
   if (loading) {
     return (
       <div className="mx-auto max-w-5xl space-y-6">
@@ -94,6 +304,8 @@ export default function DeckDetailPage() {
       ? `/learn/${encodeURIComponent(deck.id)}`
       : `/learn/deck?deckId=${encodeURIComponent(deck.id)}`;
 
+  const aiBusy = enriching || generatingImages;
+
   return (
     <div className="mx-auto max-w-5xl space-y-6">
       {/* Header */}
@@ -124,7 +336,7 @@ export default function DeckDetailPage() {
           </p>
         </div>
 
-        {/* Action bar (extensible for AI enrich & batch image buttons in Task 9) */}
+        {/* Action bar */}
         <div className="flex flex-wrap items-center gap-2.5 rounded-3xl border border-slate-200/90 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900">
           <Link
             href={flashcardHref}
@@ -146,15 +358,120 @@ export default function DeckDetailPage() {
           </Link>
 
           {deck.source === 'upload' && (
-            <button
-              type="button"
-              onClick={() => setConfirmDelete(true)}
-              className="ml-auto inline-flex items-center justify-center rounded-2xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-sm font-bold text-rose-700 transition hover:bg-rose-100 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-300 dark:hover:bg-rose-500/20"
-            >
-              Xoá bộ từ
-            </button>
+            <>
+              <button
+                type="button"
+                disabled={aiBusy}
+                onClick={() => {
+                  void handleAiEnrich();
+                }}
+                className="inline-flex items-center justify-center rounded-2xl border border-violet-200 bg-violet-50 px-4 py-2.5 text-sm font-bold text-violet-700 transition hover:bg-violet-100 disabled:opacity-50 dark:border-violet-500/30 dark:bg-violet-500/15 dark:text-violet-300 dark:hover:bg-violet-500/25"
+              >
+                {enriching ? 'Đang bổ sung...' : '✨ AI bổ sung thông tin'}
+              </button>
+              <button
+                type="button"
+                disabled={aiBusy}
+                onClick={() => {
+                  void handleGenerateAllImages();
+                }}
+                className="inline-flex items-center justify-center rounded-2xl border border-amber-200 bg-amber-50 px-4 py-2.5 text-sm font-bold text-amber-800 transition hover:bg-amber-100 disabled:opacity-50 dark:border-amber-500/30 dark:bg-amber-500/15 dark:text-amber-300 dark:hover:bg-amber-500/25"
+              >
+                {generatingImages ? 'Đang tạo tranh...' : '🎨 Tạo tranh cho cả bộ'}
+              </button>
+              <button
+                type="button"
+                disabled={aiBusy}
+                onClick={() => setConfirmDelete(true)}
+                className="ml-auto inline-flex items-center justify-center rounded-2xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-sm font-bold text-rose-700 transition hover:bg-rose-100 disabled:opacity-50 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-300 dark:hover:bg-rose-500/20"
+              >
+                Xoá bộ từ
+              </button>
+            </>
           )}
         </div>
+
+        {/* AI progress bars */}
+        {enrichProgress && (
+          <div className="space-y-1.5 rounded-2xl border border-violet-200/80 bg-violet-50/70 p-4 dark:border-violet-500/30 dark:bg-violet-500/10">
+            <div className="flex items-center justify-between text-xs font-bold text-violet-800 dark:text-violet-200">
+              <span>
+                Đang bổ sung thông tin AI: {enrichProgress.done} /{' '}
+                {enrichProgress.total} từ...
+              </span>
+              <span>
+                {enrichProgress.total > 0
+                  ? Math.round((enrichProgress.done / enrichProgress.total) * 100)
+                  : 0}
+                %
+              </span>
+            </div>
+            <div className="h-2 w-full overflow-hidden rounded-full bg-violet-200/80 dark:bg-violet-950">
+              <div
+                className="h-full rounded-full bg-violet-600 transition-all duration-300 dark:bg-violet-400"
+                style={{
+                  width: `${
+                    enrichProgress.total > 0
+                      ? Math.round((enrichProgress.done / enrichProgress.total) * 100)
+                      : 0
+                  }%`,
+                }}
+              />
+            </div>
+          </div>
+        )}
+
+        {imageProgress && (
+          <div className="space-y-1.5 rounded-2xl border border-amber-200/80 bg-amber-50/70 p-4 dark:border-amber-500/30 dark:bg-amber-500/10">
+            <div className="flex items-center justify-between text-xs font-bold text-amber-900 dark:text-amber-200">
+              <span>
+                Đang tạo {imageProgress.done} / {imageProgress.total} tranh...
+              </span>
+              <span>
+                {imageProgress.total > 0
+                  ? Math.round((imageProgress.done / imageProgress.total) * 100)
+                  : 0}
+                %
+              </span>
+            </div>
+            <div className="h-2 w-full overflow-hidden rounded-full bg-amber-200/80 dark:bg-amber-950">
+              <div
+                className="h-full rounded-full bg-amber-500 transition-all duration-300 dark:bg-amber-400"
+                style={{
+                  width: `${
+                    imageProgress.total > 0
+                      ? Math.round((imageProgress.done / imageProgress.total) * 100)
+                      : 0
+                  }%`,
+                }}
+              />
+            </div>
+          </div>
+        )}
+
+        {/* Toast banner */}
+        {toast && (
+          <div
+            role="status"
+            className={`flex items-center justify-between gap-3 rounded-2xl border px-4 py-3 text-sm font-semibold ${
+              toast.kind === 'success'
+                ? 'border-emerald-200 bg-emerald-50 text-emerald-900 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-200'
+                : toast.kind === 'error'
+                  ? 'border-rose-200 bg-rose-50 text-rose-900 dark:border-rose-500/30 dark:bg-rose-500/15 dark:text-rose-200'
+                  : 'border-indigo-200 bg-indigo-50 text-indigo-900 dark:border-indigo-500/30 dark:bg-indigo-500/15 dark:text-indigo-200'
+            }`}
+          >
+            <span>{toast.text}</span>
+            <button
+              type="button"
+              onClick={() => setToast(null)}
+              aria-label="Đóng thông báo"
+              className="shrink-0 rounded-lg px-2 py-0.5 text-xs font-bold opacity-75 hover:opacity-100"
+            >
+              ✕
+            </button>
+          </div>
+        )}
       </div>
 
       {voiceChecked && !hasVoice && <VoiceGuideBanner />}
@@ -180,7 +497,14 @@ export default function DeckDetailPage() {
                   className="transition hover:bg-slate-50/70 dark:hover:bg-slate-800/40"
                 >
                   <td className="px-4 py-3">
-                    <WordImage word={word} size={52} />
+                    <WordImage
+                      word={word}
+                      size={52}
+                      deckId={deck.source === 'upload' ? deck.id : undefined}
+                      onImageGenerated={(url) =>
+                        handleWordImageGenerated(word.id, url)
+                      }
+                    />
                   </td>
                   <td className="px-4 py-3">
                     <span className="font-kr text-lg font-bold text-slate-900 dark:text-white">

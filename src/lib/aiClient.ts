@@ -1,0 +1,209 @@
+import { db } from './db';
+import type { ReadingResult, Word } from './types';
+
+export type AiClientErrorCode = 'password' | 'quota' | 'cancelled' | 'upstream';
+
+export type EnrichedWord = Pick<
+  Word,
+  'korean' | 'romanization' | 'english' | 'example' | 'exampleVi' | 'cloze'
+>;
+
+export class AiClientError extends Error {
+  readonly code: AiClientErrorCode;
+
+  constructor(code: AiClientErrorCode, message: string) {
+    super(message);
+    this.name = 'AiClientError';
+    this.code = code;
+  }
+}
+
+const PASSWORD_KEY = 'password';
+
+const MSG_PASSWORD = 'Sai mật khẩu';
+const MSG_QUOTA = 'Hết lượt AI hôm nay, mai thử lại';
+const MSG_UPSTREAM = 'AI đang lỗi, thử lại sau';
+const MSG_CANCELLED = 'Đã huỷ nhập mật khẩu';
+
+type PasswordPromptFn = (message?: string) => Promise<string | null>;
+
+let promptHandler: PasswordPromptFn | null = null;
+
+export async function getSavedPassword(): Promise<string | null> {
+  const row = await db.kv.get(PASSWORD_KEY);
+  if (!row || typeof row.value !== 'string') return null;
+  const trimmed = row.value.trim();
+  return trimmed.length > 0 ? trimmed : null;
+}
+
+export async function savePassword(pw: string): Promise<void> {
+  await db.kv.put({ key: PASSWORD_KEY, value: pw.trim() });
+}
+
+export async function clearSavedPassword(): Promise<void> {
+  await db.kv.delete(PASSWORD_KEY);
+}
+
+export function registerPasswordPrompt(fn: PasswordPromptFn): () => void {
+  promptHandler = fn;
+  return () => {
+    if (promptHandler === fn) {
+      promptHandler = null;
+    }
+  };
+}
+
+async function promptForPassword(message?: string): Promise<string> {
+  if (!promptHandler) {
+    throw new AiClientError('password', MSG_PASSWORD);
+  }
+  const entered = await promptHandler(message);
+  if (entered === null || entered.trim().length === 0) {
+    throw new AiClientError('cancelled', MSG_CANCELLED);
+  }
+  return entered.trim();
+}
+
+async function postJson(
+  url: string,
+  body: unknown,
+  password: string,
+): Promise<Response> {
+  try {
+    return await fetch(url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-app-password': password,
+      },
+      body: JSON.stringify(body),
+    });
+  } catch {
+    throw new AiClientError('upstream', MSG_UPSTREAM);
+  }
+}
+
+async function aiFetch<T>(url: string, body: unknown): Promise<T> {
+  let password = await getSavedPassword();
+  let shouldSave = false;
+
+  if (!password) {
+    password = await promptForPassword(undefined);
+    shouldSave = true;
+  }
+
+  let res = await postJson(url, body, password);
+
+  if (res.status === 401) {
+    await clearSavedPassword();
+    password = await promptForPassword(MSG_PASSWORD);
+    shouldSave = true;
+    res = await postJson(url, body, password);
+
+    if (res.status === 401) {
+      throw new AiClientError('password', MSG_PASSWORD);
+    }
+  }
+
+  if (res.status === 429) {
+    throw new AiClientError('quota', MSG_QUOTA);
+  }
+
+  if (!res.ok) {
+    throw new AiClientError('upstream', MSG_UPSTREAM);
+  }
+
+  let data: unknown;
+  try {
+    data = await res.json();
+  } catch {
+    throw new AiClientError('upstream', MSG_UPSTREAM);
+  }
+
+  if (shouldSave) {
+    await savePassword(password);
+  }
+
+  return data as T;
+}
+
+export async function aiImage(english: string): Promise<string> {
+  const data = await aiFetch<{ url?: unknown }>('/api/ai/image', { english });
+  if (!data || typeof data.url !== 'string' || !data.url) {
+    throw new AiClientError('upstream', MSG_UPSTREAM);
+  }
+  return data.url;
+}
+
+export async function aiEnrich(
+  words: { korean: string; meaning: string }[],
+): Promise<EnrichedWord[]> {
+  const data = await aiFetch<{ words?: unknown }>('/api/ai/enrich', { words });
+  if (!data || !Array.isArray(data.words)) {
+    throw new AiClientError('upstream', MSG_UPSTREAM);
+  }
+  return data.words as EnrichedWord[];
+}
+
+export async function aiReading(
+  words: string[],
+  level: 1 | 2 | 3 | 4,
+): Promise<ReadingResult> {
+  const data = await aiFetch<ReadingResult>('/api/ai/reading', { words, level });
+  if (!data || typeof data.passage !== 'string' || !Array.isArray(data.questions)) {
+    throw new AiClientError('upstream', MSG_UPSTREAM);
+  }
+  return data;
+}
+
+export async function generateDeckImages(
+  deckId: string,
+  onProgress: (done: number, total: number) => void,
+): Promise<{ generated: number; stoppedByQuota: boolean }> {
+  const deck = await db.decks.get(deckId);
+  if (!deck) {
+    onProgress(0, 0);
+    return { generated: 0, stoppedByQuota: false };
+  }
+
+  const targets = deck.words.filter(
+    (w) => Boolean(w.english?.trim()) && !w.image,
+  );
+  const total = targets.length;
+  onProgress(0, total);
+
+  if (total === 0) {
+    return { generated: 0, stoppedByQuota: false };
+  }
+
+  let generated = 0;
+  let stoppedByQuota = false;
+
+  for (const target of targets) {
+    try {
+      const url = await aiImage(target.english!.trim());
+      const latest = await db.decks.get(deckId);
+      if (latest) {
+        const updatedWords = latest.words.map((w) =>
+          w.id === target.id ? { ...w, image: url } : w,
+        );
+        await db.decks.put({ ...latest, words: updatedWords });
+      }
+      generated += 1;
+      onProgress(generated, total);
+    } catch (err) {
+      if (err instanceof AiClientError) {
+        if (err.code === 'quota') {
+          stoppedByQuota = true;
+          break;
+        }
+        if (err.code === 'cancelled') {
+          break;
+        }
+      }
+      throw err;
+    }
+  }
+
+  return { generated, stoppedByQuota };
+}

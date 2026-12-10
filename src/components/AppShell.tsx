@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import type { ReactNode } from 'react';
+import { PasswordDialog } from './PasswordDialog';
 import { useSettings } from './SettingsProvider';
 
 type NavItem = {
@@ -281,6 +282,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           })}
         </ul>
       </nav>
+      <PasswordDialog />
     </div>
   );
 }

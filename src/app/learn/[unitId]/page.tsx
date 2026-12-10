@@ -4,9 +4,11 @@ import Link from 'next/link';
 import { useParams, useSearchParams } from 'next/navigation';
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ExercisePlayer, type ExerciseCompletePayload } from '@/components/ExercisePlayer';
+import { Reading } from '@/components/exercises/Reading';
 import { Flashcard, VoiceGuideBanner } from '@/components/Flashcard';
 import { useSettings } from '@/components/SettingsProvider';
 import { getDeck, getDeckAsync, getUnit } from '@/data/roadmap';
+import { AiClientError, aiReading } from '@/lib/aiClient';
 import { db } from '@/lib/db';
 import {
   availableTypes,
@@ -24,7 +26,7 @@ import {
 import { localDate, newCard, review, type Grade } from '@/lib/srs';
 import { logActivity } from '@/lib/streak';
 import { hasKoreanVoice } from '@/lib/tts';
-import type { CardState, Deck, Unit, Word } from '@/lib/types';
+import type { CardState, Deck, ReadingResult, Unit, Word } from '@/lib/types';
 
 function buildMixedSections(
   words: Word[],
@@ -102,6 +104,11 @@ function LearnContent() {
 
   const [practiceExercises, setPracticeExercises] = useState<Exercise[]>([]);
   const [practiceRunId, setPracticeRunId] = useState(0);
+  const [practiceTab, setPracticeTab] = useState<'exercises' | 'reading'>('exercises');
+  const [readingData, setReadingData] = useState<ReadingResult | null>(null);
+  const [readingRunId, setReadingRunId] = useState(0);
+  const [readingLoading, setReadingLoading] = useState(false);
+  const [readingError, setReadingError] = useState<string | null>(null);
   const [quizExercises, setQuizExercises] = useState<Exercise[]>([]);
   const [quizRunId, setQuizRunId] = useState(0);
   const [quizOutcome, setQuizOutcome] = useState<{
@@ -139,6 +146,9 @@ function LearnContent() {
       setCompletedIds([]);
       setStats({ graded: 0, againCount: 0 });
       setPracticeExercises([]);
+      setPracticeTab('exercises');
+      setReadingData(null);
+      setReadingError(null);
       setQuizExercises([]);
       setQuizOutcome(null);
 
@@ -159,6 +169,7 @@ function LearnContent() {
       const existingCards = await db.cards.bulkGet(
         resolvedDeck.words.map((w) => w.id),
       );
+      const cachedReading = await db.kv.get(`reading:${resolvedDeck.id}`);
       if (!active) return;
 
       const nextMap: Record<string, CardState> = {};
@@ -166,6 +177,19 @@ function LearnContent() {
         if (card) {
           nextMap[card.wordId] = card;
         }
+      }
+
+      const cachedVal = cachedReading?.value as Partial<ReadingResult> | undefined;
+      if (
+        cachedVal &&
+        typeof cachedVal.passage === 'string' &&
+        Array.isArray(cachedVal.questions)
+      ) {
+        setReadingData({
+          passage: cachedVal.passage,
+          translation: typeof cachedVal.translation === 'string' ? cachedVal.translation : '',
+          questions: cachedVal.questions,
+        });
       }
 
       setDeck(resolvedDeck);
@@ -280,6 +304,40 @@ function LearnContent() {
     setQuizRunId((prev) => prev + 1);
     setStage('quiz');
   }, [deck, hasVoice]);
+
+  const handleGenerateReading = useCallback(async () => {
+    if (!deck || readingLoading) return;
+    const wordList = deck.words
+      .map((w) => w.korean.trim())
+      .filter(Boolean)
+      .slice(0, 20);
+    if (wordList.length === 0) {
+      setReadingError('Bộ từ chưa có từ tiếng Hàn để tạo bài đọc.');
+      return;
+    }
+
+    const rawLevel = unit?.level ?? 1;
+    const level = Math.min(4, Math.max(1, rawLevel)) as 1 | 2 | 3 | 4;
+
+    setReadingLoading(true);
+    setReadingError(null);
+    try {
+      const result = await aiReading(wordList, level);
+      await db.kv.put({ key: `reading:${deck.id}`, value: result });
+      setReadingData(result);
+      setReadingRunId((prev) => prev + 1);
+    } catch (err) {
+      if (err instanceof AiClientError) {
+        if (err.code !== 'cancelled') {
+          setReadingError(err.message);
+        }
+      } else {
+        setReadingError('AI đang lỗi, thử lại sau');
+      }
+    } finally {
+      setReadingLoading(false);
+    }
+  }, [deck, readingLoading, unit]);
 
   const handleStageSelect = (target: Stage) => {
     if (target === 'practice') {
@@ -532,39 +590,147 @@ function LearnContent() {
       {/* Stage 2: Practice */}
       {stage === 'practice' && (
         <div className="space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-xs dark:border-slate-800 dark:bg-slate-900">
-            <span className="font-semibold text-slate-600 dark:text-slate-300">
-              Luyện tập nhanh các từ trong bài này
-            </span>
-            <div className="flex items-center gap-3">
-              <button
-                type="button"
-                onClick={startPracticeStage}
-                className="font-bold text-indigo-600 hover:underline dark:text-indigo-400"
-              >
-                Tạo bộ câu hỏi mới
-              </button>
-              <Link
-                href={`/practice?deckId=${encodeURIComponent(deck.id)}`}
-                className="rounded-xl bg-indigo-50 px-3 py-1.5 font-bold text-indigo-700 transition hover:bg-indigo-100 dark:bg-indigo-500/15 dark:text-indigo-300"
-              >
-                Tuỳ chỉnh bài tập ↗
-              </Link>
-            </div>
+          {/* Sub-tabs: Mixed exercises vs AI Reading */}
+          <div className="grid grid-cols-2 gap-2 rounded-2xl border border-slate-200/90 bg-white p-1.5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+            <button
+              type="button"
+              onClick={() => setPracticeTab('exercises')}
+              className={`rounded-xl px-3 py-2 text-xs font-bold transition sm:text-sm ${
+                practiceTab === 'exercises'
+                  ? 'bg-indigo-600 text-white shadow-xs dark:bg-indigo-500'
+                  : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'
+              }`}
+            >
+              ⚡ Bài tập tổng hợp
+            </button>
+            <button
+              type="button"
+              onClick={() => setPracticeTab('reading')}
+              className={`rounded-xl px-3 py-2 text-xs font-bold transition sm:text-sm ${
+                practiceTab === 'reading'
+                  ? 'bg-indigo-600 text-white shadow-xs dark:bg-indigo-500'
+                  : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'
+              }`}
+            >
+              📖 Bài đọc AI
+            </button>
           </div>
 
-          <ExercisePlayer
-            key={`practice-${practiceRunId}`}
-            exercises={practiceExercises}
-            hasVoice={hasVoice}
-            showRomanization={settings.showRomanization}
-            title="Luyện tập"
-            onComplete={() => {
-              void logActivity('review');
-            }}
-            onExit={startQuizStage}
-            exitLabel="Sang bước 3: Kiểm tra →"
-          />
+          {practiceTab === 'exercises' ? (
+            <>
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-xs dark:border-slate-800 dark:bg-slate-900">
+                <span className="font-semibold text-slate-600 dark:text-slate-300">
+                  Luyện tập nhanh các từ trong bài này
+                </span>
+                <div className="flex items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={startPracticeStage}
+                    className="font-bold text-indigo-600 hover:underline dark:text-indigo-400"
+                  >
+                    Tạo bộ câu hỏi mới
+                  </button>
+                  <Link
+                    href={`/practice?deckId=${encodeURIComponent(deck.id)}`}
+                    className="rounded-xl bg-indigo-50 px-3 py-1.5 font-bold text-indigo-700 transition hover:bg-indigo-100 dark:bg-indigo-500/15 dark:text-indigo-300"
+                  >
+                    Tuỳ chỉnh bài tập ↗
+                  </Link>
+                </div>
+              </div>
+
+              <ExercisePlayer
+                key={`practice-${practiceRunId}`}
+                exercises={practiceExercises}
+                hasVoice={hasVoice}
+                showRomanization={settings.showRomanization}
+                title="Luyện tập"
+                onComplete={() => {
+                  void logActivity('review');
+                }}
+                onExit={startQuizStage}
+                exitLabel="Sang bước 3: Kiểm tra →"
+              />
+            </>
+          ) : (
+            <div className="space-y-4 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-7">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h2 className="text-base font-bold text-slate-900 dark:text-white">
+                    📖 Bài đọc AI
+                  </h2>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                    Đoạn văn ngắn sử dụng từ vựng của bài học này kèm câu hỏi đọc hiểu.
+                  </p>
+                </div>
+                {readingData && (
+                  <button
+                    type="button"
+                    disabled={readingLoading}
+                    onClick={() => {
+                      void handleGenerateReading();
+                    }}
+                    className="rounded-xl border border-indigo-200 bg-indigo-50 px-3.5 py-2 text-xs font-bold text-indigo-700 transition hover:bg-indigo-100 disabled:opacity-50 dark:border-indigo-500/30 dark:bg-indigo-500/15 dark:text-indigo-300"
+                  >
+                    {readingLoading ? 'Đang tạo bài mới...' : '🔄 Tạo bài mới'}
+                  </button>
+                )}
+              </div>
+
+              {readingError && (
+                <div
+                  role="alert"
+                  className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-semibold text-rose-800 dark:border-rose-500/30 dark:bg-rose-500/15 dark:text-rose-200"
+                >
+                  {readingError}
+                </div>
+              )}
+
+              {readingData ? (
+                <Reading
+                  key={`reading-${deck.id}-${readingRunId}`}
+                  exercise={{
+                    type: 'reading',
+                    passage: readingData.passage,
+                    translation: readingData.translation,
+                    questions: readingData.questions,
+                  }}
+                  hasVoice={hasVoice}
+                  deckWords={deck.words}
+                  onResult={() => {
+                    void logActivity('review');
+                  }}
+                />
+              ) : (
+                <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50/80 p-8 text-center dark:border-slate-700 dark:bg-slate-800/40">
+                  <p className="text-sm font-medium text-slate-600 dark:text-slate-300">
+                    Chưa có bài đọc cho bài học này. Nhấn nút bên dưới để AI tạo
+                    đoạn văn đọc hiểu từ danh sách từ vựng của bạn.
+                  </p>
+                  <button
+                    type="button"
+                    disabled={readingLoading}
+                    onClick={() => {
+                      void handleGenerateReading();
+                    }}
+                    className="mt-4 inline-flex items-center justify-center gap-2 rounded-2xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-indigo-700 disabled:opacity-60 dark:bg-indigo-500 dark:hover:bg-indigo-400"
+                  >
+                    {readingLoading ? (
+                      <>
+                        <span
+                          aria-hidden="true"
+                          className="inline-block h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent"
+                        />
+                        <span>Đang tạo bài đọc...</span>
+                      </>
+                    ) : (
+                      <span>✨ Tạo bài đọc AI</span>
+                    )}
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
         </div>
       )}
 

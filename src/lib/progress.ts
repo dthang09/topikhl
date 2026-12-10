@@ -13,12 +13,18 @@ export function isUnlocked(
   progress: Record<string, UnitProgress>,
   unlockAll: boolean,
   units: Unit[] = UNITS,
+  unlockedLevels: number[] = [],
 ): boolean {
   if (unlockAll) return true;
 
   const sorted = orderedUnits(units);
   const index = sorted.findIndex((u) => u.id === unit.id);
   if (index <= 0) return index === 0;
+
+  if (unlockedLevels.includes(unit.level)) {
+    const firstInLevel = sorted.find((u) => u.level === unit.level);
+    if (firstInLevel?.id === unit.id) return true;
+  }
 
   const prev = sorted[index - 1];
   const prevProgress = progress[prev.id];

@@ -33,6 +33,7 @@ export const DEFAULT_SETTINGS: Settings = {
   fontScale: 1,
   showRomanization: true,
   unlockAll: false,
+  unlockedLevels: [],
 };
 
 const SETTINGS_KEY = 'settings';
@@ -40,9 +41,15 @@ const SETTINGS_KEY = 'settings';
 export async function getSettings(): Promise<Settings> {
   const row = await db.kv.get(SETTINGS_KEY);
   if (!row || typeof row.value !== 'object' || row.value === null) {
-    return { ...DEFAULT_SETTINGS };
+    return { ...DEFAULT_SETTINGS, unlockedLevels: [] };
   }
-  return { ...DEFAULT_SETTINGS, ...(row.value as Partial<Settings>) };
+  const saved = row.value as Partial<Settings>;
+  const unlockedLevels = Array.isArray(saved.unlockedLevels)
+    ? saved.unlockedLevels.filter(
+        (v): v is number => typeof v === 'number' && Number.isFinite(v),
+      )
+    : [];
+  return { ...DEFAULT_SETTINGS, ...saved, unlockedLevels };
 }
 
 export async function saveSettings(s: Partial<Settings>): Promise<void> {

@@ -72,6 +72,7 @@ describe('backup export/import', () => {
       fontScale: 1.2,
       showRomanization: false,
       unlockAll: true,
+      unlockedLevels: [1],
     });
 
     const blob = await exportBackup();
@@ -91,6 +92,7 @@ describe('backup export/import', () => {
       fontScale: 1.2,
       showRomanization: false,
       unlockAll: true,
+      unlockedLevels: [1],
     });
 
     // Clear entire database
@@ -113,6 +115,7 @@ describe('backup export/import', () => {
       fontScale: 1.2,
       showRomanization: false,
       unlockAll: true,
+      unlockedLevels: [1],
     });
   });
 

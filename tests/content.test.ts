@@ -50,11 +50,12 @@ describe('built-in curriculum content', () => {
     }
   });
 
-  it('has 10-15 words per vocab unit and >= 280 total words across levels 1 and 2', () => {
+  it('has 10-15 words per vocab unit and >= 300 words each in levels 1 and 2', () => {
     const vocabUnits = UNITS.filter((u) => u.kind === 'vocab');
     expect(vocabUnits.length).toBeGreaterThan(0);
 
-    let level1And2Count = 0;
+    let level1Count = 0;
+    let level2Count = 0;
     for (const unit of vocabUnits) {
       const deck = getDeck(unit.deckId)!;
       expect(
@@ -72,12 +73,15 @@ describe('built-in curriculum content', () => {
         expect(word.exampleVi?.trim().length, `Missing exampleVi on ${word.id}`).toBeGreaterThan(0);
       }
 
-      if (unit.level === 1 || unit.level === 2) {
-        level1And2Count += deck.words.length;
+      if (unit.level === 1) {
+        level1Count += deck.words.length;
+      } else if (unit.level === 2) {
+        level2Count += deck.words.length;
       }
     }
 
-    expect(level1And2Count).toBeGreaterThanOrEqual(280);
+    expect(level1Count).toBeGreaterThanOrEqual(300);
+    expect(level2Count).toBeGreaterThanOrEqual(300);
   });
 
   describe('getDeckAsync', () => {

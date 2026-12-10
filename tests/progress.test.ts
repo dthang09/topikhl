@@ -67,6 +67,35 @@ describe('isUnlocked', () => {
       expect(isUnlocked(unit, {}, true, UNITS)).toBe(true);
     }
   });
+
+  it('unlocks Level 1 unit 1 when unlockedLevels includes 1, while keeping Level 1 unit 2 locked until unit 1 reaches 0.8', () => {
+    const level1Units = sorted.filter((u) => u.level === 1);
+    const l1u1 = level1Units[0];
+    const l1u2 = level1Units[1];
+
+    expect(isUnlocked(l1u1, {}, false, UNITS, [1])).toBe(true);
+    expect(isUnlocked(l1u2, {}, false, UNITS, [1])).toBe(false);
+
+    const below: Record<string, UnitProgress> = {
+      [l1u1.id]: { unitId: l1u1.id, learned: false, bestScore: 0.75 },
+    };
+    expect(isUnlocked(l1u2, below, false, UNITS, [1])).toBe(false);
+
+    const passed: Record<string, UnitProgress> = {
+      [l1u1.id]: { unitId: l1u1.id, learned: true, bestScore: 0.8 },
+    };
+    expect(isUnlocked(l1u2, passed, false, UNITS, [1])).toBe(true);
+  });
+
+  it('unlocks Level 2 unit 1 when unlockedLevels includes 2 without requiring Level 0 or Level 1 completion', () => {
+    const level2Units = sorted.filter((u) => u.level === 2);
+    const l2u1 = level2Units[0];
+    const l2u2 = level2Units[1];
+
+    expect(isUnlocked(l2u1, {}, false, UNITS, [2])).toBe(true);
+    expect(isUnlocked(l2u2, {}, false, UNITS, [2])).toBe(false);
+    expect(isUnlocked(firstLevel1Unit, {}, false, UNITS, [2])).toBe(false);
+  });
 });
 
 describe('saveQuizScore and markUnitLearned', () => {

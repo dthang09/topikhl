@@ -54,6 +54,7 @@ export type Settings = {
   fontScale: number;
   showRomanization: boolean;
   unlockAll: boolean;
+  unlockedLevels: number[];
 };
 
 export type ReadingResult = {

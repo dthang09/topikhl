@@ -66,15 +66,23 @@ const MOBILE_ZIGZAG_CLASSES = [
 type RoadmapMapProps = {
   progress: Record<string, UnitProgress>;
   unlockAll: boolean;
+  unlockedLevels?: number[];
+  onUnlockLevel?: (level: number) => void;
   units?: Unit[];
 };
 
 export function RoadmapMap({
   progress,
   unlockAll,
+  unlockedLevels = [],
+  onUnlockLevel,
   units = UNITS,
 }: RoadmapMapProps) {
   const sorted = orderedUnits(units);
+  const level1FirstUnit = sorted.find((u) => u.level === 1);
+  const level1Unlocked = level1FirstUnit
+    ? isUnlocked(level1FirstUnit, progress, unlockAll, sorted, unlockedLevels)
+    : true;
 
   return (
     <section aria-label="Bản đồ lộ trình học" className="space-y-8">
@@ -103,6 +111,20 @@ export function RoadmapMap({
           const completedCount = levelUnits.filter(
             (u) => (progress[u.id]?.bestScore ?? 0) >= UNLOCK_THRESHOLD,
           ).length;
+          const totalWords = levelUnits.reduce(
+            (sum, u) => sum + (getDeck(u.deckId)?.words.length ?? 0),
+            0,
+          );
+          const levelItemLabel =
+            levelUnits[0]?.kind === 'hangul' ? 'ký tự' : 'từ';
+          const firstUnitUnlocked = isUnlocked(
+            levelUnits[0],
+            progress,
+            unlockAll,
+            sorted,
+            unlockedLevels,
+          );
+          const isSkippedLevel = unlockedLevels.includes(meta.level);
 
           return (
             <div
@@ -115,9 +137,16 @@ export function RoadmapMap({
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <span className="inline-block rounded-full bg-white/20 px-2.5 py-0.5 text-xs font-bold tracking-wide uppercase backdrop-blur-xs">
-                      {meta.badge}
-                    </span>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="inline-block rounded-full bg-white/20 px-2.5 py-0.5 text-xs font-bold tracking-wide uppercase backdrop-blur-xs">
+                        {meta.badge}
+                      </span>
+                      {isSkippedLevel && (
+                        <span className="inline-block rounded-full bg-amber-300/90 px-2.5 py-0.5 text-xs font-bold text-slate-900 shadow-xs">
+                          ⚡ Đã mở nhanh
+                        </span>
+                      )}
+                    </div>
                     <h3 className="mt-1.5 text-lg font-bold leading-snug">
                       {meta.title}
                     </h3>
@@ -130,10 +159,41 @@ export function RoadmapMap({
                       Hoàn thành
                     </span>
                     <span className="text-base font-bold">
-                      {completedCount} / {levelUnits.length} bài
+                      {completedCount} / {levelUnits.length} bài · {totalWords}{' '}
+                      {levelItemLabel}
                     </span>
                   </div>
                 </div>
+
+                {meta.level > 0 &&
+                  !firstUnitUnlocked &&
+                  !unlockAll &&
+                  onUnlockLevel && (
+                    <div className="mt-3">
+                      <button
+                        type="button"
+                        onClick={() => onUnlockLevel(meta.level)}
+                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-white px-3.5 py-2 text-xs font-bold text-slate-900 shadow-sm transition hover:bg-white/90 sm:text-sm"
+                      >
+                        ⏩ Bỏ qua cấp trước · Học cấp này
+                      </button>
+                    </div>
+                  )}
+
+                {meta.level === 0 &&
+                  !level1Unlocked &&
+                  !unlockAll &&
+                  onUnlockLevel && (
+                    <div className="mt-3">
+                      <button
+                        type="button"
+                        onClick={() => onUnlockLevel(1)}
+                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-white/15 px-3 py-1.5 text-xs font-semibold text-white ring-1 ring-white/30 backdrop-blur-xs transition hover:bg-white/25"
+                      >
+                        Đã biết Hangul? ⏩ Nhảy lên Cấp 1
+                      </button>
+                    </div>
+                  )}
               </div>
 
               {/* Zig-zag unit path */}
@@ -153,6 +213,7 @@ export function RoadmapMap({
                       progress,
                       unlockAll,
                       sorted,
+                      unlockedLevels,
                     );
                     const deck = getDeck(unit.deckId);
                     const wordCount = deck?.words.length ?? 0;

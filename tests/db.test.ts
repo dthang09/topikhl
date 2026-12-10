@@ -33,4 +33,13 @@ describe('TopikDB settings', () => {
       showRomanization: false,
     });
   });
+
+  it('normalizes missing unlockedLevels from legacy saved settings to []', async () => {
+    await db.kv.put({
+      key: 'settings',
+      value: { dailyGoal: 15, theme: 'dark', fontScale: 1, showRomanization: true, unlockAll: false },
+    });
+    const settings = await getSettings();
+    expect(settings.unlockedLevels).toEqual([]);
+  });
 });

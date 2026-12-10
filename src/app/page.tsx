@@ -26,7 +26,7 @@ const EMPTY_STATS: DashboardStats = {
 };
 
 export default function HomePage() {
-  const { settings } = useSettings();
+  const { settings, updateSettings } = useSettings();
   const [stats, setStats] = useState<DashboardStats>(EMPTY_STATS);
   const [loading, setLoading] = useState(true);
 
@@ -201,7 +201,18 @@ export default function HomePage() {
       </section>
 
       {/* Interactive Roadmap */}
-      <RoadmapMap progress={stats.progress} unlockAll={settings.unlockAll} />
+      <RoadmapMap
+        progress={stats.progress}
+        unlockAll={settings.unlockAll}
+        unlockedLevels={settings.unlockedLevels ?? []}
+        onUnlockLevel={(level) =>
+          void updateSettings({
+            unlockedLevels: Array.from(
+              new Set([...(settings.unlockedLevels ?? []), level]),
+            ),
+          })
+        }
+      />
     </div>
   );
 }

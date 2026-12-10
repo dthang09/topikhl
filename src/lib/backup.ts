@@ -33,6 +33,15 @@ function sanitizeSettings(raw: Record<string, unknown>): Settings {
       : DEFAULT_SETTINGS.showRomanization;
   const unlockAll =
     typeof raw.unlockAll === 'boolean' ? raw.unlockAll : DEFAULT_SETTINGS.unlockAll;
+  const unlockedLevels = Array.isArray(raw.unlockedLevels)
+    ? Array.from(
+        new Set(
+          raw.unlockedLevels.filter(
+            (v): v is number => typeof v === 'number' && Number.isFinite(v),
+          ),
+        ),
+      )
+    : [...DEFAULT_SETTINGS.unlockedLevels];
 
   return {
     dailyGoal,
@@ -40,6 +49,7 @@ function sanitizeSettings(raw: Record<string, unknown>): Settings {
     fontScale,
     showRomanization,
     unlockAll,
+    unlockedLevels,
   };
 }
 

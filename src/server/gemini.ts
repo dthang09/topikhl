@@ -1,0 +1,161 @@
+import { GoogleGenAI } from '@google/genai';
+import type { ReadingResult, Word } from '@/lib/types';
+import { AiError, isQuotaError } from './errors';
+
+export type EnrichedWord = Pick<
+  Word,
+  'korean' | 'romanization' | 'english' | 'example' | 'exampleVi' | 'cloze'
+>;
+
+function isNonEmptyString(v: unknown): v is string {
+  return typeof v === 'string' && v.trim().length > 0;
+}
+
+async function callGeminiJson<T>(
+  prompt: string,
+  validate: (data: unknown) => T | null,
+): Promise<T> {
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) {
+    throw new AiError(502, 'upstream', 'GEMINI_API_KEY not configured');
+  }
+
+  const ai = new GoogleGenAI({ apiKey });
+
+  for (let attempt = 0; attempt < 2; attempt++) {
+    let text: string | undefined;
+    try {
+      const res = await ai.models.generateContent({
+        model: 'gemini-2.5-flash',
+        contents: prompt,
+        config: { responseMimeType: 'application/json' },
+      });
+      text = res.text;
+    } catch (e) {
+      if (isQuotaError(e)) {
+        throw new AiError(429, 'quota');
+      }
+      throw new AiError(502, 'upstream');
+    }
+
+    if (typeof text === 'string') {
+      try {
+        const parsed: unknown = JSON.parse(text);
+        const validated = validate(parsed);
+        if (validated !== null) return validated;
+      } catch {
+        // Retry once on malformed JSON
+      }
+    }
+  }
+
+  throw new AiError(502, 'upstream', 'Invalid Gemini JSON output');
+}
+
+function validateEnrichedWords(data: unknown): EnrichedWord[] | null {
+  if (!Array.isArray(data) || data.length === 0) return null;
+  const out: EnrichedWord[] = [];
+  for (const item of data) {
+    if (!item || typeof item !== 'object') return null;
+    const rec = item as Record<string, unknown>;
+    if (
+      !isNonEmptyString(rec.korean) ||
+      !isNonEmptyString(rec.romanization) ||
+      !isNonEmptyString(rec.english) ||
+      !isNonEmptyString(rec.example) ||
+      !isNonEmptyString(rec.exampleVi) ||
+      !isNonEmptyString(rec.cloze)
+    ) {
+      return null;
+    }
+    out.push({
+      korean: rec.korean.trim(),
+      romanization: rec.romanization.trim(),
+      english: rec.english.trim(),
+      example: rec.example.trim(),
+      exampleVi: rec.exampleVi.trim(),
+      cloze: rec.cloze.trim(),
+    });
+  }
+  return out;
+}
+
+function validateReadingResult(data: unknown): ReadingResult | null {
+  if (!data || typeof data !== 'object') return null;
+  const rec = data as Record<string, unknown>;
+  if (!isNonEmptyString(rec.passage) || !isNonEmptyString(rec.translation)) return null;
+  if (!Array.isArray(rec.questions) || rec.questions.length < 3 || rec.questions.length > 5) {
+    return null;
+  }
+
+  const questions: ReadingResult['questions'] = [];
+  for (const qItem of rec.questions) {
+    if (!qItem || typeof qItem !== 'object') return null;
+    const qRec = qItem as Record<string, unknown>;
+    if (!isNonEmptyString(qRec.q)) return null;
+    if (!Array.isArray(qRec.options) || qRec.options.length !== 4) return null;
+    if (!qRec.options.every(isNonEmptyString)) return null;
+    if (
+      typeof qRec.answer !== 'number' ||
+      !Number.isInteger(qRec.answer) ||
+      qRec.answer < 0 ||
+      qRec.answer >= qRec.options.length
+    ) {
+      return null;
+    }
+    questions.push({
+      q: qRec.q.trim(),
+      options: (qRec.options as string[]).map((o) => o.trim()),
+      answer: qRec.answer,
+    });
+  }
+
+  return {
+    passage: rec.passage.trim(),
+    translation: rec.translation.trim(),
+    questions,
+  };
+}
+
+export async function enrichWords(
+  words: { korean: string; meaning: string }[],
+): Promise<EnrichedWord[]> {
+  if (words.length === 0 || words.length > 30) {
+    throw new AiError(400, 'bad_request');
+  }
+
+  const list = words.map((w) => `- ${w.korean} (${w.meaning})`).join('\n');
+  const prompt = `Enrich the following Korean vocabulary words for Vietnamese learners.
+Return ONLY a JSON array of objects, one per word in the same order, each with exact keys:
+- "korean": the Korean word
+- "romanization": Revised Romanization of Korean
+- "english": a short concrete English phrase suitable for an illustration (max 5 words)
+- "example": a simple natural Korean sentence using the word
+- "exampleVi": Vietnamese translation of the example sentence
+- "cloze": the exact same example sentence with "___" replacing the target Korean word
+
+Words:
+${list}`;
+
+  return callGeminiJson(prompt, validateEnrichedWords);
+}
+
+export async function generateReading(
+  words: string[],
+  level: 1 | 2 | 3 | 4,
+): Promise<ReadingResult> {
+  if (words.length === 0 || words.length > 20 || ![1, 2, 3, 4].includes(level)) {
+    throw new AiError(400, 'bad_request');
+  }
+
+  const prompt = `Write a short Korean reading comprehension passage appropriate for TOPIK level ${level} for Vietnamese learners, incorporating as many of these vocabulary words as natural: ${words.join(', ')}.
+Return ONLY a JSON object with exact keys:
+- "passage": the Korean reading passage
+- "translation": natural Vietnamese translation of the passage
+- "questions": an array of 3 to 5 multiple-choice comprehension questions in Korean, each with:
+  - "q": question string
+  - "options": array of exactly 4 Korean answer choices
+  - "answer": 0-based integer index (0..3) of the correct option`;
+
+  return callGeminiJson(prompt, validateReadingResult);
+}

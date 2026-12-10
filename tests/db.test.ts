@@ -1,0 +1,36 @@
+import 'fake-indexeddb/auto';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { db, DEFAULT_SETTINGS, getSettings, saveSettings } from '@/lib/db';
+
+describe('TopikDB settings', () => {
+  beforeEach(async () => {
+    await db.delete();
+    await db.open();
+  });
+
+  it('returns default settings when nothing is saved', async () => {
+    const settings = await getSettings();
+    expect(settings).toEqual(DEFAULT_SETTINGS);
+  });
+
+  it('saves partial settings and preserves other defaults', async () => {
+    await saveSettings({ theme: 'dark', dailyGoal: 20 });
+    const settings = await getSettings();
+    expect(settings).toEqual({
+      ...DEFAULT_SETTINGS,
+      theme: 'dark',
+      dailyGoal: 20,
+    });
+  });
+
+  it('merges subsequent partial updates with previously saved settings', async () => {
+    await saveSettings({ theme: 'dark' });
+    await saveSettings({ showRomanization: false });
+    const settings = await getSettings();
+    expect(settings).toEqual({
+      ...DEFAULT_SETTINGS,
+      theme: 'dark',
+      showRomanization: false,
+    });
+  });
+});

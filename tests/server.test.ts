@@ -189,8 +189,6 @@ describe('server AI APIs', () => {
       expect(JSON.parse(init.body as string)).toEqual({
         prompt: 'flat, colorful, cute illustration of red apple, white background, no text',
         steps: 4,
-        width: 512,
-        height: 512,
       });
 
       expect(mockPut).toHaveBeenCalledWith(
@@ -203,6 +201,25 @@ describe('server AI APIs', () => {
           contentType: 'image/jpeg',
         },
       );
+    });
+
+    it('falls back to data URL when BLOB_READ_WRITE_TOKEN is unset', async () => {
+      delete process.env.BLOB_READ_WRITE_TOKEN;
+      const fakeBytes = Buffer.from('fake-jpeg-bytes').toString('base64');
+      fetchMock.mockResolvedValueOnce(
+        new Response(JSON.stringify({ result: { image: fakeBytes } }), {
+          status: 200,
+          headers: { 'content-type': 'application/json' },
+        }),
+      );
+
+      const res = await imagePost(makeReq({ english: 'banana' }, 'secret-password'));
+      expect(res.status).toBe(200);
+      expect(await res.json()).toEqual({
+        url: `data:image/jpeg;base64,${fakeBytes}`,
+      });
+      expect(mockHead).not.toHaveBeenCalled();
+      expect(mockPut).not.toHaveBeenCalled();
     });
 
     it('returns 429 { error: "quota" } when Cloudflare returns 429', async () => {

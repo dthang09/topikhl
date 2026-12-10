@@ -24,8 +24,6 @@ export async function generateImage(english: string): Promise<Uint8Array> {
       body: JSON.stringify({
         prompt: buildImagePrompt(english),
         steps: 4,
-        width: 512,
-        height: 512,
       }),
     },
   );

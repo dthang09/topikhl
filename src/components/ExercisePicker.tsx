@@ -39,7 +39,9 @@ export function ExercisePicker({
   hasVoice?: boolean;
   allowReading?: boolean;
 }) {
-  const types = allowedTypes ?? DEFAULT_TYPES;
+  const types =
+    allowedTypes ??
+    (allowReading ? [...DEFAULT_TYPES, 'reading'] : DEFAULT_TYPES);
 
   const getDisabledReason = (type: ExerciseType): string | null => {
     if (type === 'reading' && allowReading) {

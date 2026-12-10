@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   AiClientError,
   aiEnrich,
+  aiGenerateVocab,
   aiImage,
   aiReading,
   clearSavedPassword,
@@ -191,5 +192,42 @@ describe('aiClient', () => {
       'https://blob.example/apple.png',
     );
     expect(saved?.words.find((w) => w.id === 'w3')?.image).toBeUndefined();
+  });
+
+  it('aiGenerateVocab sends options to /api/ai/vocab and returns generated words', async () => {
+    await savePassword('ok-pw');
+    const words = [
+      {
+        korean: '커피',
+        meaning: 'cà phê',
+        romanization: 'keopi',
+        english: 'coffee cup',
+        example: '커피를 마셔요.',
+        exampleVi: 'Tôi uống cà phê.',
+        cloze: '___를 마셔요.',
+      },
+    ];
+    const fetchMock = vi
+      .fn<typeof fetch>()
+      .mockResolvedValueOnce(jsonResponse({ words }));
+    vi.stubGlobal('fetch', fetchMock);
+
+    const result = await aiGenerateVocab({
+      level: 1,
+      count: 8,
+      topic: 'Đồ uống',
+      exclude: ['물'],
+    });
+
+    expect(result).toEqual(words);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    const [reqUrl, reqInit] = fetchMock.mock.calls[0];
+    expect(reqUrl).toBe('/api/ai/vocab');
+    expect(JSON.parse(reqInit?.body as string)).toEqual({
+      level: 1,
+      count: 8,
+      topic: 'Đồ uống',
+      exclude: ['물'],
+    });
   });
 });

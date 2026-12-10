@@ -7,6 +7,8 @@ export type EnrichedWord = Pick<
   'korean' | 'romanization' | 'english' | 'example' | 'exampleVi' | 'cloze'
 >;
 
+export type GeneratedWord = Omit<Word, 'id' | 'image'>;
+
 function isNonEmptyString(v: unknown): v is string {
   return typeof v === 'string' && v.trim().length > 0;
 }
@@ -138,6 +140,80 @@ Words:
 ${list}`;
 
   return callGeminiJson(prompt, validateEnrichedWords);
+}
+
+function validateGeneratedWords(data: unknown): GeneratedWord[] | null {
+  if (!Array.isArray(data) || data.length === 0) return null;
+  const out: GeneratedWord[] = [];
+  for (const item of data) {
+    if (!item || typeof item !== 'object') return null;
+    const rec = item as Record<string, unknown>;
+    if (
+      !isNonEmptyString(rec.korean) ||
+      !isNonEmptyString(rec.meaning) ||
+      !isNonEmptyString(rec.romanization) ||
+      !isNonEmptyString(rec.english) ||
+      !isNonEmptyString(rec.example) ||
+      !isNonEmptyString(rec.exampleVi) ||
+      !isNonEmptyString(rec.cloze)
+    ) {
+      return null;
+    }
+    out.push({
+      korean: rec.korean.trim(),
+      meaning: rec.meaning.trim(),
+      romanization: rec.romanization.trim(),
+      english: rec.english.trim(),
+      example: rec.example.trim(),
+      exampleVi: rec.exampleVi.trim(),
+      cloze: rec.cloze.trim(),
+    });
+  }
+  return out;
+}
+
+export async function generateVocab(opts: {
+  level: 1 | 2 | 3 | 4;
+  count: number;
+  topic?: string;
+  exclude?: string[];
+}): Promise<GeneratedWord[]> {
+  const { level, count, topic, exclude } = opts;
+  if (
+    ![1, 2, 3, 4].includes(level) ||
+    !Number.isInteger(count) ||
+    count < 4 ||
+    count > 30
+  ) {
+    throw new AiError(400, 'bad_request');
+  }
+
+  const trimmedTopic = topic?.trim();
+  const topicInstruction = trimmedTopic
+    ? `Focus strictly on the topic: "${trimmedTopic}".`
+    : 'Pick varied everyday topics appropriate for this level.';
+
+  const cleanedExclude = (exclude ?? [])
+    .map((w) => w.trim())
+    .filter((w) => w.length > 0)
+    .slice(0, 200);
+  const excludeInstruction =
+    cleanedExclude.length > 0
+      ? `\nStrictly avoid generating any of these already-learned Korean words: ${cleanedExclude.join(', ')}.`
+      : '';
+
+  const prompt = `Generate ${count} distinct Korean vocabulary words appropriate for TOPIK level ${level} for Vietnamese learners.
+${topicInstruction}${excludeInstruction}
+Return ONLY a JSON array of ${count} objects, each with exact non-empty string keys:
+- "korean": the Korean word
+- "meaning": natural Vietnamese meaning
+- "romanization": Revised Romanization of Korean
+- "english": a short concrete English phrase suitable for a flat illustration (max 5 words)
+- "example": a natural simple Korean sentence using the word
+- "exampleVi": Vietnamese translation of the example sentence
+- "cloze": the exact same example sentence with "___" replacing the target Korean word`;
+
+  return callGeminiJson(prompt, validateGeneratedWords);
 }
 
 export async function generateReading(

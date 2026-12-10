@@ -1,5 +1,5 @@
 import { db } from './db';
-import type { ReadingResult, Word } from './types';
+import type { Deck, ReadingResult, Word } from './types';
 
 export type AiClientErrorCode = 'password' | 'quota' | 'cancelled' | 'upstream';
 
@@ -7,6 +7,8 @@ export type EnrichedWord = Pick<
   Word,
   'korean' | 'romanization' | 'english' | 'example' | 'exampleVi' | 'cloze'
 >;
+
+export type GeneratedWord = Omit<Word, 'id' | 'image'>;
 
 export class AiClientError extends Error {
   readonly code: AiClientErrorCode;
@@ -143,6 +145,56 @@ export async function aiEnrich(
     throw new AiClientError('upstream', MSG_UPSTREAM);
   }
   return data.words as EnrichedWord[];
+}
+
+export async function aiGenerateVocab(opts: {
+  level: 1 | 2 | 3 | 4;
+  count: number;
+  topic?: string;
+  exclude?: string[];
+}): Promise<GeneratedWord[]> {
+  const data = await aiFetch<{ words?: unknown }>('/api/ai/vocab', opts);
+  if (!data || !Array.isArray(data.words)) {
+    throw new AiClientError('upstream', MSG_UPSTREAM);
+  }
+  return data.words as GeneratedWord[];
+}
+
+export async function enrichDeck(deckId: string): Promise<Deck | null> {
+  const deck = await db.decks.get(deckId);
+  if (!deck) return null;
+
+  const missing = deck.words.filter((w) => !w.cloze || !w.english);
+  if (missing.length === 0) return deck;
+
+  const enrichedMap = new Map<string, EnrichedWord>();
+  for (let i = 0; i < missing.length; i += 30) {
+    const batch = missing.slice(i, i + 30);
+    const result = await aiEnrich(
+      batch.map((w) => ({ korean: w.korean, meaning: w.meaning })),
+    );
+    for (let j = 0; j < batch.length; j += 1) {
+      const enriched = result[j];
+      if (enriched) enrichedMap.set(batch[j].id, enriched);
+    }
+  }
+
+  const latest = (await db.decks.get(deckId)) ?? deck;
+  const updatedWords = latest.words.map((w) => {
+    const e = enrichedMap.get(w.id);
+    if (!e) return w;
+    return {
+      ...w,
+      romanization: w.romanization || e.romanization,
+      english: w.english || e.english,
+      example: w.example || e.example,
+      exampleVi: w.exampleVi || e.exampleVi,
+      cloze: w.cloze || e.cloze,
+    };
+  });
+  const updated: Deck = { ...latest, words: updatedWords };
+  await db.decks.put(updated);
+  return updated;
 }
 
 export async function aiReading(

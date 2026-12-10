@@ -38,6 +38,7 @@ import { imageCacheKey } from '@/server/imageCache';
 import { POST as imagePost } from '@/app/api/ai/image/route';
 import { POST as enrichPost } from '@/app/api/ai/enrich/route';
 import { POST as readingPost } from '@/app/api/ai/reading/route';
+import { POST as vocabPost } from '@/app/api/ai/vocab/route';
 
 function makeReq(body: unknown, password?: string): Request {
   const headers: Record<string, string> = { 'content-type': 'application/json' };
@@ -370,6 +371,99 @@ describe('server AI APIs', () => {
       const text = await res.text();
       expect(text).not.toContain('SECRET_KEY_LEAK');
       expect(JSON.parse(text)).toEqual({ error: 'upstream' });
+    });
+  });
+
+  describe('POST /api/ai/vocab', () => {
+    it('returns 401 when password is wrong or missing', async () => {
+      const resMissing = await vocabPost(makeReq({ level: 1, count: 8 }));
+      expect(resMissing.status).toBe(401);
+      expect(await resMissing.json()).toEqual({ error: 'password' });
+
+      const resWrong = await vocabPost(makeReq({ level: 1, count: 8 }, 'wrong'));
+      expect(resWrong.status).toBe(401);
+      expect(await resWrong.json()).toEqual({ error: 'password' });
+    });
+
+    it('returns 400 on invalid level, count, topic, or exclude', async () => {
+      const resBadLevel = await vocabPost(
+        makeReq({ level: 5, count: 8 }, 'secret-password'),
+      );
+      expect(resBadLevel.status).toBe(400);
+      expect(await resBadLevel.json()).toEqual({ error: 'bad_request' });
+
+      const resLowCount = await vocabPost(
+        makeReq({ level: 1, count: 3 }, 'secret-password'),
+      );
+      expect(resLowCount.status).toBe(400);
+
+      const resHighCount = await vocabPost(
+        makeReq({ level: 1, count: 31 }, 'secret-password'),
+      );
+      expect(resHighCount.status).toBe(400);
+
+      const resFloatCount = await vocabPost(
+        makeReq({ level: 1, count: 8.5 }, 'secret-password'),
+      );
+      expect(resFloatCount.status).toBe(400);
+
+      const resLongTopic = await vocabPost(
+        makeReq({ level: 1, count: 8, topic: 'a'.repeat(61) }, 'secret-password'),
+      );
+      expect(resLongTopic.status).toBe(400);
+
+      const resTooManyExclude = await vocabPost(
+        makeReq(
+          {
+            level: 1,
+            count: 8,
+            exclude: Array.from({ length: 201 }, (_, i) => `단어${i}`),
+          },
+          'secret-password',
+        ),
+      );
+      expect(resTooManyExclude.status).toBe(400);
+    });
+
+    it('returns 200 valid words and passes exclude/topic to Gemini prompt', async () => {
+      const valid = [
+        {
+          korean: '커피',
+          meaning: 'cà phê',
+          romanization: 'keopi',
+          english: 'hot coffee cup',
+          example: '아침에 커피를 마셔요.',
+          exampleVi: 'Buổi sáng tôi uống cà phê.',
+          cloze: '아침에 ___를 마셔요.',
+        },
+      ];
+      mockGenerateContent.mockResolvedValueOnce({ text: JSON.stringify(valid) });
+
+      const res = await vocabPost(
+        makeReq(
+          { level: 2, count: 8, topic: 'Quán cà phê', exclude: ['사과', '물'] },
+          'secret-password',
+        ),
+      );
+      expect(res.status).toBe(200);
+      expect(await res.json()).toEqual({ words: valid });
+      expect(mockGenerateContent).toHaveBeenCalledTimes(1);
+      const callArg = mockGenerateContent.mock.calls[0][0] as { contents: string };
+      expect(callArg.contents).toContain('Quán cà phê');
+      expect(callArg.contents).toContain('사과, 물');
+    });
+
+    it('retries once on malformed JSON -> returns 502 and calls Gemini 2 times', async () => {
+      mockGenerateContent
+        .mockResolvedValueOnce({ text: 'not json' })
+        .mockResolvedValueOnce({ text: JSON.stringify([{ korean: '사과' }]) });
+
+      const res = await vocabPost(
+        makeReq({ level: 1, count: 8 }, 'secret-password'),
+      );
+      expect(res.status).toBe(502);
+      expect(await res.json()).toEqual({ error: 'upstream' });
+      expect(mockGenerateContent).toHaveBeenCalledTimes(2);
     });
   });
 });

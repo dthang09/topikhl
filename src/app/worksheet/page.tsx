@@ -3,10 +3,16 @@
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useMemo, useState } from 'react';
+import { AiDeckGenerator } from '@/components/AiDeckGenerator';
 import { ExercisePicker } from '@/components/ExercisePicker';
 import { WorksheetSheet } from '@/components/worksheet/WorksheetSection';
 import { BUILTIN_DECKS, getUnit } from '@/data/roadmap';
-import { AiClientError, aiReading } from '@/lib/aiClient';
+import {
+  AiClientError,
+  aiReading,
+  enrichDeck,
+  generateDeckImages,
+} from '@/lib/aiClient';
 import { db } from '@/lib/db';
 import {
   availableTypes,
@@ -43,6 +49,9 @@ function defaultSectionsFor(words: Word[]): Section[] {
   if (avail.includes('mcq')) {
     next.push({ type: 'mcq', count: Math.min(6, words.length) });
   }
+  if (avail.includes('cloze')) {
+    next.push({ type: 'cloze', count: Math.min(6, words.length) });
+  }
   if (next.length === 0 && avail.length > 0) {
     next.push({ type: avail[0], count: Math.min(6, words.length) });
   }
@@ -75,6 +84,14 @@ function WorksheetBuilderContent() {
   const [direction, setDirection] = useState<Direction | 'mixed'>('ko-vi');
   const [seed, setSeed] = useState<number>(() => 246810);
   const [answerKey, setAnswerKey] = useState<boolean>(true);
+
+  const [sourceTab, setSourceTab] = useState<'deck' | 'ai'>('deck');
+  const [enrichLoading, setEnrichLoading] = useState(false);
+  const [imageProgress, setImageProgress] = useState<{
+    done: number;
+    total: number;
+  } | null>(null);
+  const [deckAiError, setDeckAiError] = useState<string | null>(null);
 
   const [cachedReading, setCachedReading] = useState<ReadingResult | null>(
     null,
@@ -188,10 +205,65 @@ function WorksheetBuilderContent() {
   const handleDeckChange = (nextId: string) => {
     setSelectedDeckId(nextId);
     setCustomWordIds(null);
+    setDeckAiError(null);
     const nextDeck = allDecks.find((d) => d.id === nextId);
     if (nextDeck) {
       setTitle(`Phiếu bài tập Tiếng Hàn – ${nextDeck.name}`);
       setSections(defaultSectionsFor(nextDeck.words));
+    }
+  };
+
+  const handleEnrichDeck = async () => {
+    if (!currentDeck || currentDeck.source !== 'upload' || enrichLoading) return;
+    setEnrichLoading(true);
+    setDeckAiError(null);
+    try {
+      const updated = await enrichDeck(currentDeck.id);
+      if (updated) {
+        setAllDecks((prev) =>
+          prev.map((d) => (d.id === updated.id ? updated : d)),
+        );
+      }
+    } catch (err) {
+      if (err instanceof AiClientError) {
+        if (err.code !== 'cancelled') {
+          setDeckAiError(err.message);
+        }
+      } else {
+        setDeckAiError('AI đang lỗi, thử lại sau');
+      }
+    } finally {
+      setEnrichLoading(false);
+    }
+  };
+
+  const handleGenerateImages = async () => {
+    if (!currentDeck || currentDeck.source !== 'upload' || imageProgress) return;
+    setDeckAiError(null);
+    setImageProgress({ done: 0, total: 0 });
+    try {
+      const result = await generateDeckImages(currentDeck.id, (done, total) => {
+        setImageProgress({ done, total });
+      });
+      const updated = await db.decks.get(currentDeck.id);
+      if (updated) {
+        setAllDecks((prev) =>
+          prev.map((d) => (d.id === updated.id ? updated : d)),
+        );
+      }
+      if (result.stoppedByQuota) {
+        setDeckAiError('Hết lượt AI hôm nay, mai thử lại');
+      }
+    } catch (err) {
+      if (err instanceof AiClientError) {
+        if (err.code !== 'cancelled') {
+          setDeckAiError(err.message);
+        }
+      } else {
+        setDeckAiError('AI đang lỗi, thử lại sau');
+      }
+    } finally {
+      setImageProgress(null);
     }
   };
 
@@ -235,6 +307,14 @@ function WorksheetBuilderContent() {
   const builtinDecks = allDecks.filter((d) => d.source === 'builtin');
   const uploadedDecks = allDecks.filter((d) => d.source === 'upload');
   const canPrint = builtSections.length > 0;
+  const isUploadedDeck = currentDeck?.source === 'upload';
+  const missingCloze =
+    isUploadedDeck && currentDeck.words.some((w) => !w.cloze || !w.english);
+  const missingImage =
+    isUploadedDeck && currentDeck.words.some((w) => !w.image);
+  const hasImageCandidates =
+    isUploadedDeck &&
+    currentDeck.words.some((w) => Boolean(w.english?.trim()) && !w.image);
 
   return (
     <div className="space-y-6">
@@ -282,128 +362,240 @@ function WorksheetBuilderContent() {
           {/* Deck & Word Picker */}
           <section className="rounded-3xl border border-slate-200/90 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
             <h2 className="text-base font-bold text-slate-900 dark:text-white">
-              1. Chọn bộ từ & tiêu đề phiếu
+              1. Chọn bộ từ &amp; tiêu đề phiếu
             </h2>
 
-            <div className="mt-3 space-y-3">
-              <div>
-                <label
-                  htmlFor="worksheet-deck"
-                  className="mb-1 block text-xs font-semibold text-slate-600 dark:text-slate-400"
-                >
-                  Bộ từ vựng
-                </label>
-                <select
-                  id="worksheet-deck"
-                  value={currentDeck?.id ?? ''}
-                  onChange={(e) => handleDeckChange(e.target.value)}
-                  className="w-full rounded-2xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-900 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
-                >
-                  <optgroup label="Lộ trình có sẵn">
-                    {builtinDecks.map((d) => (
-                      <option key={d.id} value={d.id}>
-                        {d.name} ({d.words.length} từ)
-                      </option>
-                    ))}
-                  </optgroup>
-                  {uploadedDecks.length > 0 && (
-                    <optgroup label="Bộ từ đã tải lên">
-                      {uploadedDecks.map((d) => (
+            <div className="mt-3 grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={() => setSourceTab('deck')}
+                className={`rounded-2xl border px-3 py-2 text-xs font-bold transition ${
+                  sourceTab === 'deck'
+                    ? 'border-indigo-600 bg-indigo-600 text-white dark:border-indigo-500 dark:bg-indigo-500'
+                    : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
+                }`}
+              >
+                Chọn bộ từ có sẵn / đã tải lên
+              </button>
+              <button
+                type="button"
+                onClick={() => setSourceTab('ai')}
+                className={`rounded-2xl border px-3 py-2 text-xs font-bold transition ${
+                  sourceTab === 'ai'
+                    ? 'border-indigo-600 bg-indigo-600 text-white dark:border-indigo-500 dark:bg-indigo-500'
+                    : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
+                }`}
+              >
+                ✨ AI sinh bộ từ mới (chưa học)
+              </button>
+            </div>
+
+            {sourceTab === 'ai' ? (
+              <div className="mt-3">
+                <AiDeckGenerator
+                  compact
+                  onDeckCreated={(deck) => {
+                    setAllDecks((prev) => [...prev, deck]);
+                    setSelectedDeckId(deck.id);
+                    setCustomWordIds(null);
+                    setTitle(`Phiếu bài tập Tiếng Hàn – ${deck.name}`);
+                    setSections(defaultSectionsFor(deck.words));
+                    setSourceTab('deck');
+                  }}
+                />
+              </div>
+            ) : (
+              <div className="mt-3 space-y-3">
+                <div>
+                  <label
+                    htmlFor="worksheet-deck"
+                    className="mb-1 block text-xs font-semibold text-slate-600 dark:text-slate-400"
+                  >
+                    Bộ từ vựng
+                  </label>
+                  <select
+                    id="worksheet-deck"
+                    value={currentDeck?.id ?? ''}
+                    onChange={(e) => handleDeckChange(e.target.value)}
+                    className="w-full rounded-2xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-900 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                  >
+                    <optgroup label="Lộ trình có sẵn">
+                      {builtinDecks.map((d) => (
                         <option key={d.id} value={d.id}>
                           {d.name} ({d.words.length} từ)
                         </option>
                       ))}
                     </optgroup>
+                    {uploadedDecks.length > 0 && (
+                      <optgroup label="Bộ từ đã tải lên">
+                        {uploadedDecks.map((d) => (
+                          <option key={d.id} value={d.id}>
+                            {d.name} ({d.words.length} từ)
+                          </option>
+                        ))}
+                      </optgroup>
+                    )}
+                  </select>
+
+                  {isUploadedDeck && (missingCloze || missingImage) && (
+                    <div className="mt-2 space-y-1.5">
+                      <div className="flex flex-wrap gap-2">
+                        {missingCloze && (
+                          <button
+                            type="button"
+                            disabled={enrichLoading || Boolean(imageProgress)}
+                            onClick={() => {
+                              void handleEnrichDeck();
+                            }}
+                            className="inline-flex items-center gap-1.5 rounded-xl border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-bold text-indigo-700 transition hover:bg-indigo-100 disabled:opacity-60 dark:border-indigo-500/30 dark:bg-indigo-500/15 dark:text-indigo-200"
+                          >
+                            {enrichLoading ? (
+                              <>
+                                <span
+                                  aria-hidden="true"
+                                  className="inline-block h-3 w-3 animate-spin rounded-full border-2 border-indigo-600 border-t-transparent dark:border-indigo-300"
+                                />
+                                <span>Đang bổ sung...</span>
+                              </>
+                            ) : (
+                              <span>✨ AI bổ sung câu điền từ</span>
+                            )}
+                          </button>
+                        )}
+                        {missingImage && (
+                          <button
+                            type="button"
+                            disabled={
+                              !hasImageCandidates ||
+                              enrichLoading ||
+                              Boolean(imageProgress)
+                            }
+                            title={
+                              hasImageCandidates
+                                ? undefined
+                                : 'Hãy bổ sung gợi ý tranh bằng AI trước khi tạo tranh'
+                            }
+                            onClick={() => {
+                              void handleGenerateImages();
+                            }}
+                            className="inline-flex items-center gap-1.5 rounded-xl border border-teal-200 bg-teal-50 px-3 py-1.5 text-xs font-bold text-teal-700 transition hover:bg-teal-100 disabled:cursor-not-allowed disabled:opacity-50 dark:border-teal-500/30 dark:bg-teal-500/15 dark:text-teal-200"
+                          >
+                            {imageProgress ? (
+                              <>
+                                <span
+                                  aria-hidden="true"
+                                  className="inline-block h-3 w-3 animate-spin rounded-full border-2 border-teal-600 border-t-transparent dark:border-teal-300"
+                                />
+                                <span>
+                                  Đang tạo tranh {imageProgress.done}/
+                                  {imageProgress.total}...
+                                </span>
+                              </>
+                            ) : (
+                              <span>🎨 Tạo tranh cho bộ này</span>
+                            )}
+                          </button>
+                        )}
+                      </div>
+                      {deckAiError && (
+                        <p
+                          role="alert"
+                          className="text-xs font-semibold text-rose-600 dark:text-rose-400"
+                        >
+                          {deckAiError}
+                        </p>
+                      )}
+                    </div>
                   )}
-                </select>
-              </div>
+                </div>
 
-              <div>
-                <label
-                  htmlFor="worksheet-title"
-                  className="mb-1 block text-xs font-semibold text-slate-600 dark:text-slate-400"
-                >
-                  Tiêu đề trên phiếu
-                </label>
-                <input
-                  id="worksheet-title"
-                  type="text"
-                  value={title}
-                  onChange={(e) => setTitle(e.target.value)}
-                  placeholder="Phiếu bài tập Tiếng Hàn..."
-                  className="w-full rounded-2xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-900 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
-                />
-              </div>
+                <div>
+                  <label
+                    htmlFor="worksheet-title"
+                    className="mb-1 block text-xs font-semibold text-slate-600 dark:text-slate-400"
+                  >
+                    Tiêu đề trên phiếu
+                  </label>
+                  <input
+                    id="worksheet-title"
+                    type="text"
+                    value={title}
+                    onChange={(e) => setTitle(e.target.value)}
+                    placeholder="Phiếu bài tập Tiếng Hàn..."
+                    className="w-full rounded-2xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-900 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                  />
+                </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-                <span className="text-xs font-medium text-slate-600 dark:text-slate-400">
-                  Đang dùng{' '}
-                  <strong className="text-slate-900 dark:text-white">
-                    {selectedWords.length}
-                  </strong>
-                  /{currentDeck?.words.length ?? 0} từ
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setShowWordPicker((v) => !v)}
-                  className="text-xs font-bold text-indigo-600 hover:underline dark:text-indigo-400"
-                >
-                  {showWordPicker ? 'Ẩn danh sách từ' : 'Chọn từng từ cụ thể'}
-                </button>
-              </div>
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                  <span className="text-xs font-medium text-slate-600 dark:text-slate-400">
+                    Đang dùng{' '}
+                    <strong className="text-slate-900 dark:text-white">
+                      {selectedWords.length}
+                    </strong>
+                    /{currentDeck?.words.length ?? 0} từ
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setShowWordPicker((v) => !v)}
+                    className="text-xs font-bold text-indigo-600 hover:underline dark:text-indigo-400"
+                  >
+                    {showWordPicker ? 'Ẩn danh sách từ' : 'Chọn từng từ cụ thể'}
+                  </button>
+                </div>
 
-              {showWordPicker && currentDeck && (
-                <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-3 dark:border-slate-800 dark:bg-slate-950/40">
-                  <div className="mb-2 flex items-center justify-between">
-                    <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
-                      Tích chọn từ muốn đưa vào phiếu
-                    </span>
-                    <div className="flex gap-2">
-                      <button
-                        type="button"
-                        onClick={() => setCustomWordIds(null)}
-                        className="text-xs font-bold text-indigo-600 hover:underline dark:text-indigo-400"
-                      >
-                        Chọn tất cả
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setCustomWordIds([])}
-                        className="text-xs font-bold text-slate-500 hover:underline dark:text-slate-400"
-                      >
-                        Bỏ chọn
-                      </button>
+                {showWordPicker && currentDeck && (
+                  <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-3 dark:border-slate-800 dark:bg-slate-950/40">
+                    <div className="mb-2 flex items-center justify-between">
+                      <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                        Tích chọn từ muốn đưa vào phiếu
+                      </span>
+                      <div className="flex gap-2">
+                        <button
+                          type="button"
+                          onClick={() => setCustomWordIds(null)}
+                          className="text-xs font-bold text-indigo-600 hover:underline dark:text-indigo-400"
+                        >
+                          Chọn tất cả
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setCustomWordIds([])}
+                          className="text-xs font-bold text-slate-500 hover:underline dark:text-slate-400"
+                        >
+                          Bỏ chọn
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className="grid max-h-48 gap-1.5 overflow-y-auto pr-1 sm:grid-cols-2">
+                      {currentDeck.words.map((w) => {
+                        const checked =
+                          customWordIds === null || customWordIds.includes(w.id);
+                        return (
+                          <label
+                            key={w.id}
+                            className="flex cursor-pointer items-center gap-2 rounded-xl bg-white px-2.5 py-1.5 text-xs dark:bg-slate-900"
+                          >
+                            <input
+                              type="checkbox"
+                              checked={checked}
+                              onChange={() => toggleWordId(w.id)}
+                              className="h-3.5 w-3.5 rounded border-slate-300 text-indigo-600"
+                            />
+                            <span className="font-kr font-bold text-slate-900 dark:text-white">
+                              {w.korean}
+                            </span>
+                            <span className="truncate text-slate-500 dark:text-slate-400">
+                              – {w.meaning}
+                            </span>
+                          </label>
+                        );
+                      })}
                     </div>
                   </div>
-
-                  <div className="grid max-h-48 gap-1.5 overflow-y-auto pr-1 sm:grid-cols-2">
-                    {currentDeck.words.map((w) => {
-                      const checked =
-                        customWordIds === null || customWordIds.includes(w.id);
-                      return (
-                        <label
-                          key={w.id}
-                          className="flex cursor-pointer items-center gap-2 rounded-xl bg-white px-2.5 py-1.5 text-xs dark:bg-slate-900"
-                        >
-                          <input
-                            type="checkbox"
-                            checked={checked}
-                            onChange={() => toggleWordId(w.id)}
-                            className="h-3.5 w-3.5 rounded border-slate-300 text-indigo-600"
-                          />
-                          <span className="font-kr font-bold text-slate-900 dark:text-white">
-                            {w.korean}
-                          </span>
-                          <span className="truncate text-slate-500 dark:text-slate-400">
-                            – {w.meaning}
-                          </span>
-                        </label>
-                      );
-                    })}
-                  </div>
-                </div>
-              )}
-            </div>
+                )}
+              </div>
+            )}
           </section>
 
           {/* Exercise Picker */}

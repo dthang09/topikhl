@@ -2,11 +2,13 @@
 
 import { useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useMemo, useState } from 'react';
+import { AiDeckGenerator } from '@/components/AiDeckGenerator';
 import { ExercisePicker } from '@/components/ExercisePicker';
 import { ExercisePlayer } from '@/components/ExercisePlayer';
 import { VoiceGuideBanner } from '@/components/Flashcard';
 import { useSettings } from '@/components/SettingsProvider';
-import { BUILTIN_DECKS } from '@/data/roadmap';
+import { BUILTIN_DECKS, getUnit } from '@/data/roadmap';
+import { AiClientError, aiReading, enrichDeck } from '@/lib/aiClient';
 import { db } from '@/lib/db';
 import {
   availableTypes,
@@ -21,9 +23,9 @@ import { getRecentMistakeIds } from '@/lib/mistakes';
 import { localDate } from '@/lib/srs';
 import { logActivity } from '@/lib/streak';
 import { hasKoreanVoice } from '@/lib/tts';
-import type { Deck, Word } from '@/lib/types';
+import type { Deck, ReadingResult, Word } from '@/lib/types';
 
-type SourceKind = 'deck' | 'starred' | 'due' | 'mistakes';
+type SourceKind = 'deck' | 'starred' | 'due' | 'mistakes' | 'ai';
 
 const LAST_PRACTICE_KEY = 'lastPractice';
 
@@ -32,6 +34,7 @@ const SOURCE_TABS: { kind: SourceKind; label: string }[] = [
   { kind: 'starred', label: 'Từ đánh dấu ⭐' },
   { kind: 'due', label: 'Đến hạn ôn' },
   { kind: 'mistakes', label: 'Hay sai (14 ngày)' },
+  { kind: 'ai', label: '✨ AI sinh từ mới' },
 ];
 
 const DIRECTION_OPTIONS: { value: Direction | 'mixed'; label: string }[] = [
@@ -45,12 +48,30 @@ const ORDER_OPTIONS: { value: 'grouped' | 'shuffled'; label: string }[] = [
   { value: 'shuffled', label: 'Trộn ngẫu nhiên' },
 ];
 
+function isReadingResult(val: unknown): val is ReadingResult {
+  if (!val || typeof val !== 'object') return false;
+  const obj = val as Record<string, unknown>;
+  return typeof obj.passage === 'string' && Array.isArray(obj.questions);
+}
+
+function inferDeckLevel(deck?: Deck): 1 | 2 | 3 | 4 {
+  if (!deck) return 1;
+  const unit = getUnit(deck.id);
+  if (unit) return Math.min(4, Math.max(1, unit.level)) as 1 | 2 | 3 | 4;
+  const match = deck.name.match(/TOPIK\s+([1-4])/i);
+  if (match) return Number(match[1]) as 1 | 2 | 3 | 4;
+  return 1;
+}
+
 function defaultSectionsFor(words: Word[], hasVoice: boolean): Section[] {
   const avail = availableTypes(words).filter(
     (t) => t !== 'trace' && (hasVoice || t !== 'listen-write'),
   );
   if (avail.length === 0) return [];
   const chosen = avail.slice(0, 3);
+  if (avail.includes('cloze') && !chosen.includes('cloze')) {
+    chosen.push('cloze');
+  }
   return chosen.map((type) => ({
     type,
     count: type === 'match' ? 1 : 4,
@@ -91,6 +112,10 @@ function PracticeContent() {
     null,
   );
   const [playKey, setPlayKey] = useState(0);
+  const [enrichLoading, setEnrichLoading] = useState(false);
+  const [enrichError, setEnrichError] = useState<string | null>(null);
+  const [starting, setStarting] = useState(false);
+  const [startError, setStartError] = useState<string | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -196,6 +221,7 @@ function PracticeContent() {
   );
 
   const selectedWords = useMemo<Word[]>(() => {
+    if (sourceKind === 'ai') return [];
     if (sourceKind === 'deck') {
       if (!activeDeck) return [];
       if (!customWordIds) return activeDeck.words;
@@ -230,11 +256,36 @@ function PracticeContent() {
     () =>
       sections.filter(
         (s) =>
-          unavailableReason(s.type, selectedWords) === null &&
-          (hasVoice || s.type !== 'listen-write'),
+          (s.type === 'reading' && selectedWords.length > 0) ||
+          (unavailableReason(s.type, selectedWords) === null &&
+            (hasVoice || s.type !== 'listen-write')),
       ),
     [sections, selectedWords, hasVoice],
   );
+
+  const handleEnrichActiveDeck = async () => {
+    if (!activeDeck || activeDeck.source !== 'upload' || enrichLoading) return;
+    setEnrichLoading(true);
+    setEnrichError(null);
+    try {
+      const updated = await enrichDeck(activeDeck.id);
+      if (updated) {
+        setAllDecks((prev) =>
+          prev.map((d) => (d.id === updated.id ? updated : d)),
+        );
+      }
+    } catch (err) {
+      if (err instanceof AiClientError) {
+        if (err.code !== 'cancelled') {
+          setEnrichError(err.message);
+        }
+      } else {
+        setEnrichError('AI đang lỗi, thử lại sau');
+      }
+    } finally {
+      setEnrichLoading(false);
+    }
+  };
 
   const handleToggleWord = (wordId: string) => {
     if (!activeDeck) return;
@@ -250,11 +301,55 @@ function PracticeContent() {
   };
 
   const handleStart = async () => {
+    if (sourceKind === 'ai' || starting) return;
     const chosenSections =
       validSections.length > 0
         ? validSections
         : defaultSectionsFor(selectedWords, hasVoice);
     if (selectedWords.length === 0 || chosenSections.length === 0) return;
+
+    setStartError(null);
+    const wantsReading = chosenSections.some((s) => s.type === 'reading');
+    let readingExercise: Exercise | null = null;
+
+    if (wantsReading) {
+      setStarting(true);
+      try {
+        const cacheId =
+          sourceKind === 'deck' && activeDeck ? activeDeck.id : sourceKind;
+        const readingKey = `reading:${cacheId}`;
+        const cachedRow = await db.kv.get(readingKey);
+        let readingResult: ReadingResult;
+        if (cachedRow && isReadingResult(cachedRow.value)) {
+          readingResult = cachedRow.value;
+        } else {
+          const level = inferDeckLevel(
+            sourceKind === 'deck' ? activeDeck : undefined,
+          );
+          const koreanWords = selectedWords.slice(0, 12).map((w) => w.korean);
+          readingResult = await aiReading(koreanWords, level);
+          await db.kv.put({ key: readingKey, value: readingResult });
+        }
+        readingExercise = {
+          type: 'reading',
+          passage: readingResult.passage,
+          translation: readingResult.translation,
+          questions: readingResult.questions,
+        };
+      } catch (err) {
+        if (err instanceof AiClientError) {
+          if (err.code !== 'cancelled') {
+            setStartError(err.message);
+          }
+        } else {
+          setStartError('AI đang lỗi, thử lại sau');
+        }
+        setStarting(false);
+        return;
+      } finally {
+        setStarting(false);
+      }
+    }
 
     const seed = Date.now() & 0xffffffff;
     const config: PracticeConfig = {
@@ -279,6 +374,9 @@ function PracticeContent() {
       direction,
       order,
     });
+    if (readingExercise) {
+      generated.push(readingExercise);
+    }
     setPlayKey((prev) => prev + 1);
     setPlayingExercises(generated);
   };
@@ -321,7 +419,16 @@ function PracticeContent() {
     );
   }
 
-  const canStart = selectedWords.length > 0 && validSections.length > 0;
+  const canStart =
+    sourceKind !== 'ai' &&
+    selectedWords.length > 0 &&
+    validSections.length > 0 &&
+    !starting;
+
+  const activeDeckNeedsEnrich =
+    sourceKind === 'deck' &&
+    activeDeck?.source === 'upload' &&
+    activeDeck.words.some((w) => !w.cloze || !w.english);
 
   return (
     <div className="mx-auto max-w-3xl space-y-6">
@@ -348,15 +455,18 @@ function PracticeContent() {
           </span>
         </div>
 
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+        <div className="flex flex-wrap gap-2">
           {SOURCE_TABS.map((tab) => {
             const active = sourceKind === tab.kind;
             return (
               <button
                 key={tab.kind}
                 type="button"
-                onClick={() => setSourceKind(tab.kind)}
-                className={`rounded-2xl border px-3 py-2.5 text-xs font-bold transition sm:text-sm ${
+                onClick={() => {
+                  setSourceKind(tab.kind);
+                  setEnrichError(null);
+                }}
+                className={`rounded-2xl border px-3.5 py-2 text-xs font-bold transition sm:text-sm ${
                   active
                     ? 'border-indigo-600 bg-indigo-600 text-white shadow-xs dark:border-indigo-500 dark:bg-indigo-500'
                     : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700'
@@ -368,6 +478,18 @@ function PracticeContent() {
           })}
         </div>
 
+        {sourceKind === 'ai' && (
+          <AiDeckGenerator
+            onDeckCreated={(deck) => {
+              setAllDecks((prev) => [...prev, deck]);
+              setSelectedDeckId(deck.id);
+              setCustomWordIds(null);
+              setSourceKind('deck');
+              setSections(defaultSectionsFor(deck.words, hasVoice));
+            }}
+          />
+        )}
+
         {sourceKind === 'deck' && activeDeck && (
           <div className="space-y-3 pt-1">
             <div className="flex flex-wrap items-center gap-3">
@@ -376,6 +498,7 @@ function PracticeContent() {
                 onChange={(e) => {
                   setSelectedDeckId(e.target.value);
                   setCustomWordIds(null);
+                  setEnrichError(null);
                 }}
                 aria-label="Chọn bộ từ vựng"
                 className="min-w-0 flex-1 rounded-2xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-900 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
@@ -395,6 +518,39 @@ function PracticeContent() {
                 {showWordPicker ? 'Ẩn chọn từng từ' : 'Chọn từng từ'}
               </button>
             </div>
+
+            {activeDeckNeedsEnrich && (
+              <div className="space-y-1.5">
+                <button
+                  type="button"
+                  disabled={enrichLoading}
+                  onClick={() => {
+                    void handleEnrichActiveDeck();
+                  }}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-bold text-indigo-700 transition hover:bg-indigo-100 disabled:opacity-60 dark:border-indigo-500/30 dark:bg-indigo-500/15 dark:text-indigo-200"
+                >
+                  {enrichLoading ? (
+                    <>
+                      <span
+                        aria-hidden="true"
+                        className="inline-block h-3 w-3 animate-spin rounded-full border-2 border-indigo-600 border-t-transparent dark:border-indigo-300"
+                      />
+                      <span>AI đang bổ sung câu điền từ &amp; gợi ý tranh...</span>
+                    </>
+                  ) : (
+                    <span>✨ AI bổ sung câu điền từ &amp; gợi ý tranh</span>
+                  )}
+                </button>
+                {enrichError && (
+                  <p
+                    role="alert"
+                    className="text-xs font-semibold text-rose-600 dark:text-rose-400"
+                  >
+                    {enrichError}
+                  </p>
+                )}
+              </div>
+            )}
 
             {showWordPicker && (
               <div className="space-y-2 rounded-2xl border border-slate-200 bg-slate-50/70 p-3 dark:border-slate-800 dark:bg-slate-800/50">
@@ -449,7 +605,9 @@ function PracticeContent() {
           </div>
         )}
 
-        {sourceKind !== 'deck' && selectedWords.length === 0 && (
+        {sourceKind !== 'deck' &&
+          sourceKind !== 'ai' &&
+          selectedWords.length === 0 && (
           <p className="rounded-2xl bg-amber-50 px-4 py-3 text-sm text-amber-800 dark:bg-amber-500/15 dark:text-amber-200">
             {sourceKind === 'starred'
               ? 'Chưa có từ nào được đánh dấu ⭐. Hãy đánh dấu sao khi học Flashcard.'
@@ -470,6 +628,7 @@ function PracticeContent() {
           onChange={setSections}
           words={selectedWords}
           hasVoice={hasVoice}
+          allowReading
         />
       </section>
 
@@ -520,15 +679,34 @@ function PracticeContent() {
         </div>
       </section>
 
+      {startError && (
+        <p
+          role="alert"
+          className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-semibold text-rose-700 dark:border-rose-500/30 dark:bg-rose-500/15 dark:text-rose-300"
+        >
+          {startError}
+        </p>
+      )}
+
       <button
         type="button"
         disabled={!canStart}
         onClick={() => {
           void handleStart();
         }}
-        className="w-full rounded-2xl bg-indigo-600 py-3.5 text-base font-bold text-white shadow-md transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-40 dark:bg-indigo-500 dark:hover:bg-indigo-400"
+        className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-indigo-600 py-3.5 text-base font-bold text-white shadow-md transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-40 dark:bg-indigo-500 dark:hover:bg-indigo-400"
       >
-        Bắt đầu luyện tập
+        {starting ? (
+          <>
+            <span
+              aria-hidden="true"
+              className="inline-block h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent"
+            />
+            <span>AI đang tạo bài đọc hiểu...</span>
+          </>
+        ) : (
+          <span>Bắt đầu luyện tập</span>
+        )}
       </button>
     </div>
   );

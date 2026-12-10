@@ -28,3 +28,67 @@ body {
 .font-kr {
   font-family: var(--font-noto-kr), var(--font-be-vn), sans-serif;
 }
+
+.worksheet-avoid-break {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.worksheet-page-break {
+  break-before: page;
+  page-break-before: always;
+}
+
+.genko-box {
+  position: relative;
+  border: 1px solid #475569;
+  background-color: #ffffff;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.genko-box::before,
+.genko-box::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+}
+
+.genko-box::before {
+  left: 0;
+  right: 0;
+  top: 50%;
+  border-top: 1px dashed #cbd5e1;
+}
+
+.genko-box::after {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  border-left: 1px dashed #cbd5e1;
+}
+
+@page {
+  size: A4;
+  margin: 14mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .worksheet-sheet {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+  }
+}

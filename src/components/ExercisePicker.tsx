@@ -30,16 +30,21 @@ export function ExercisePicker({
   words,
   allowedTypes,
   hasVoice = true,
+  allowReading = false,
 }: {
   value: Section[];
   onChange: (next: Section[]) => void;
   words: Word[];
   allowedTypes?: ExerciseType[];
   hasVoice?: boolean;
+  allowReading?: boolean;
 }) {
   const types = allowedTypes ?? DEFAULT_TYPES;
 
   const getDisabledReason = (type: ExerciseType): string | null => {
+    if (type === 'reading' && allowReading) {
+      return words.length === 0 ? 'Chưa có từ vựng nào' : null;
+    }
     const baseReason = unavailableReason(type, words);
     if (baseReason) return baseReason;
     if (type === 'listen-write' && !hasVoice) {
@@ -61,7 +66,7 @@ export function ExercisePicker({
     if (sectionMap.has(type)) {
       onChange(value.filter((s) => s.type !== type));
     } else {
-      const defaultCount = type === 'match' ? 1 : 5;
+      const defaultCount = type === 'match' || type === 'reading' ? 1 : 5;
       onChange([...value, { type, count: defaultCount }]);
     }
   };
@@ -185,18 +190,26 @@ export function ExercisePicker({
 
               {checked && (
                 <div className="flex items-center gap-1.5">
-                  <input
-                    type="number"
-                    min={1}
-                    max={50}
-                    value={count}
-                    onChange={(e) => updateCount(type, e.target.value)}
-                    aria-label={`Số câu ${EXERCISE_LABELS[type]}`}
-                    className="w-16 rounded-xl border border-slate-300 bg-white px-2.5 py-1 text-center text-sm font-bold text-slate-900 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
-                  />
-                  <span className="text-xs text-slate-500 dark:text-slate-400">
-                    {type === 'match' ? 'nhóm' : 'câu'}
-                  </span>
+                  {type === 'reading' ? (
+                    <span className="rounded-lg bg-indigo-100 px-2.5 py-1 text-xs font-bold text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300">
+                      1 bài
+                    </span>
+                  ) : (
+                    <>
+                      <input
+                        type="number"
+                        min={1}
+                        max={50}
+                        value={count}
+                        onChange={(e) => updateCount(type, e.target.value)}
+                        aria-label={`Số câu ${EXERCISE_LABELS[type]}`}
+                        className="w-16 rounded-xl border border-slate-300 bg-white px-2.5 py-1 text-center text-sm font-bold text-slate-900 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                      />
+                      <span className="text-xs text-slate-500 dark:text-slate-400">
+                        {type === 'match' ? 'nhóm' : 'câu'}
+                      </span>
+                    </>
+                  )}
                 </div>
               )}
             </div>

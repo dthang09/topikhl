@@ -147,6 +147,10 @@ export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname() || '/';
   const { settings, updateSettings } = useSettings();
 
+  if (pathname.startsWith('/worksheet/print')) {
+    return <>{children}</>;
+  }
+
   const toggleTheme = () => {
     void updateSettings({
       theme: settings.theme === 'dark' ? 'light' : 'dark',
@@ -156,7 +160,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen bg-[var(--background)] text-[var(--foreground)] transition-colors">
       {/* Mobile top bar */}
-      <header className="sticky top-0 z-30 flex items-center justify-between border-b border-slate-200/80 bg-white/90 px-4 py-3 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/90 md:hidden">
+      <header className="sticky top-0 z-30 flex items-center justify-between border-b border-slate-200/80 bg-white/90 px-4 py-3 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/90 md:hidden print:hidden">
         <Link href="/" className="flex items-center gap-2.5">
           <span className="font-kr flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-teal-500 text-lg font-bold text-white shadow-sm">
             한
@@ -186,7 +190,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
       <div className="mx-auto flex min-h-screen max-w-6xl">
         {/* Desktop sidebar */}
-        <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col justify-between border-r border-slate-200/80 bg-white/85 px-4 py-6 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/85 md:flex">
+        <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col justify-between border-r border-slate-200/80 bg-white/85 px-4 py-6 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/85 md:flex print:hidden">
           <div>
             <Link
               href="/"
@@ -258,7 +262,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       {/* Mobile bottom navigation */}
       <nav
         aria-label="Điều hướng di động"
-        className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200/90 bg-white/95 px-1.5 pt-1.5 pb-2 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/95 md:hidden"
+        className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200/90 bg-white/95 px-1.5 pt-1.5 pb-2 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/95 md:hidden print:hidden"
       >
         <ul className="grid grid-cols-6 gap-0.5">
           {NAV_ITEMS.map((item) => {

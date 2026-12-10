@@ -22,6 +22,15 @@ export const metadata: Metadata = {
   title: 'HLFlashTopik — Học Tiếng Hàn thông minh',
   description:
     'HLFlashTopik: Ứng dụng tự học tiếng Hàn từ bảng chữ cái Hangul đến TOPIK theo lộ trình, thẻ ghi nhớ lặp lại ngắt quãng, luyện tập AI và phiếu bài tập PDF.',
+  icons: {
+    icon: [
+      { url: '/logo.svg?v=2', type: 'image/svg+xml' },
+      { url: '/logo.png?v=2', type: 'image/png', sizes: '512x512' },
+      { url: '/favicon.ico?v=2', sizes: '32x32' },
+    ],
+    shortcut: '/favicon.ico?v=2',
+    apple: '/logo.png?v=2',
+  },
 };
 
 export default function RootLayout({

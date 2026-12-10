@@ -45,7 +45,7 @@ export function AiDeckGenerator({
     setLoading(true);
     setError(null);
     setWarning(null);
-    setStatusText('Đang sinh bộ từ mới bằng AI...');
+    setStatusText('Đang tạo bộ từ mới...');
 
     try {
       let exclude: string[] | undefined;
@@ -83,7 +83,7 @@ export function AiDeckGenerator({
       const deckId = crypto.randomUUID();
       const deck: Deck = {
         id: deckId,
-        name: `AI · TOPIK ${level}${trimmedTopic ? ` · ${trimmedTopic}` : ' · Ngẫu nhiên'} (${localDate()})`,
+        name: `TOPIK ${level}${trimmedTopic ? ` · ${trimmedTopic}` : ' · Ngẫu nhiên'} (${localDate()})`,
         source: 'upload',
         createdAt: Date.now(),
         words: generated.map((w, i) => ({
@@ -105,7 +105,7 @@ export function AiDeckGenerator({
             setStatusText(`Đang vẽ tranh ${done}/${total}...`);
           });
           if (imgRes.stoppedByQuota) {
-            warnings.push('Hết lượt AI vẽ tranh hôm nay, một số từ chưa có hình.');
+            warnings.push('Hết lượt tạo tranh hôm nay, một số từ chưa có hình.');
           }
         } catch (imgErr) {
           if (!(imgErr instanceof AiClientError && imgErr.code === 'cancelled')) {
@@ -114,7 +114,7 @@ export function AiDeckGenerator({
         }
         finalDeck = (await db.decks.get(deckId)) ?? deck;
 
-        setStatusText('Đang soạn bài đọc AI...');
+        setStatusText('Đang soạn bài đọc hiểu...');
         try {
           reading = await aiReading(
             finalDeck.words.slice(0, 20).map((w) => w.korean),
@@ -128,8 +128,8 @@ export function AiDeckGenerator({
           if (!(readErr instanceof AiClientError && readErr.code === 'cancelled')) {
             warnings.push(
               readErr instanceof AiClientError
-                ? `Chưa soạn được bài đọc AI (${readErr.message}).`
-                : 'Chưa soạn được bài đọc AI.',
+                ? `Chưa soạn được bài đọc hiểu (${readErr.message}).`
+                : 'Chưa soạn được bài đọc hiểu.',
             );
           }
         }
@@ -145,7 +145,7 @@ export function AiDeckGenerator({
           setError(err.message);
         }
       } else {
-        setError('AI đang lỗi, thử lại sau');
+        setError('Hệ thống đang bận, thử lại sau');
       }
     } finally {
       setLoading(false);
@@ -222,7 +222,7 @@ export function AiDeckGenerator({
           disabled={loading}
           value={topic}
           onChange={(e) => setTopic(e.target.value)}
-          placeholder="Để trống để AI chọn ngẫu nhiên (vd: Quán cà phê, Công việc...)"
+          placeholder="Để trống để chọn ngẫu nhiên (vd: Quán cà phê, Công việc...)"
           className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-indigo-500 disabled:opacity-60 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
         />
       </div>
@@ -280,10 +280,10 @@ export function AiDeckGenerator({
               aria-hidden="true"
               className="inline-block h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent"
             />
-            <span>{statusText || 'Đang sinh bộ từ mới bằng AI...'}</span>
+            <span>{statusText || 'Đang tạo bộ từ mới...'}</span>
           </>
         ) : (
-          <span>✨ AI sinh bộ từ mới</span>
+          <span>✨ Tự động sinh bộ từ mới</span>
         )}
       </button>
     </div>

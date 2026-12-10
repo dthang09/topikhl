@@ -345,7 +345,7 @@ function LearnContent() {
           setReadingError(err.message);
         }
       } else {
-        setReadingError('AI đang lỗi, thử lại sau');
+        setReadingError('Hệ thống đang bận, thử lại sau');
       }
     } finally {
       setReadingLoading(false);
@@ -629,7 +629,7 @@ function LearnContent() {
                   : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'
               }`}
             >
-              📖 Bài đọc AI
+              📖 Bài đọc hiểu
             </button>
           </div>
 
@@ -674,7 +674,7 @@ function LearnContent() {
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <h2 className="text-base font-bold text-slate-900 dark:text-white">
-                    📖 Bài đọc AI
+                    📖 Bài đọc hiểu
                   </h2>
                   <p className="text-xs text-slate-500 dark:text-slate-400">
                     Đoạn văn ngắn sử dụng từ vựng của bài học này kèm câu hỏi đọc hiểu.
@@ -721,7 +721,7 @@ function LearnContent() {
               ) : (
                 <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50/80 p-8 text-center dark:border-slate-700 dark:bg-slate-800/40">
                   <p className="text-sm font-medium text-slate-600 dark:text-slate-300">
-                    Chưa có bài đọc cho bài học này. Nhấn nút bên dưới để AI tạo
+                    Chưa có bài đọc cho bài học này. Nhấn nút bên dưới để tạo tự động
                     đoạn văn đọc hiểu từ danh sách từ vựng của bạn.
                   </p>
                   <button
@@ -741,7 +741,7 @@ function LearnContent() {
                         <span>Đang tạo bài đọc...</span>
                       </>
                     ) : (
-                      <span>✨ Tạo bài đọc AI</span>
+                      <span>✨ Tạo bài đọc hiểu</span>
                     )}
                   </button>
                 </div>

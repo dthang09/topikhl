@@ -114,7 +114,7 @@ describe('aiClient', () => {
       return (
         err instanceof AiClientError &&
         err.code === 'quota' &&
-        err.message === 'Hết lượt AI hôm nay, mai thử lại'
+        err.message === 'Hết lượt tạo tự động hôm nay, mai thử lại'
       );
     });
   });
@@ -131,14 +131,14 @@ describe('aiClient', () => {
       (err: unknown) =>
         err instanceof AiClientError &&
         err.code === 'upstream' &&
-        err.message === 'AI đang lỗi, thử lại sau',
+        err.message === 'Hệ thống đang bận, thử lại sau',
     );
 
     await expect(aiReading(['사과'], 1)).rejects.toSatisfy(
       (err: unknown) =>
         err instanceof AiClientError &&
         err.code === 'upstream' &&
-        err.message === 'AI đang lỗi, thử lại sau',
+        err.message === 'Hệ thống đang bận, thử lại sau',
     );
   });
 

@@ -34,7 +34,7 @@ const SOURCE_TABS: { kind: SourceKind; label: string }[] = [
   { kind: 'starred', label: 'Từ đánh dấu ⭐' },
   { kind: 'due', label: 'Đến hạn ôn' },
   { kind: 'mistakes', label: 'Hay sai (14 ngày)' },
-  { kind: 'ai', label: '✨ AI sinh từ mới' },
+  { kind: 'ai', label: '✨ Tự động sinh từ mới' },
 ];
 
 const DIRECTION_OPTIONS: { value: Direction | 'mixed'; label: string }[] = [
@@ -307,7 +307,7 @@ function PracticeContent() {
           setEnrichError(err.message);
         }
       } else {
-        setEnrichError('AI đang lỗi, thử lại sau');
+        setEnrichError('Hệ thống đang bận, thử lại sau');
       }
     } finally {
       setEnrichLoading(false);
@@ -369,7 +369,7 @@ function PracticeContent() {
             setStartError(err.message);
           }
         } else {
-          setStartError('AI đang lỗi, thử lại sau');
+          setStartError('Hệ thống đang bận, thử lại sau');
         }
         setStarting(false);
         return;
@@ -564,10 +564,10 @@ function PracticeContent() {
                         aria-hidden="true"
                         className="inline-block h-3 w-3 animate-spin rounded-full border-2 border-indigo-600 border-t-transparent dark:border-indigo-300"
                       />
-                      <span>AI đang bổ sung câu điền từ &amp; gợi ý tranh...</span>
+                      <span>Đang bổ sung câu điền từ &amp; gợi ý tranh...</span>
                     </>
                   ) : (
-                    <span>✨ AI bổ sung câu điền từ &amp; gợi ý tranh</span>
+                    <span>✨ Tự động bổ sung câu điền từ &amp; gợi ý tranh</span>
                   )}
                 </button>
                 {enrichError && (
@@ -731,7 +731,7 @@ function PracticeContent() {
               aria-hidden="true"
               className="inline-block h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent"
             />
-            <span>AI đang tạo bài đọc hiểu...</span>
+            <span>Đang tạo bài đọc hiểu...</span>
           </>
         ) : (
           <span>Bắt đầu luyện tập</span>

@@ -30,7 +30,7 @@ const LEVEL_META: LevelMeta[] = [
   {
     level: 1,
     badge: 'Cấp 1',
-    title: 'Cấp 1: Sơ cấp 1 (TOPIK I)',
+    title: 'Cấp 1: Sơ cấp 1 (TOPIK 1)',
     subtitle: 'Từ vựng và mẫu câu giao tiếp nền tảng hằng ngày',
     headerBg:
       'from-indigo-500 to-blue-500 dark:from-indigo-600 dark:to-blue-600',
@@ -40,8 +40,8 @@ const LEVEL_META: LevelMeta[] = [
   {
     level: 2,
     badge: 'Cấp 2',
-    title: 'Cấp 2: Sơ cấp 2 (TOPIK I)',
-    subtitle: 'Mở rộng vốn từ thực tế và tự tin chinh phục TOPIK I',
+    title: 'Cấp 2: Sơ cấp 2 (TOPIK 2)',
+    subtitle: 'Mở rộng vốn từ thực tế và tự tin chinh phục TOPIK 2',
     headerBg:
       'from-rose-500 to-orange-400 dark:from-rose-600 dark:to-orange-500',
     accentRing: 'ring-rose-200 dark:ring-rose-500/40',

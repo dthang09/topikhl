@@ -161,7 +161,7 @@ export default function ImportDeckPage() {
           Tải lên bộ từ mới
         </h1>
         <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-          Nhập từ vựng từ file CSV, Excel, quét ảnh / PDF bằng AI hoặc dán văn
+          Nhập từ vựng từ file CSV, Excel, quét ảnh / PDF hoặc dán văn
           bản. Các dòng lỗi sẽ được đánh dấu rõ để bạn kiểm tra trước khi lưu.
         </p>
       </div>
@@ -196,7 +196,7 @@ export default function ImportDeckPage() {
               : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'
           }`}
         >
-          📷 Quét ảnh / PDF (AI)
+          📷 Quét ảnh / PDF
         </button>
         <button
           type="button"
@@ -265,7 +265,7 @@ export default function ImportDeckPage() {
             <p className="text-sm font-semibold text-slate-700 dark:text-slate-200">
               Tải lên ảnh chụp trang sách, bảng từ vựng hoặc file{' '}
               <code className="font-mono text-xs">.pdf</code> (tối đa 10MB) để
-              AI tự động trích xuất từ vựng, nghĩa Việt, phiên âm &amp; câu ví dụ
+              tự động trích xuất từ vựng, nghĩa Việt, phiên âm &amp; câu ví dụ
             </p>
 
             <label
@@ -281,7 +281,7 @@ export default function ImportDeckPage() {
                     aria-hidden="true"
                     className="inline-block h-4 w-4 animate-spin rounded-full border-2 border-indigo-600 border-t-transparent dark:border-indigo-300"
                   />
-                  <span>✨ AI đang quét từ vựng từ file...</span>
+                  <span>✨ Đang quét từ vựng từ file...</span>
                 </span>
               ) : (
                 <span className="text-sm font-bold text-slate-800 dark:text-slate-100">
@@ -292,7 +292,7 @@ export default function ImportDeckPage() {
               )}
               <span className="mt-1 text-xs text-slate-500 dark:text-slate-400">
                 Hỗ trợ tối đa 40 từ mỗi lần quét. Các trường ví dụ, điền từ và
-                gợi ý tranh sẽ được AI điền sẵn.
+                gợi ý tranh sẽ được tự động điền sẵn.
               </span>
               <input
                 type="file"

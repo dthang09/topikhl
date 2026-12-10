@@ -23,8 +23,8 @@ export class AiClientError extends Error {
 const PASSWORD_KEY = 'password';
 
 const MSG_PASSWORD = 'Sai mật khẩu';
-const MSG_QUOTA = 'Hết lượt AI hôm nay, mai thử lại';
-const MSG_UPSTREAM = 'AI đang lỗi, thử lại sau';
+const MSG_QUOTA = 'Hết lượt tạo tự động hôm nay, mai thử lại';
+const MSG_UPSTREAM = 'Hệ thống đang bận, thử lại sau';
 const MSG_CANCELLED = 'Đã huỷ nhập mật khẩu';
 
 type PasswordPromptFn = (message?: string) => Promise<string | null>;

@@ -175,7 +175,7 @@ export default function DeckDetailPage() {
 
       setToast({
         kind: 'success',
-        text: `Đã bổ sung thông tin AI cho ${processed} từ vựng!`,
+        text: `Đã bổ sung thông tin tự động cho ${processed} từ vựng!`,
       });
     } catch (err) {
       if (err instanceof AiClientError) {
@@ -190,7 +190,7 @@ export default function DeckDetailPage() {
           setToast({ kind: 'error', text: err.message });
         }
       } else {
-        setToast({ kind: 'error', text: 'AI đang lỗi, thử lại sau' });
+        setToast({ kind: 'error', text: 'Hệ thống đang bận, thử lại sau' });
       }
     } finally {
       setEnriching(false);
@@ -209,7 +209,7 @@ export default function DeckDetailPage() {
       setToast({
         kind: 'info',
         text: missingEnglish
-          ? 'Chưa có từ tiếng Anh để tạo tranh. Hãy bấm "✨ AI bổ sung thông tin" trước.'
+          ? 'Chưa có từ tiếng Anh để tạo tranh. Hãy bấm "✨ Tự động bổ sung thông tin" trước.'
           : 'Tất cả từ trong bộ đã có tranh minh hoạ.',
       });
       return;
@@ -240,8 +240,8 @@ export default function DeckDetailPage() {
           kind: 'error',
           text:
             generated > 0
-              ? `Hết lượt AI hôm nay, mai thử lại (đã lưu ${generated} tranh).`
-              : 'Hết lượt AI hôm nay, mai thử lại',
+              ? `Hết lượt tạo tự động hôm nay, mai thử lại (đã lưu ${generated} tranh).`
+              : 'Hết lượt tạo tự động hôm nay, mai thử lại',
         });
       } else if (generated > 0) {
         setToast({
@@ -258,7 +258,7 @@ export default function DeckDetailPage() {
           setToast({ kind: 'error', text: err.message });
         }
       } else {
-        setToast({ kind: 'error', text: 'AI đang lỗi, thử lại sau' });
+        setToast({ kind: 'error', text: 'Hệ thống đang bận, thử lại sau' });
       }
     } finally {
       setGeneratingImages(false);
@@ -374,7 +374,7 @@ export default function DeckDetailPage() {
                 }}
                 className="inline-flex items-center justify-center rounded-2xl border border-violet-200 bg-violet-50 px-4 py-2.5 text-sm font-bold text-violet-700 transition hover:bg-violet-100 disabled:opacity-50 dark:border-violet-500/30 dark:bg-violet-500/15 dark:text-violet-300 dark:hover:bg-violet-500/25"
               >
-                {enriching ? 'Đang bổ sung...' : '✨ AI bổ sung thông tin'}
+                {enriching ? 'Đang bổ sung...' : '✨ Tự động bổ sung thông tin'}
               </button>
               <button
                 type="button"
@@ -403,7 +403,7 @@ export default function DeckDetailPage() {
           <div className="space-y-1.5 rounded-2xl border border-violet-200/80 bg-violet-50/70 p-4 dark:border-violet-500/30 dark:bg-violet-500/10">
             <div className="flex items-center justify-between text-xs font-bold text-violet-800 dark:text-violet-200">
               <span>
-                Đang bổ sung thông tin AI: {enrichProgress.done} /{' '}
+                Đang bổ sung thông tin tự động: {enrichProgress.done} /{' '}
                 {enrichProgress.total} từ...
               </span>
               <span>

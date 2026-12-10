@@ -106,7 +106,7 @@ export function unavailableReason(
     case 'trace':
       return words.length === 0 ? 'Chưa có từ vựng nào' : null;
     case 'reading':
-      return 'Dạng đọc hiểu chỉ tạo từ AI';
+      return 'Dạng đọc hiểu được tạo tự động khi bắt đầu';
   }
 }
 

@@ -98,7 +98,7 @@ export function WordImage({
           setErrorMsg(err.message);
         }
       } else {
-        setErrorMsg('AI đang lỗi, thử lại sau');
+        setErrorMsg('Hệ thống đang bận, thử lại sau');
       }
     } finally {
       setGenerating(false);

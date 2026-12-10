@@ -259,7 +259,7 @@ function WorksheetBuilderContent() {
     setGenerating(true);
     setGenError(null);
     setGenWarning(null);
-    setStatusText('Đang sinh bộ từ mới bằng AI...');
+    setStatusText('Đang tạo bộ từ mới...');
 
     try {
       let exclude: string[] | undefined;
@@ -297,7 +297,7 @@ function WorksheetBuilderContent() {
       const deckId = crypto.randomUUID();
       const deck: Deck = {
         id: deckId,
-        name: `AI · TOPIK ${aiLevel}${trimmedTopic ? ` · ${trimmedTopic}` : ' · Ngẫu nhiên'} (${localDate()})`,
+        name: `TOPIK ${aiLevel}${trimmedTopic ? ` · ${trimmedTopic}` : ' · Ngẫu nhiên'} (${localDate()})`,
         source: 'upload',
         createdAt: Date.now(),
         words: generated.map((w, i) => ({
@@ -325,7 +325,7 @@ function WorksheetBuilderContent() {
           );
           if (imgRes.stoppedByQuota) {
             warnings.push(
-              'Hết lượt AI vẽ tranh hôm nay, một số câu tranh có thể bị thiếu.',
+              'Hết lượt tạo tranh hôm nay, một số câu tranh có thể bị thiếu.',
             );
           }
         } catch (imgErr) {
@@ -339,7 +339,7 @@ function WorksheetBuilderContent() {
       }
 
       if (hasReadingChecked) {
-        setStatusText('Đang soạn bài đọc AI...');
+        setStatusText('Đang soạn bài đọc hiểu...');
         try {
           reading = await aiReading(
             finalDeck.words.slice(0, 20).map((w) => w.korean),
@@ -355,8 +355,8 @@ function WorksheetBuilderContent() {
           ) {
             warnings.push(
               readErr instanceof AiClientError
-                ? `Chưa soạn được bài đọc AI (${readErr.message}).`
-                : 'Chưa soạn được bài đọc AI.',
+                ? `Chưa soạn được bài đọc hiểu (${readErr.message}).`
+                : 'Chưa soạn được bài đọc hiểu.',
             );
           }
         }
@@ -381,7 +381,7 @@ function WorksheetBuilderContent() {
           setGenError(err.message);
         }
       } else {
-        setGenError('AI đang lỗi, thử lại sau');
+        setGenError('Hệ thống đang bận, thử lại sau');
       }
     } finally {
       setGenerating(false);
@@ -450,7 +450,7 @@ function WorksheetBuilderContent() {
               }
               if (imgRes.stoppedByQuota) {
                 warnings.push(
-                  'Hết lượt AI vẽ tranh hôm nay, một số câu tranh có thể bị thiếu.',
+                  'Hết lượt tạo tranh hôm nay, một số câu tranh có thể bị thiếu.',
                 );
               }
             } catch (imgErr) {
@@ -486,7 +486,7 @@ function WorksheetBuilderContent() {
         }
 
         if (!reading) {
-          setStatusText('Đang soạn bài đọc AI...');
+          setStatusText('Đang soạn bài đọc hiểu...');
           try {
             const unit = getUnit(workingDeck.id);
             const rawLevel = unit?.level ?? 1;
@@ -521,8 +521,8 @@ function WorksheetBuilderContent() {
             ) {
               warnings.push(
                 readErr instanceof AiClientError
-                  ? `Chưa soạn được bài đọc AI (${readErr.message}).`
-                  : 'Chưa soạn được bài đọc AI.',
+                  ? `Chưa soạn được bài đọc hiểu (${readErr.message}).`
+                  : 'Chưa soạn được bài đọc hiểu.',
               );
             }
           }
@@ -544,7 +544,7 @@ function WorksheetBuilderContent() {
           setGenError(err.message);
         }
       } else {
-        setGenError('AI đang lỗi, thử lại sau');
+        setGenError('Hệ thống đang bận, thử lại sau');
       }
     } finally {
       setGenerating(false);
@@ -564,7 +564,7 @@ function WorksheetBuilderContent() {
             Tạo phiếu bài tập A4
           </h1>
           <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-            Chọn &amp; khoá cấu trúc đề trước, sau đó AI sinh từ và tự động vẽ
+            Chọn &amp; khoá cấu trúc đề trước, sau đó hệ thống tự tạo từ và tự động vẽ
             tranh / bài đọc đúng theo cấu trúc.
           </p>
         </div>
@@ -747,7 +747,7 @@ function WorksheetBuilderContent() {
                         : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
                     }`}
                   >
-                    ✨ AI sinh bộ từ mới (chưa học)
+                    ✨ Tự động sinh bộ từ mới (chưa học)
                   </button>
                   <button
                     type="button"
@@ -834,7 +834,7 @@ function WorksheetBuilderContent() {
                         disabled={generating}
                         value={aiTopic}
                         onChange={(e) => setAiTopic(e.target.value)}
-                        placeholder="Để trống để AI chọn ngẫu nhiên (vd: Quán cà phê, Du lịch...)"
+                        placeholder="Để trống để chọn ngẫu nhiên (vd: Quán cà phê, Du lịch...)"
                         className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-indigo-500 disabled:opacity-60 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                       />
                     </div>
@@ -882,7 +882,7 @@ function WorksheetBuilderContent() {
                           <span>{statusText || 'Đang sinh đề...'}</span>
                         </>
                       ) : (
-                        <span>✨ AI sinh đề theo cấu trúc đã khoá</span>
+                        <span>✨ Tạo đề tự động theo cấu trúc đã khoá</span>
                       )}
                     </button>
                   </div>

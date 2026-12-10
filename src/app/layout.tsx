@@ -21,7 +21,7 @@ const notoSansKR = Noto_Sans_KR({
 export const metadata: Metadata = {
   title: 'HLFlashTopik — Học Tiếng Hàn thông minh',
   description:
-    'HLFlashTopik: Ứng dụng tự học tiếng Hàn từ bảng chữ cái Hangul đến TOPIK theo lộ trình, thẻ ghi nhớ lặp lại ngắt quãng, luyện tập AI và phiếu bài tập PDF.',
+    'HLFlashTopik: Ứng dụng tự học tiếng Hàn từ bảng chữ cái Hangul đến TOPIK theo lộ trình, thẻ ghi nhớ lặp lại ngắt quãng, luyện tập thông minh và phiếu bài tập PDF.',
   icons: {
     icon: [
       { url: '/logo.svg?v=2', type: 'image/svg+xml' },

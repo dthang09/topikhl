@@ -93,10 +93,10 @@ export function PasswordDialog() {
           id="ai-password-dialog-title"
           className="text-lg font-bold text-slate-900 dark:text-white"
         >
-          Nhập mật khẩu AI dùng chung
+          Nhập mật khẩu dùng chung
         </h2>
         <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-300">
-          Tính năng AI cần mật khẩu dùng chung để bảo vệ lượt gọi hằng ngày. Mật
+          Tính năng tạo tự động cần mật khẩu dùng chung để bảo vệ lượt sử dụng hằng ngày. Mật
           khẩu sẽ được lưu trên trình duyệt này.
         </p>
 
@@ -106,7 +106,7 @@ export function PasswordDialog() {
               htmlFor="ai-shared-password"
               className="sr-only"
             >
-              Mật khẩu AI
+              Mật khẩu dùng chung
             </label>
             <input
               ref={inputRef}

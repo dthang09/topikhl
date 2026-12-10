@@ -163,7 +163,7 @@ export default function SettingsPage() {
   const handleForgetPassword = async () => {
     await clearSavedPassword();
     setHasPassword(false);
-    setPasswordNotice('Đã xoá mật khẩu AI khỏi máy này.');
+    setPasswordNotice('Đã xoá mật khẩu dùng chung khỏi máy này.');
   };
 
   const handleExportBackup = async () => {
@@ -536,15 +536,15 @@ export default function SettingsPage() {
         </div>
       </section>
 
-      {/* 3. Mật khẩu AI */}
+      {/* 3. Mật khẩu dùng chung */}
       <section className="space-y-4 rounded-3xl border border-slate-200/80 bg-white p-5 shadow-sm sm:p-6 dark:border-slate-800 dark:bg-slate-900">
         <div>
           <h2 className="text-lg font-bold text-slate-900 dark:text-white">
-            Mật khẩu AI
+            Mật khẩu dùng chung
           </h2>
           <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
             Dùng cho các tính năng tạo ví dụ, tạo tranh minh hoạ và bài đọc hiểu
-            AI. Mật khẩu chỉ lưu cục bộ trên máy này và không bao giờ nằm trong
+            tự động. Mật khẩu chỉ lưu cục bộ trên máy này và không bao giờ nằm trong
             file sao lưu.
           </p>
         </div>
@@ -558,7 +558,7 @@ export default function SettingsPage() {
             />
             <span className="text-sm font-medium text-slate-800 dark:text-slate-200">
               {hasPassword
-                ? 'Đã lưu mật khẩu AI trên máy này'
+                ? 'Đã lưu mật khẩu dùng chung trên máy này'
                 : 'Chưa nhập mật khẩu'}
             </span>
           </div>
@@ -654,7 +654,7 @@ export default function SettingsPage() {
                 {pendingRestoreFile.name}
               </span>
               . Toàn bộ bộ từ tải lên, tiến độ học và cài đặt hiện tại trên máy
-              này sẽ bị ghi đè. (Mật khẩu AI đã lưu sẽ được giữ nguyên.)
+              này sẽ bị ghi đè. (Mật khẩu dùng chung đã lưu sẽ được giữ nguyên.)
             </p>
             <div className="flex justify-end gap-2 pt-2">
               <button

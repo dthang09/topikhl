@@ -7,7 +7,8 @@
     "build": "next build --turbopack",
     "start": "next start",
     "lint": "eslint",
-    "test": "vitest run"
+    "test": "vitest run",
+    "seed:images": "tsx scripts/seed-images.ts"
   },
   "dependencies": {
     "@google/genai": "^3.9.0",
@@ -28,7 +29,9 @@
     "eslint": "^9",
     "eslint-config-next": "15.5.29",
     "fake-indexeddb": "^6.2.9",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4",
+    "tsx": "^4.23.15",
     "typescript": "^5",
     "vitest": "^5.1.2"
   }

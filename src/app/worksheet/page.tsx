@@ -163,15 +163,14 @@ function WorksheetBuilderContent() {
     ],
   );
 
-  const builtSections = useMemo(
-    () =>
-      buildWorksheet(
-        currentDeck?.words ?? [],
-        config,
-        hasReadingChecked ? (cachedReading ?? undefined) : undefined,
-      ),
-    [currentDeck, config, hasReadingChecked, cachedReading],
-  );
+  const builtSections = useMemo(() => {
+    if (selectedWords.length === 0) return [];
+    return buildWorksheet(
+      currentDeck?.words ?? [],
+      config,
+      hasReadingChecked ? (cachedReading ?? undefined) : undefined,
+    );
+  }, [selectedWords.length, currentDeck, config, hasReadingChecked, cachedReading]);
 
   const printHref = useMemo(
     () => `/worksheet/print?c=${encodeConfig(config)}`,

@@ -113,7 +113,15 @@ function WorksheetPrintContent() {
 
   // Wait for all images to finish loading & decoding, then invoke window.print() once.
   useEffect(() => {
-    if (loading || !config || !deck || printedRef.current) return;
+    if (
+      loading ||
+      !config ||
+      !deck ||
+      builtSections.length === 0 ||
+      printedRef.current
+    ) {
+      return;
+    }
     const container = sheetRef.current;
     if (!container) return;
 

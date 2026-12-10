@@ -136,7 +136,7 @@ export function WorksheetSection({
       )}
 
       {section.type === 'mcq' && (
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 print:grid-cols-2">
           {section.items.map((item, idx) => {
             if (item.type !== 'mcq') return null;
             const promptIsKorean = item.direction === 'ko-vi';
@@ -202,7 +202,7 @@ export function WorksheetSection({
       )}
 
       {section.type === 'scramble' && (
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 print:grid-cols-2">
           {section.items.map((item, idx) => {
             if (item.type !== 'scramble') return null;
             return (
@@ -260,7 +260,7 @@ export function WorksheetSection({
                         {q.q}
                       </p>
                       {q.options && q.options.length > 0 ? (
-                        <div className="grid grid-cols-1 gap-1.5 pl-4 text-[13px] text-slate-800 sm:grid-cols-2">
+                        <div className="grid grid-cols-1 gap-1.5 pl-4 text-[13px] text-slate-800 sm:grid-cols-2 print:grid-cols-2">
                           {q.options.map((opt, optIdx) => (
                             <div
                               key={`${opt}-${optIdx}`}

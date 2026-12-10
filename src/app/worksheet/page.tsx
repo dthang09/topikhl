@@ -58,6 +58,38 @@ function defaultSectionsFor(words: Word[]): Section[] {
   return next;
 }
 
+function allPrintableSectionsForAiDeck(
+  words: Word[],
+  hasReading: boolean,
+): Section[] {
+  const avail = availableTypes(words);
+  const n = words.length;
+  const imgCount = words.filter((w) => Boolean(w.image)).length;
+  const next: Section[] = [];
+  if (avail.includes('picture-write')) {
+    next.push({ type: 'picture-write', count: Math.min(6, imgCount) });
+  }
+  if (avail.includes('match')) {
+    next.push({ type: 'match', count: 1 });
+  }
+  if (avail.includes('mcq')) {
+    next.push({ type: 'mcq', count: Math.min(6, n) });
+  }
+  if (avail.includes('cloze')) {
+    next.push({ type: 'cloze', count: Math.min(5, n) });
+  }
+  if (avail.includes('scramble')) {
+    next.push({ type: 'scramble', count: Math.min(4, n) });
+  }
+  if (hasReading) {
+    next.push({ type: 'reading', count: 1 });
+  }
+  if (avail.includes('trace')) {
+    next.push({ type: 'trace', count: Math.min(4, n) });
+  }
+  return next;
+}
+
 function isReadingResult(val: unknown): val is ReadingResult {
   if (!val || typeof val !== 'object') return false;
   const obj = val as Record<string, unknown>;
@@ -394,12 +426,20 @@ function WorksheetBuilderContent() {
               <div className="mt-3">
                 <AiDeckGenerator
                   compact
-                  onDeckCreated={(deck) => {
+                  onDeckCreated={(deck, reading) => {
                     setAllDecks((prev) => [...prev, deck]);
                     setSelectedDeckId(deck.id);
                     setCustomWordIds(null);
                     setTitle(`Phiếu bài tập Tiếng Hàn – ${deck.name}`);
-                    setSections(defaultSectionsFor(deck.words));
+                    if (reading) {
+                      setCachedReading(reading);
+                    }
+                    setSections(
+                      allPrintableSectionsForAiDeck(
+                        deck.words,
+                        Boolean(reading),
+                      ),
+                    );
                     setSourceTab('deck');
                   }}
                 />

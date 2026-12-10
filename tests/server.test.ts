@@ -39,6 +39,7 @@ import { POST as imagePost } from '@/app/api/ai/image/route';
 import { POST as enrichPost } from '@/app/api/ai/enrich/route';
 import { POST as readingPost } from '@/app/api/ai/reading/route';
 import { POST as vocabPost } from '@/app/api/ai/vocab/route';
+import { POST as scanPost } from '@/app/api/ai/scan/route';
 
 function makeReq(body: unknown, password?: string): Request {
   const headers: Record<string, string> = { 'content-type': 'application/json' };
@@ -464,6 +465,81 @@ describe('server AI APIs', () => {
       expect(res.status).toBe(502);
       expect(await res.json()).toEqual({ error: 'upstream' });
       expect(mockGenerateContent).toHaveBeenCalledTimes(2);
+    });
+  });
+
+  describe('POST /api/ai/scan', () => {
+    it('returns 401 when password is wrong or missing', async () => {
+      const resMissing = await scanPost(
+        makeReq({ data: 'aGVsbG8=', mimeType: 'image/png' }),
+      );
+      expect(resMissing.status).toBe(401);
+      expect(await resMissing.json()).toEqual({ error: 'password' });
+
+      const resWrong = await scanPost(
+        makeReq({ data: 'aGVsbG8=', mimeType: 'image/png' }, 'wrong'),
+      );
+      expect(resWrong.status).toBe(401);
+      expect(await resWrong.json()).toEqual({ error: 'password' });
+    });
+
+    it('returns 400 when mimeType is unsupported or payload exceeds 10MB', async () => {
+      const resBadMime = await scanPost(
+        makeReq({ data: 'aGVsbG8=', mimeType: 'text/plain' }, 'secret-password'),
+      );
+      expect(resBadMime.status).toBe(400);
+      expect(await resBadMime.json()).toEqual({ error: 'bad_request' });
+
+      const resEmpty = await scanPost(
+        makeReq({ data: '   ', mimeType: 'image/png' }, 'secret-password'),
+      );
+      expect(resEmpty.status).toBe(400);
+      expect(await resEmpty.json()).toEqual({ error: 'bad_request' });
+
+      const oversized = 'A'.repeat(14_000_004);
+      const resTooLarge = await scanPost(
+        makeReq(
+          { data: oversized, mimeType: 'application/pdf' },
+          'secret-password',
+        ),
+      );
+      expect(resTooLarge.status).toBe(400);
+      expect(await resTooLarge.json()).toEqual({ error: 'bad_request' });
+    });
+
+    it('returns 200 with extracted GeneratedWord[] for valid image/PDF base64', async () => {
+      const valid = [
+        {
+          korean: '도서관',
+          meaning: 'thư viện',
+          romanization: 'doseogwan',
+          english: 'public library building',
+          example: '도서관에서 공부해요.',
+          exampleVi: 'Tôi học ở thư viện.',
+          cloze: '___에서 공부해요.',
+        },
+      ];
+      mockGenerateContent.mockResolvedValueOnce({ text: JSON.stringify(valid) });
+
+      const base64 = Buffer.from('fake-pdf-content').toString('base64');
+      const res = await scanPost(
+        makeReq(
+          { data: base64, mimeType: 'application/pdf' },
+          'secret-password',
+        ),
+      );
+      expect(res.status).toBe(200);
+      expect(await res.json()).toEqual({ words: valid });
+      expect(mockGenerateContent).toHaveBeenCalledTimes(1);
+      const callArg = mockGenerateContent.mock.calls[0][0] as {
+        model: string;
+        contents: unknown[];
+      };
+      expect(callArg.model).toBe('gemini-2.5-flash');
+      expect(Array.isArray(callArg.contents)).toBe(true);
+      expect(callArg.contents[0]).toEqual({
+        inlineData: { data: base64, mimeType: 'application/pdf' },
+      });
     });
   });
 });

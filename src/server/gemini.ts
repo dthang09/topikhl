@@ -9,12 +9,23 @@ export type EnrichedWord = Pick<
 
 export type GeneratedWord = Omit<Word, 'id' | 'image'>;
 
+type GeminiContents =
+  | string
+  | Array<string | { inlineData: { data: string; mimeType: string } }>;
+
+export const ALLOWED_SCAN_MIMES = [
+  'image/png',
+  'image/jpeg',
+  'image/webp',
+  'application/pdf',
+] as const;
+
 function isNonEmptyString(v: unknown): v is string {
   return typeof v === 'string' && v.trim().length > 0;
 }
 
 async function callGeminiJson<T>(
-  prompt: string,
+  contents: GeminiContents,
   validate: (data: unknown) => T | null,
 ): Promise<T> {
   const apiKey = process.env.GEMINI_API_KEY;
@@ -29,7 +40,7 @@ async function callGeminiJson<T>(
     try {
       const res = await ai.models.generateContent({
         model: 'gemini-2.5-flash',
-        contents: prompt,
+        contents,
         config: { responseMimeType: 'application/json' },
       });
       text = res.text;
@@ -234,4 +245,31 @@ Return ONLY a JSON object with exact keys:
   - "answer": 0-based integer index (0..3) of the correct option`;
 
   return callGeminiJson(prompt, validateReadingResult);
+}
+
+export async function scanVocabFromMedia(
+  base64: string,
+  mimeType: string,
+): Promise<GeneratedWord[]> {
+  if (
+    !(ALLOWED_SCAN_MIMES as readonly string[]).includes(mimeType) ||
+    !isNonEmptyString(base64)
+  ) {
+    throw new AiError(400, 'bad_request');
+  }
+
+  const prompt = `Extract all Korean vocabulary words visible in this image or PDF (up to 40 distinct words).
+Return ONLY a JSON array of objects, each with exact non-empty string keys:
+- "korean": the Korean word
+- "meaning": natural Vietnamese meaning (translate into Vietnamese if the source only has Korean or English)
+- "romanization": Revised Romanization of Korean
+- "english": a short concrete English phrase suitable for a flat illustration (max 5 words)
+- "example": a natural simple Korean sentence using the word
+- "exampleVi": Vietnamese translation of the example sentence
+- "cloze": the exact same example sentence with "___" replacing the target Korean word`;
+
+  return callGeminiJson(
+    [{ inlineData: { data: base64.trim(), mimeType } }, prompt],
+    validateGeneratedWords,
+  );
 }

@@ -78,6 +78,33 @@ function defaultSectionsFor(words: Word[], hasVoice: boolean): Section[] {
   }));
 }
 
+function allSectionsForAiDeck(
+  words: Word[],
+  hasVoice: boolean,
+  hasReading: boolean,
+): Section[] {
+  const avail = availableTypes(words).filter(
+    (t) => t !== 'trace' && (hasVoice || t !== 'listen-write'),
+  );
+  const imgCount = words.filter((w) => Boolean(w.image)).length;
+  const sections: Section[] = avail.map((type) => {
+    switch (type) {
+      case 'match':
+        return { type, count: 1 };
+      case 'picture-write':
+        return { type, count: Math.min(4, imgCount) };
+      case 'listen-write':
+        return { type, count: 3 };
+      default:
+        return { type, count: 4 };
+    }
+  });
+  if (hasReading) {
+    sections.push({ type: 'reading', count: 1 });
+  }
+  return sections;
+}
+
 function PracticeContent() {
   const searchParams = useSearchParams();
   const { settings } = useSettings();
@@ -480,12 +507,14 @@ function PracticeContent() {
 
         {sourceKind === 'ai' && (
           <AiDeckGenerator
-            onDeckCreated={(deck) => {
+            onDeckCreated={(deck, reading) => {
               setAllDecks((prev) => [...prev, deck]);
               setSelectedDeckId(deck.id);
               setCustomWordIds(null);
               setSourceKind('deck');
-              setSections(defaultSectionsFor(deck.words, hasVoice));
+              setSections(
+                allSectionsForAiDeck(deck.words, hasVoice, Boolean(reading)),
+              );
             }}
           />
         )}

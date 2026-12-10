@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { type ChangeEvent, useMemo, useState } from 'react';
+import { AiClientError, aiScanVocab } from '@/lib/aiClient';
 import { db } from '@/lib/db';
 import {
   type ImportRow,
@@ -12,7 +13,7 @@ import {
 } from '@/lib/importVocab';
 import type { Deck, Word } from '@/lib/types';
 
-type Tab = 'file' | 'paste';
+type Tab = 'file' | 'scan' | 'paste';
 
 function stripExtension(filename: string): string {
   return filename.replace(/\.[^.]+$/, '').trim();
@@ -28,12 +29,18 @@ export default function ImportDeckPage() {
   const [fileError, setFileError] = useState<string | null>(null);
   const [readingFile, setReadingFile] = useState(false);
 
+  const [scanFileName, setScanFileName] = useState('');
+  const [scanRows, setScanRows] = useState<ImportRow[]>([]);
+  const [scanError, setScanError] = useState<string | null>(null);
+  const [scanning, setScanning] = useState(false);
+
   const [pastedText, setPastedText] = useState('');
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
 
   const pastedRows = useMemo(() => parsePasted(pastedText), [pastedText]);
-  const previewRows = tab === 'file' ? fileRows : pastedRows;
+  const previewRows =
+    tab === 'file' ? fileRows : tab === 'scan' ? scanRows : pastedRows;
 
   const validWords = useMemo(
     () =>
@@ -69,6 +76,44 @@ export default function ImportDeckPage() {
     } finally {
       input.value = '';
       setReadingFile(false);
+    }
+  };
+
+  const handleScanFileChange = async (e: ChangeEvent<HTMLInputElement>) => {
+    const input = e.target;
+    const file = input.files?.[0];
+    if (!file) return;
+
+    setScanError(null);
+    setSaveError(null);
+    setScanFileName(file.name);
+
+    if (file.size > 10 * 1024 * 1024) {
+      setScanRows([]);
+      setScanError('File quá lớn (tối đa 10MB). Vui lòng chọn ảnh hoặc PDF nhỏ hơn.');
+      input.value = '';
+      return;
+    }
+
+    setScanning(true);
+    try {
+      const words = await aiScanVocab(file);
+      setScanRows(words.map((word, i) => ({ line: i + 1, word })));
+      if (!deckName.trim()) {
+        setDeckName(stripExtension(file.name));
+      }
+    } catch (err) {
+      setScanRows([]);
+      if (err instanceof AiClientError) {
+        if (err.code !== 'cancelled') {
+          setScanError(err.message);
+        }
+      } else {
+        setScanError('Không thể quét từ vựng từ file này. Vui lòng thử lại.');
+      }
+    } finally {
+      input.value = '';
+      setScanning(false);
     }
   };
 
@@ -116,8 +161,8 @@ export default function ImportDeckPage() {
           Tải lên bộ từ mới
         </h1>
         <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-          Nhập từ vựng từ file CSV / Excel hoặc dán trực tiếp. Các dòng lỗi sẽ
-          được đánh dấu rõ để bạn kiểm tra trước khi lưu.
+          Nhập từ vựng từ file CSV, Excel, quét ảnh / PDF bằng AI hoặc dán văn
+          bản. Các dòng lỗi sẽ được đánh dấu rõ để bạn kiểm tra trước khi lưu.
         </p>
       </div>
 
@@ -125,7 +170,7 @@ export default function ImportDeckPage() {
       <div
         role="tablist"
         aria-label="Cách nhập từ vựng"
-        className="grid grid-cols-2 gap-2 rounded-2xl border border-slate-200/90 bg-white p-1.5 shadow-xs dark:border-slate-800 dark:bg-slate-900"
+        className="grid grid-cols-1 gap-2 rounded-2xl border border-slate-200/90 bg-white p-1.5 shadow-xs dark:border-slate-800 dark:bg-slate-900 sm:grid-cols-3"
       >
         <button
           type="button"
@@ -139,6 +184,19 @@ export default function ImportDeckPage() {
           }`}
         >
           Tải file CSV / Excel
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={tab === 'scan'}
+          onClick={() => setTab('scan')}
+          className={`rounded-xl px-4 py-2.5 text-sm font-bold transition ${
+            tab === 'scan'
+              ? 'bg-indigo-600 text-white shadow-sm dark:bg-indigo-500'
+              : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'
+          }`}
+        >
+          📷 Quét ảnh / PDF (AI)
         </button>
         <button
           type="button"
@@ -199,6 +257,60 @@ export default function ImportDeckPage() {
             {fileError && (
               <div className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-700 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-300">
                 {fileError}
+              </div>
+            )}
+          </div>
+        ) : tab === 'scan' ? (
+          <div className="space-y-4">
+            <p className="text-sm font-semibold text-slate-700 dark:text-slate-200">
+              Tải lên ảnh chụp trang sách, bảng từ vựng hoặc file{' '}
+              <code className="font-mono text-xs">.pdf</code> (tối đa 10MB) để
+              AI tự động trích xuất từ vựng, nghĩa Việt, phiên âm &amp; câu ví dụ
+            </p>
+
+            <label
+              className={`flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50/70 px-6 py-8 text-center transition dark:border-slate-700 dark:bg-slate-800/40 ${
+                scanning
+                  ? 'cursor-wait opacity-75'
+                  : 'cursor-pointer hover:border-indigo-400 hover:bg-indigo-50/40 dark:hover:border-indigo-500/60'
+              }`}
+            >
+              {scanning ? (
+                <span className="inline-flex items-center gap-2 text-sm font-bold text-indigo-700 dark:text-indigo-300">
+                  <span
+                    aria-hidden="true"
+                    className="inline-block h-4 w-4 animate-spin rounded-full border-2 border-indigo-600 border-t-transparent dark:border-indigo-300"
+                  />
+                  <span>✨ AI đang quét từ vựng từ file...</span>
+                </span>
+              ) : (
+                <span className="text-sm font-bold text-slate-800 dark:text-slate-100">
+                  {scanFileName
+                    ? `Đã chọn: ${scanFileName}`
+                    : 'Nhấn để chọn ảnh (PNG, JPG, WEBP) hoặc PDF'}
+                </span>
+              )}
+              <span className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                Hỗ trợ tối đa 40 từ mỗi lần quét. Các trường ví dụ, điền từ và
+                gợi ý tranh sẽ được AI điền sẵn.
+              </span>
+              <input
+                type="file"
+                accept="application/pdf,image/png,image/jpeg,image/webp"
+                disabled={scanning}
+                onChange={(e) => {
+                  void handleScanFileChange(e);
+                }}
+                className="sr-only"
+              />
+            </label>
+
+            {scanError && (
+              <div
+                role="alert"
+                className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-700 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-300"
+              >
+                {scanError}
               </div>
             )}
           </div>

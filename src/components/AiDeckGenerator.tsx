@@ -2,10 +2,15 @@
 
 import { useState } from 'react';
 import { BUILTIN_DECKS } from '@/data/roadmap';
-import { AiClientError, aiGenerateVocab } from '@/lib/aiClient';
+import {
+  AiClientError,
+  aiGenerateVocab,
+  aiReading,
+  generateDeckImages,
+} from '@/lib/aiClient';
 import { db } from '@/lib/db';
 import { localDate } from '@/lib/srs';
-import type { Deck } from '@/lib/types';
+import type { Deck, ReadingResult } from '@/lib/types';
 
 const LEVEL_OPTIONS: { value: 1 | 2 | 3 | 4; label: string }[] = [
   { value: 1, label: 'TOPIK 1 (Sơ cấp 1)' },
@@ -20,20 +25,25 @@ export function AiDeckGenerator({
   onDeckCreated,
   compact = false,
 }: {
-  onDeckCreated: (deck: Deck) => void;
+  onDeckCreated: (deck: Deck, reading?: ReadingResult | null) => void;
   compact?: boolean;
 }) {
   const [level, setLevel] = useState<1 | 2 | 3 | 4>(1);
   const [count, setCount] = useState<number>(12);
   const [topic, setTopic] = useState('');
   const [avoidLearned, setAvoidLearned] = useState(true);
+  const [includeMedia, setIncludeMedia] = useState(true);
   const [loading, setLoading] = useState(false);
+  const [statusText, setStatusText] = useState('');
   const [error, setError] = useState<string | null>(null);
+  const [warning, setWarning] = useState<string | null>(null);
 
   const handleGenerate = async () => {
     if (loading) return;
     setLoading(true);
     setError(null);
+    setWarning(null);
+    setStatusText('Đang sinh bộ từ mới bằng AI...');
 
     try {
       let exclude: string[] | undefined;
@@ -81,7 +91,52 @@ export function AiDeckGenerator({
       };
 
       await db.decks.put(deck);
-      onDeckCreated(deck);
+
+      let finalDeck: Deck = deck;
+      let reading: ReadingResult | null = null;
+      const warnings: string[] = [];
+
+      if (includeMedia) {
+        setStatusText(`Đang vẽ tranh 0/${deck.words.length}...`);
+        try {
+          const imgRes = await generateDeckImages(deckId, (done, total) => {
+            setStatusText(`Đang vẽ tranh ${done}/${total}...`);
+          });
+          if (imgRes.stoppedByQuota) {
+            warnings.push('Hết lượt AI vẽ tranh hôm nay, một số từ chưa có hình.');
+          }
+        } catch (imgErr) {
+          if (!(imgErr instanceof AiClientError && imgErr.code === 'cancelled')) {
+            warnings.push('Không tạo được đầy đủ tranh minh hoạ.');
+          }
+        }
+        finalDeck = (await db.decks.get(deckId)) ?? deck;
+
+        setStatusText('Đang soạn bài đọc AI...');
+        try {
+          reading = await aiReading(
+            finalDeck.words.slice(0, 20).map((w) => w.korean),
+            level,
+          );
+          await Promise.all([
+            db.kv.put({ key: `reading:${deckId}`, value: reading }),
+            db.kv.put({ key: `ws-reading:${deckId}`, value: reading }),
+          ]);
+        } catch (readErr) {
+          if (!(readErr instanceof AiClientError && readErr.code === 'cancelled')) {
+            warnings.push(
+              readErr instanceof AiClientError
+                ? `Chưa soạn được bài đọc AI (${readErr.message}).`
+                : 'Chưa soạn được bài đọc AI.',
+            );
+          }
+        }
+      }
+
+      if (warnings.length > 0) {
+        setWarning(warnings.join(' '));
+      }
+      onDeckCreated(finalDeck, reading);
     } catch (err) {
       if (err instanceof AiClientError) {
         if (err.code !== 'cancelled') {
@@ -92,6 +147,7 @@ export function AiDeckGenerator({
       }
     } finally {
       setLoading(false);
+      setStatusText('');
     }
   };
 
@@ -169,16 +225,35 @@ export function AiDeckGenerator({
         />
       </div>
 
-      <label className="flex cursor-pointer items-center gap-2.5 text-xs font-semibold text-slate-700 dark:text-slate-300">
-        <input
-          type="checkbox"
-          checked={avoidLearned}
-          disabled={loading}
-          onChange={(e) => setAvoidLearned(e.target.checked)}
-          className="h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
-        />
-        <span>Tránh các từ đã học</span>
-      </label>
+      <div className="space-y-2">
+        <label className="flex cursor-pointer items-center gap-2.5 text-xs font-semibold text-slate-700 dark:text-slate-300">
+          <input
+            type="checkbox"
+            checked={avoidLearned}
+            disabled={loading}
+            onChange={(e) => setAvoidLearned(e.target.checked)}
+            className="h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+          />
+          <span>Tránh các từ đã học</span>
+        </label>
+
+        <label className="flex cursor-pointer items-center gap-2.5 text-xs font-semibold text-slate-700 dark:text-slate-300">
+          <input
+            type="checkbox"
+            checked={includeMedia}
+            disabled={loading}
+            onChange={(e) => setIncludeMedia(e.target.checked)}
+            className="h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+          />
+          <span>Tự động tạo tranh màu &amp; bài đọc để đủ mọi dạng bài</span>
+        </label>
+      </div>
+
+      {warning && (
+        <p className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-medium text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/15 dark:text-amber-200">
+          {warning}
+        </p>
+      )}
 
       {error && (
         <p
@@ -203,7 +278,7 @@ export function AiDeckGenerator({
               aria-hidden="true"
               className="inline-block h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent"
             />
-            <span>AI đang sinh bộ từ mới...</span>
+            <span>{statusText || 'Đang sinh bộ từ mới bằng AI...'}</span>
           </>
         ) : (
           <span>✨ AI sinh bộ từ mới</span>

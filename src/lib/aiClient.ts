@@ -160,6 +160,50 @@ export async function aiGenerateVocab(opts: {
   return data.words as GeneratedWord[];
 }
 
+const ALLOWED_SCAN_MIMES = new Set([
+  'image/png',
+  'image/jpeg',
+  'image/webp',
+  'application/pdf',
+]);
+const MAX_SCAN_BYTES = 10 * 1024 * 1024;
+
+function arrayBufferToBase64(buf: ArrayBuffer): string {
+  const bytes = new Uint8Array(buf);
+  const chunkSize = 0x8000;
+  let binary = '';
+  for (let i = 0; i < bytes.length; i += chunkSize) {
+    const chunk = bytes.subarray(i, i + chunkSize);
+    binary += String.fromCharCode(...chunk);
+  }
+  return btoa(binary);
+}
+
+export async function aiScanVocab(file: File): Promise<GeneratedWord[]> {
+  if (!ALLOWED_SCAN_MIMES.has(file.type)) {
+    throw new AiClientError(
+      'upstream',
+      'Chỉ hỗ trợ ảnh PNG, JPG, WEBP hoặc file PDF',
+    );
+  }
+  if (file.size === 0) {
+    throw new AiClientError('upstream', 'File trống, vui lòng chọn file khác');
+  }
+  if (file.size > MAX_SCAN_BYTES) {
+    throw new AiClientError('upstream', 'File quá lớn (tối đa 10MB)');
+  }
+
+  const base64 = arrayBufferToBase64(await file.arrayBuffer());
+  const data = await aiFetch<{ words?: unknown }>('/api/ai/scan', {
+    data: base64,
+    mimeType: file.type,
+  });
+  if (!data || !Array.isArray(data.words)) {
+    throw new AiClientError('upstream', MSG_UPSTREAM);
+  }
+  return data.words as GeneratedWord[];
+}
+
 export async function enrichDeck(deckId: string): Promise<Deck | null> {
   const deck = await db.decks.get(deckId);
   if (!deck) return null;

@@ -6,6 +6,7 @@ import {
   aiGenerateVocab,
   aiImage,
   aiReading,
+  aiScanVocab,
   clearSavedPassword,
   generateDeckImages,
   getSavedPassword,
@@ -228,6 +229,39 @@ describe('aiClient', () => {
       count: 8,
       topic: 'Đồ uống',
       exclude: ['물'],
+    });
+  });
+
+  it('aiScanVocab encodes File to base64 and posts to /api/ai/scan', async () => {
+    await savePassword('ok-pw');
+    const words = [
+      {
+        korean: '도서관',
+        meaning: 'thư viện',
+        romanization: 'doseogwan',
+        english: 'library building',
+        example: '도서관에 가요.',
+        exampleVi: 'Tôi đi thư viện.',
+        cloze: '___에 가요.',
+      },
+    ];
+    const fetchMock = vi
+      .fn<typeof fetch>()
+      .mockResolvedValueOnce(jsonResponse({ words }));
+    vi.stubGlobal('fetch', fetchMock);
+
+    const bytes = new Uint8Array([0x89, 0x50, 0x4e, 0x47]);
+    const file = new File([bytes], 'vocab.png', { type: 'image/png' });
+
+    const result = await aiScanVocab(file);
+
+    expect(result).toEqual(words);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    const [reqUrl, reqInit] = fetchMock.mock.calls[0];
+    expect(reqUrl).toBe('/api/ai/scan');
+    expect(JSON.parse(reqInit?.body as string)).toEqual({
+      data: btoa(String.fromCharCode(...bytes)),
+      mimeType: 'image/png',
     });
   });
 });

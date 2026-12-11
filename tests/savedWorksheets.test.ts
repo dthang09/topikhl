@@ -24,10 +24,9 @@ const SAMPLE_READING: ReadingResult = {
   translation: 'Hôm nay tôi đã đến trường. Tôi đã ăn táo cùng bạn.',
   questions: [
     {
-      question: '오늘 어디에 갔습니까?',
-      choices: ['학교', '집', '시장', '병원'],
-      answerIndex: 0,
-      explanation: 'Đoạn văn nói hôm nay đã đến trường.',
+      q: '오늘 어디에 갔습니까?',
+      options: ['학교', '집', '시장', '병원'],
+      answer: 0,
     },
   ],
 };

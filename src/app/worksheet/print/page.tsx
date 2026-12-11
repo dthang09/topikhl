@@ -52,6 +52,7 @@ function waitForImages(container: HTMLElement): Promise<void> {
 function WorksheetPrintContent() {
   const searchParams = useSearchParams();
   const encoded = searchParams.get('c') ?? '';
+  const isPreviewOnly = searchParams.get('preview') === '1';
 
   const config = useMemo(() => decodeConfig(encoded), [encoded]);
 
@@ -141,6 +142,7 @@ function WorksheetPrintContent() {
   // Wait for all images to finish loading & decoding, then invoke window.print() once.
   useEffect(() => {
     if (
+      isPreviewOnly ||
       loading ||
       !config ||
       !deck ||
@@ -162,7 +164,7 @@ function WorksheetPrintContent() {
     return () => {
       cancelled = true;
     };
-  }, [loading, config, deck, builtSections]);
+  }, [isPreviewOnly, loading, config, deck, builtSections]);
 
   if (!config) {
     return (
@@ -244,7 +246,10 @@ function WorksheetPrintContent() {
       </div>
 
       {/* Printable A4 sheet */}
-      <div ref={sheetRef} className="px-3 print:px-0">
+      <div
+        ref={sheetRef}
+        className="w-full overflow-x-auto px-3 print:overflow-visible print:px-0"
+      >
         <WorksheetSheet
           title={config.title}
           deckName={deck.name}

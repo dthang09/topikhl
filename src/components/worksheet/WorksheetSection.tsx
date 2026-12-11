@@ -348,7 +348,7 @@ export function WorksheetSheet({
   answerKey: boolean;
 }) {
   return (
-    <article className="worksheet-sheet mx-auto w-[210mm] max-w-full rounded-xl border border-slate-200 bg-white p-[14mm] text-slate-900 shadow-lg">
+    <article className="worksheet-sheet mx-auto w-[210mm] min-w-[210mm] rounded-xl border border-slate-200 bg-white p-[14mm] text-slate-900 shadow-lg">
       <header className="mb-6 border-b-2 border-slate-800 pb-3">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h1 className="text-[20px] font-extrabold tracking-tight text-slate-900">
@@ -360,9 +360,12 @@ export function WorksheetSheet({
             </span>
           )}
         </div>
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-4 text-[12.5px] font-medium text-slate-700">
-          <span>Tên: ______________________________</span>
-          <span>Ngày: ______ / ______ / ________</span>
+        <div className="mt-3 flex items-center justify-between gap-6 text-[12.5px] font-medium text-slate-700">
+          <span className="flex flex-1 items-baseline gap-2">
+            <span className="shrink-0">Tên:</span>
+            <span className="inline-block flex-1 border-b border-slate-500" />
+          </span>
+          <span className="shrink-0">Ngày: ______ / ______ / ________</span>
         </div>
       </header>
 

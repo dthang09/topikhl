@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { Suspense, useEffect, useMemo, useState } from 'react';
+import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { ExercisePicker } from '@/components/ExercisePicker';
 import { useSettings } from '@/components/SettingsProvider';
 import { AnswerKey } from '@/components/worksheet/AnswerKey';
@@ -123,6 +123,76 @@ function isReadingResult(val: unknown): val is ReadingResult {
   if (!val || typeof val !== 'object') return false;
   const obj = val as Record<string, unknown>;
   return typeof obj.passage === 'string' && Array.isArray(obj.questions);
+}
+
+const A4_WIDTH_PX = 794; // 210mm at 96dpi
+
+function ScaledA4Preview({
+  title,
+  deckName,
+  sections,
+  seed,
+  answerKey,
+}: {
+  title: string;
+  deckName?: string;
+  sections: ReturnType<typeof buildWorksheet>;
+  seed: number;
+  answerKey: boolean;
+}) {
+  const outerRef = useRef<HTMLDivElement>(null);
+  const innerRef = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(0.5);
+  const [innerHeight, setInnerHeight] = useState<number | null>(null);
+
+  useEffect(() => {
+    const outer = outerRef.current;
+    const inner = innerRef.current;
+    if (!outer || !inner) return;
+
+    const update = () => {
+      const avail = outer.clientWidth;
+      if (avail > 0) {
+        setScale(Math.min(1, avail / A4_WIDTH_PX));
+      }
+      setInnerHeight(inner.scrollHeight);
+    };
+
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(outer);
+    ro.observe(inner);
+    return () => ro.disconnect();
+  }, [sections, answerKey, seed, title]);
+
+  return (
+    <div ref={outerRef} className="w-full overflow-hidden">
+      <div
+        className="mx-auto overflow-hidden"
+        style={{
+          width: Math.round(A4_WIDTH_PX * scale),
+          height: innerHeight ? Math.ceil(innerHeight * scale) : undefined,
+        }}
+      >
+        <div
+          ref={innerRef}
+          style={{
+            width: A4_WIDTH_PX,
+            transform: `scale(${scale})`,
+            transformOrigin: 'top left',
+          }}
+        >
+          <WorksheetSheet
+            title={title}
+            deckName={deckName}
+            sections={sections}
+            seed={seed}
+            answerKey={answerKey}
+          />
+        </div>
+      </div>
+    </div>
+  );
 }
 
 function WorksheetBuilderContent() {
@@ -1293,29 +1363,55 @@ function WorksheetBuilderContent() {
               </span>
             </div>
             {examGenerated && builtSections.length > 0 && (
-              <div className="inline-flex rounded-xl border border-slate-200 bg-white p-0.5 dark:border-slate-700 dark:bg-slate-800">
-                <button
-                  type="button"
-                  onClick={() => setPreviewTab('all')}
-                  className={`rounded-lg px-2.5 py-1 text-xs font-bold transition ${
-                    previewTab === 'all'
-                      ? 'bg-indigo-600 text-white'
-                      : 'text-slate-600 hover:text-slate-900 dark:text-slate-300'
-                  }`}
-                >
-                  📄 Đề + Đáp án
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setPreviewTab('answer')}
-                  className={`rounded-lg px-2.5 py-1 text-xs font-bold transition ${
-                    previewTab === 'answer'
-                      ? 'bg-emerald-600 text-white'
-                      : 'text-slate-600 hover:text-slate-900 dark:text-slate-300'
-                  }`}
-                >
-                  ✅ Xem Đáp án
-                </button>
+              <div className="flex w-full flex-wrap items-center justify-between gap-2 pt-1">
+                <div className="inline-flex rounded-xl border border-slate-200 bg-white p-0.5 dark:border-slate-700 dark:bg-slate-800">
+                  <button
+                    type="button"
+                    onClick={() => setPreviewTab('all')}
+                    className={`rounded-lg px-2.5 py-1 text-xs font-bold transition ${
+                      previewTab === 'all'
+                        ? 'bg-indigo-600 text-white'
+                        : 'text-slate-600 hover:text-slate-900 dark:text-slate-300'
+                    }`}
+                  >
+                    📄 Đề + Đáp án
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setPreviewTab('answer')}
+                    className={`rounded-lg px-2.5 py-1 text-xs font-bold transition ${
+                      previewTab === 'answer'
+                        ? 'bg-emerald-600 text-white'
+                        : 'text-slate-600 hover:text-slate-900 dark:text-slate-300'
+                    }`}
+                  >
+                    ✅ Xem Đáp án
+                  </button>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => setSeed(randomSeed())}
+                    className="rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-bold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                  >
+                    🎲 Trộn đề
+                  </button>
+                  <Link
+                    href={`${printHref}&preview=1`}
+                    className="rounded-xl border border-teal-200 bg-teal-50 px-2.5 py-1.5 text-xs font-bold text-teal-800 transition hover:bg-teal-100 dark:border-teal-500/30 dark:bg-teal-500/15 dark:text-teal-200"
+                  >
+                    🔍 Xem full đề
+                  </Link>
+                  <Link
+                    href={printHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-xl bg-indigo-600 px-3 py-1.5 text-xs font-bold text-white shadow-xs transition hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-400"
+                  >
+                    🖨️ In / Lưu PDF
+                  </Link>
+                </div>
               </div>
             )}
           </div>
@@ -1331,9 +1427,9 @@ function WorksheetBuilderContent() {
               </p>
             </div>
           ) : (
-            <div className="w-full max-h-[78vh] overflow-x-auto overflow-y-auto rounded-2xl border border-slate-200/80 bg-slate-200/60 p-3 dark:border-slate-800 dark:bg-slate-950/60">
+            <div className="w-full max-h-[78vh] overflow-y-auto rounded-2xl border border-slate-200/80 bg-slate-200/60 p-2.5 dark:border-slate-800 dark:bg-slate-950/60 sm:p-3">
               {previewTab === 'answer' && builtSections.length > 0 ? (
-                <article className="mx-auto rounded-xl border border-slate-200 bg-white p-6 text-slate-900 shadow-lg">
+                <article className="mx-auto rounded-xl border border-slate-200 bg-white p-4 text-slate-900 shadow-lg sm:p-6">
                   <AnswerKey
                     title={title}
                     sections={builtSections}
@@ -1341,15 +1437,13 @@ function WorksheetBuilderContent() {
                   />
                 </article>
               ) : (
-                <div className="origin-top-left scale-[0.72] sm:origin-top sm:scale-[0.82] xl:scale-[0.74]">
-                  <WorksheetSheet
-                    title={title}
-                    deckName={examDeck?.name}
-                    sections={builtSections}
-                    seed={seed}
-                    answerKey={answerKey}
-                  />
-                </div>
+                <ScaledA4Preview
+                  title={title}
+                  deckName={examDeck?.name}
+                  sections={builtSections}
+                  seed={seed}
+                  answerKey={answerKey}
+                />
               )}
             </div>
           )}

@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { ExercisePicker } from '@/components/ExercisePicker';
 import { useSettings } from '@/components/SettingsProvider';
@@ -18,12 +18,20 @@ import {
 import { db } from '@/lib/db';
 import type { Direction, Section } from '@/lib/exercises';
 import { isDeckUnlocked } from '@/lib/progress';
+import {
+  deleteSavedWorksheet,
+  listSavedWorksheets,
+  prepareSavedWorksheetForPrint,
+  saveWorksheet,
+  type SavedWorksheet,
+} from '@/lib/savedWorksheets';
 import { localDate } from '@/lib/srs';
 import type { Deck, ReadingResult, UnitProgress, Word } from '@/lib/types';
 import {
   buildWorksheet,
   encodeConfig,
   PRINTABLE_TYPES,
+  type BuiltWorksheetSection,
   type WorksheetConfig,
 } from '@/lib/worksheet';
 
@@ -119,6 +127,21 @@ function randomSeed(): number {
   return Math.floor(100000 + Math.random() * 899999);
 }
 
+function formatSavedDate(ts: number): string {
+  const d = new Date(ts);
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+
+function countBuiltQuestions(built: BuiltWorksheetSection[]): number {
+  return built.reduce((sum, sec) => {
+    if (sec.type === 'reading' && sec.items[0]?.type === 'reading') {
+      return sum + sec.items[0].questions.length;
+    }
+    return sum + sec.items.length;
+  }, 0);
+}
+
 function isReadingResult(val: unknown): val is ReadingResult {
   if (!val || typeof val !== 'object') return false;
   const obj = val as Record<string, unknown>;
@@ -196,9 +219,13 @@ function ScaledA4Preview({
 }
 
 function WorksheetBuilderContent() {
+  const router = useRouter();
   const searchParams = useSearchParams();
   const { settings } = useSettings();
   const deckIdParam = searchParams.get('deckId');
+
+  const [pageTab, setPageTab] = useState<'create' | 'saved'>('create');
+  const [savedList, setSavedList] = useState<SavedWorksheet[]>([]);
 
   const [allDecks, setAllDecks] = useState<Deck[]>(BUILTIN_DECKS);
   const [progressMap, setProgressMap] = useState<Record<string, UnitProgress>>(
@@ -273,6 +300,23 @@ function WorksheetBuilderContent() {
       }
     }
     void loadDecks();
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  // Load saved worksheets history
+  useEffect(() => {
+    let active = true;
+    async function loadSaved() {
+      try {
+        const list = await listSavedWorksheets();
+        if (active) setSavedList(list);
+      } catch {
+        // ignore storage errors
+      }
+    }
+    void loadSaved();
     return () => {
       active = false;
     };
@@ -569,21 +613,55 @@ function WorksheetBuilderContent() {
         }
       }
 
+      const nextSeed = randomSeed();
+      const nextTitle = titleCustomized
+        ? title
+        : `Phiếu bài tập Tiếng Hàn – ${finalDeck.name}`;
+      const nextReading = hasReadingChecked && reading ? reading : undefined;
+      const nextReadingKey = nextReading ? `ws-reading:${deckId}` : undefined;
+      const nextConfig: WorksheetConfig = {
+        deckId: finalDeck.id,
+        title: nextTitle,
+        sections,
+        direction,
+        seed: nextSeed,
+        answerKey,
+        readingKey: nextReadingKey,
+      };
+      const built = buildWorksheet(finalDeck.words, nextConfig, nextReading);
+
       setAllDecks((prev) => [finalDeck, ...prev]);
       setSelectedDeckIds([finalDeck.id]);
       setCustomWordIds(null);
       if (!titleCustomized) {
-        setTitle(`Phiếu bài tập Tiếng Hàn – ${finalDeck.name}`);
+        setTitle(nextTitle);
       }
       setExamDeck(finalDeck);
-      setExamReadingKey(reading ? `ws-reading:${deckId}` : undefined);
+      setExamReadingKey(nextReadingKey);
       setCachedReading(reading);
-      setSeed(randomSeed());
+      setSeed(nextSeed);
       setPreviewTab('all');
       if (warnings.length > 0) {
         setGenWarning(warnings.join(' '));
       }
       setExamGenerated(true);
+
+      try {
+        const updated = await saveWorksheet({
+          id: crypto.randomUUID(),
+          title: nextTitle,
+          deckName: finalDeck.name,
+          config: nextConfig,
+          words: finalDeck.words,
+          ...(nextReading ? { reading: nextReading } : {}),
+          sectionCount: built.length,
+          questionCount: countBuiltQuestions(built),
+          createdAt: Date.now(),
+        });
+        setSavedList(updated);
+      } catch {
+        // ignore history save errors
+      }
     } catch (err) {
       if (err instanceof AiClientError) {
         if (err.code !== 'cancelled') {
@@ -725,15 +803,45 @@ function WorksheetBuilderContent() {
         // ignore refresh failure
       }
 
+      const nextSeed = randomSeed();
+      const nextReading = hasReadingChecked && reading ? reading : undefined;
+      const nextConfig: WorksheetConfig = {
+        deckId: snapshotDeck.id,
+        title,
+        sections,
+        direction,
+        seed: nextSeed,
+        answerKey,
+        readingKey: nextReading ? readingKeyForExam : undefined,
+      };
+      const built = buildWorksheet(preparedWords, nextConfig, nextReading);
+
       setExamDeck(snapshotDeck);
       setExamReadingKey(readingKeyForExam);
       setCachedReading(reading);
-      setSeed(randomSeed());
+      setSeed(nextSeed);
       setPreviewTab('all');
       if (warnings.length > 0) {
         setGenWarning(warnings.join(' '));
       }
       setExamGenerated(true);
+
+      try {
+        const updated = await saveWorksheet({
+          id: crypto.randomUUID(),
+          title,
+          deckName: deckDisplayName,
+          config: nextConfig,
+          words: preparedWords,
+          ...(nextReading ? { reading: nextReading } : {}),
+          sectionCount: built.length,
+          questionCount: countBuiltQuestions(built),
+          createdAt: Date.now(),
+        });
+        setSavedList(updated);
+      } catch {
+        // ignore history save errors
+      }
     } catch (err) {
       if (err instanceof AiClientError) {
         if (err.code !== 'cancelled') {
@@ -746,6 +854,52 @@ function WorksheetBuilderContent() {
       setGenerating(false);
       setStatusText('');
     }
+  };
+
+  const handleOpenSavedPreview = (entry: SavedWorksheet) => {
+    const mergedKey = `ws-merged:${entry.id}`;
+    const readingKey = entry.reading ? `ws-reading:${entry.id}` : undefined;
+    void prepareSavedWorksheetForPrint(entry).catch(() => undefined);
+
+    setTitle(entry.title);
+    setTitleCustomized(true);
+    setSections(entry.config.sections);
+    setDirection(entry.config.direction);
+    setSeed(entry.config.seed);
+    setAnswerKey(entry.config.answerKey);
+    setExamDeck({
+      id: mergedKey,
+      name: entry.deckName,
+      source: 'upload',
+      words: entry.words,
+      createdAt: entry.createdAt,
+    });
+    setExamReadingKey(readingKey);
+    setCachedReading(entry.reading ?? null);
+    setStructureLocked(true);
+    setExamGenerated(true);
+    setPreviewTab('all');
+    setGenError(null);
+    setGenWarning(null);
+    setPageTab('create');
+  };
+
+  const handleOpenSavedFull = async (entry: SavedWorksheet) => {
+    const url = await prepareSavedWorksheetForPrint(entry);
+    router.push(`${url}&preview=1`);
+  };
+
+  const handlePrintSaved = async (entry: SavedWorksheet) => {
+    const url = await prepareSavedWorksheetForPrint(entry);
+    const win = window.open(url, '_blank', 'noopener,noreferrer');
+    if (!win) {
+      router.push(url);
+    }
+  };
+
+  const handleDeleteSaved = async (id: string) => {
+    const next = await deleteSavedWorksheet(id);
+    setSavedList(next);
   };
 
   const canPrint = examGenerated && builtSections.length > 0;
@@ -763,35 +917,148 @@ function WorksheetBuilderContent() {
           </p>
         </div>
 
-        <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
-          <button
-            type="button"
-            disabled={!canPrint}
-            onClick={() => setSeed(randomSeed())}
-            className="inline-flex w-full items-center justify-center gap-1.5 rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 shadow-xs transition hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-indigo-500 sm:w-auto"
-          >
-            <span>🎲 Trộn đề</span>
-          </button>
-
-          {canPrint ? (
-            <Link
-              href={printHref}
-              className="inline-flex w-full items-center justify-center gap-1.5 rounded-2xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-indigo-700 sm:w-auto"
-            >
-              <span>🖨️ In / Lưu PDF</span>
-            </Link>
-          ) : (
+        {pageTab === 'create' && (
+          <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
             <button
               type="button"
-              disabled
-              className="inline-flex w-full cursor-not-allowed items-center justify-center gap-1.5 rounded-2xl bg-slate-300 px-5 py-2.5 text-sm font-bold text-slate-500 dark:bg-slate-800 dark:text-slate-500 sm:w-auto"
+              disabled={!canPrint}
+              onClick={() => setSeed(randomSeed())}
+              className="inline-flex w-full items-center justify-center gap-1.5 rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 shadow-xs transition hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-indigo-500 sm:w-auto"
             >
-              <span>🖨️ In / Lưu PDF</span>
+              <span>🎲 Trộn đề</span>
             </button>
-          )}
-        </div>
+
+            {canPrint ? (
+              <Link
+                href={printHref}
+                className="inline-flex w-full items-center justify-center gap-1.5 rounded-2xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-indigo-700 sm:w-auto"
+              >
+                <span>🖨️ In / Lưu PDF</span>
+              </Link>
+            ) : (
+              <button
+                type="button"
+                disabled
+                className="inline-flex w-full cursor-not-allowed items-center justify-center gap-1.5 rounded-2xl bg-slate-300 px-5 py-2.5 text-sm font-bold text-slate-500 dark:bg-slate-800 dark:text-slate-500 sm:w-auto"
+              >
+                <span>🖨️ In / Lưu PDF</span>
+              </button>
+            )}
+          </div>
+        )}
       </div>
 
+      {/* 2-tab switcher */}
+      <div className="inline-flex w-full rounded-2xl border border-slate-200 bg-white p-1 shadow-xs dark:border-slate-800 dark:bg-slate-900 sm:w-auto">
+        <button
+          type="button"
+          onClick={() => setPageTab('create')}
+          className={`flex-1 rounded-xl px-4 py-2 text-sm font-bold transition sm:flex-initial ${
+            pageTab === 'create'
+              ? 'bg-indigo-600 text-white shadow-xs dark:bg-indigo-500'
+              : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
+          }`}
+        >
+          ✨ Tạo đề mới
+        </button>
+        <button
+          type="button"
+          onClick={() => setPageTab('saved')}
+          className={`flex-1 rounded-xl px-4 py-2 text-sm font-bold transition sm:flex-initial ${
+            pageTab === 'saved'
+              ? 'bg-indigo-600 text-white shadow-xs dark:bg-indigo-500'
+              : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
+          }`}
+        >
+          📚 Đề đã tạo ({savedList.length})
+        </button>
+      </div>
+
+      {pageTab === 'saved' ? (
+        savedList.length === 0 ? (
+          <div className="flex flex-col items-center justify-center rounded-3xl border border-dashed border-slate-300 bg-white px-6 py-14 text-center shadow-xs dark:border-slate-700 dark:bg-slate-900">
+            <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-indigo-50 text-3xl dark:bg-indigo-500/15">
+              📚
+            </div>
+            <p className="max-w-md text-sm font-semibold text-slate-700 dark:text-slate-200">
+              Chưa có đề nào được lưu. Khi bạn tạo đề mới, hệ thống sẽ tự động lưu lại tại đây.
+            </p>
+            <button
+              type="button"
+              onClick={() => setPageTab('create')}
+              className="mt-5 inline-flex items-center justify-center gap-1.5 rounded-2xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-400"
+            >
+              <span>✨ Tạo đề đầu tiên</span>
+            </button>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            {savedList.map((entry) => (
+              <article
+                key={entry.id}
+                className="flex flex-col justify-between gap-4 rounded-3xl border border-slate-200/90 bg-white p-5 shadow-xs transition hover:border-indigo-200 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-indigo-500/40"
+              >
+                <div className="space-y-2.5">
+                  <h2 className="break-words text-base font-extrabold leading-snug text-slate-900 dark:text-white">
+                    {entry.title}
+                  </h2>
+                  <p className="break-words text-xs font-medium text-slate-500 dark:text-slate-400">
+                    {entry.deckName} · {formatSavedDate(entry.createdAt)}
+                  </p>
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="rounded-lg bg-indigo-50 px-2.5 py-1 text-xs font-bold text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">
+                      {entry.sectionCount} phần
+                    </span>
+                    <span className="rounded-lg bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">
+                      {entry.questionCount} câu
+                    </span>
+                    <span className="rounded-lg bg-slate-100 px-2.5 py-1 font-mono text-xs font-bold text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                      Mã đề #{entry.config.seed}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3 dark:border-slate-800">
+                  <button
+                    type="button"
+                    onClick={() => handleOpenSavedPreview(entry)}
+                    className="rounded-xl border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-bold text-indigo-700 transition hover:bg-indigo-100 dark:border-indigo-500/30 dark:bg-indigo-500/15 dark:text-indigo-200"
+                  >
+                    👁️ Mở xem trước
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      void handleOpenSavedFull(entry);
+                    }}
+                    className="rounded-xl border border-teal-200 bg-teal-50 px-3 py-1.5 text-xs font-bold text-teal-800 transition hover:bg-teal-100 dark:border-teal-500/30 dark:bg-teal-500/15 dark:text-teal-200"
+                  >
+                    🔍 Xem full đề
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      void handlePrintSaved(entry);
+                    }}
+                    className="rounded-xl bg-indigo-600 px-3 py-1.5 text-xs font-bold text-white shadow-xs transition hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-400"
+                  >
+                    🖨️ In / Lưu PDF
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      void handleDeleteSaved(entry.id);
+                    }}
+                    className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-bold text-rose-700 transition hover:bg-rose-100 dark:border-rose-500/30 dark:bg-rose-500/15 dark:text-rose-300"
+                  >
+                    🗑️ Xoá
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+        )
+      ) : (
       <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
         {/* Left: Controls */}
         <div className="min-w-0 space-y-5">
@@ -1449,6 +1716,7 @@ function WorksheetBuilderContent() {
           )}
         </section>
       </div>
+      )}
     </div>
   );
 }

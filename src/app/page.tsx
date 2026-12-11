@@ -6,7 +6,11 @@ import { RoadmapMap } from '@/components/RoadmapMap';
 import { useSettings } from '@/components/SettingsProvider';
 import { UNITS } from '@/data/roadmap';
 import { db } from '@/lib/db';
-import { UNLOCK_THRESHOLD } from '@/lib/progress';
+import {
+  getCurrentLevel,
+  recommendedDailyGoal,
+  UNLOCK_THRESHOLD,
+} from '@/lib/progress';
 import { localDate } from '@/lib/srs';
 import { computeStreak } from '@/lib/streak';
 import type { UnitProgress } from '@/lib/types';
@@ -72,7 +76,14 @@ export default function HomePage() {
     };
   }, []);
 
-  const dailyGoal = Math.max(1, settings.dailyGoal);
+  const currentLevel = getCurrentLevel(
+    stats.progress,
+    settings.unlockedLevels ?? [],
+  );
+  const autoDailyGoal = settings.autoDailyGoal !== false;
+  const dailyGoal = autoDailyGoal
+    ? recommendedDailyGoal(currentLevel)
+    : Math.max(1, settings.dailyGoal);
   const goalRatio = Math.min(100, Math.round((stats.todayWords / dailyGoal) * 100));
   const goalReached = stats.todayWords >= dailyGoal;
   const completedUnits = UNITS.filter(
@@ -142,9 +153,16 @@ export default function HomePage() {
           {/* Daily goal */}
           <div className="rounded-2xl border border-teal-100 bg-teal-50/60 p-4 dark:border-teal-500/20 dark:bg-teal-500/10">
             <div className="flex items-center justify-between gap-2">
-              <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
-                Mục tiêu hôm nay
-              </p>
+              <div className="flex items-center gap-1.5">
+                <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                  Mục tiêu hôm nay
+                </p>
+                {autoDailyGoal && (
+                  <span className="rounded-full bg-teal-100/90 px-2 py-0.5 text-[10px] font-bold text-teal-700 dark:bg-teal-500/20 dark:text-teal-300">
+                    Cấp {currentLevel}
+                  </span>
+                )}
+              </div>
               <span
                 className={`text-xs font-bold ${
                   goalReached

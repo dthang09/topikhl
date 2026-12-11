@@ -331,7 +331,12 @@ export default function DeckDetailPage() {
 
   if (
     deck.source === 'builtin' &&
-    !isDeckUnlocked(deck, progressMap, settings.unlockAll)
+    !isDeckUnlocked(
+      deck,
+      progressMap,
+      settings.unlockAll,
+      settings.unlockedLevels ?? [],
+    )
   ) {
     const unit = getUnit(deck.id);
     const roadmapUnlocked = unit

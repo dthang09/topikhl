@@ -50,6 +50,7 @@ export type DayLog = {
 
 export type Settings = {
   dailyGoal: number;
+  autoDailyGoal?: boolean;
   theme: 'light' | 'dark';
   fontScale: number;
   showRomanization: boolean;

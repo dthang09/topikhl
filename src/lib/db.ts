@@ -29,6 +29,7 @@ export const db = new TopikDB();
 
 export const DEFAULT_SETTINGS: Settings = {
   dailyGoal: 10,
+  autoDailyGoal: true,
   theme: 'light',
   fontScale: 1,
   showRomanization: true,
@@ -44,12 +45,14 @@ export async function getSettings(): Promise<Settings> {
     return { ...DEFAULT_SETTINGS, unlockedLevels: [] };
   }
   const saved = row.value as Partial<Settings>;
+  const autoDailyGoal =
+    typeof saved.autoDailyGoal === 'boolean' ? saved.autoDailyGoal : true;
   const unlockedLevels = Array.isArray(saved.unlockedLevels)
     ? saved.unlockedLevels.filter(
         (v): v is number => typeof v === 'number' && Number.isFinite(v),
       )
     : [];
-  return { ...DEFAULT_SETTINGS, ...saved, unlockedLevels };
+  return { ...DEFAULT_SETTINGS, ...saved, autoDailyGoal, unlockedLevels };
 }
 
 export async function saveSettings(s: Partial<Settings>): Promise<void> {

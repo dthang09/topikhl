@@ -6,7 +6,11 @@ import { UNITS } from '@/data/roadmap';
 import { clearSavedPassword, getSavedPassword } from '@/lib/aiClient';
 import { exportBackup, importBackup } from '@/lib/backup';
 import { db } from '@/lib/db';
-import { UNLOCK_THRESHOLD } from '@/lib/progress';
+import {
+  getCurrentLevel,
+  recommendedDailyGoal,
+  UNLOCK_THRESHOLD,
+} from '@/lib/progress';
 import { addDays, localDate } from '@/lib/srs';
 import { computeStreak } from '@/lib/streak';
 import type { DayLog, UnitProgress } from '@/lib/types';
@@ -17,6 +21,7 @@ type StatsState = {
   totalReviews: number;
   completedUnits: number;
   days: DayLog[];
+  progress: Record<string, UnitProgress>;
 };
 
 const EMPTY_STATS: StatsState = {
@@ -25,6 +30,7 @@ const EMPTY_STATS: StatsState = {
   totalReviews: 0,
   completedUnits: 0,
   days: [],
+  progress: {},
 };
 
 const GOAL_PRESETS = [5, 10, 20, 30];
@@ -103,6 +109,7 @@ export default function SettingsPage() {
         totalReviews,
         completedUnits,
         days,
+        progress: progressMap,
       });
       setHasPassword(Boolean(savedPw));
     } catch {
@@ -139,11 +146,18 @@ export default function SettingsPage() {
     return weeks;
   }, [stats.days, today]);
 
+  const autoDailyGoal = settings.autoDailyGoal !== false;
+  const currentLevel = getCurrentLevel(
+    stats.progress,
+    settings.unlockedLevels ?? [],
+  );
+  const autoGoalValue = recommendedDailyGoal(currentLevel);
+
   const handleGoalChange = (raw: string) => {
     setGoalInput(raw);
     const parsed = Number.parseInt(raw, 10);
     if (Number.isFinite(parsed) && parsed >= 1 && parsed <= 500) {
-      void updateSettings({ dailyGoal: parsed });
+      void updateSettings({ dailyGoal: parsed, autoDailyGoal: false });
     }
   };
 
@@ -155,8 +169,8 @@ export default function SettingsPage() {
     }
     const clamped = Math.min(500, Math.max(1, parsed));
     setGoalInput(String(clamped));
-    if (clamped !== settings.dailyGoal) {
-      void updateSettings({ dailyGoal: clamped });
+    if (clamped !== settings.dailyGoal || autoDailyGoal) {
+      void updateSettings({ dailyGoal: clamped, autoDailyGoal: false });
     }
   };
 
@@ -358,43 +372,88 @@ export default function SettingsPage() {
         </div>
 
         {/* Daily goal */}
-        <div className="flex flex-col justify-between gap-3 border-b border-slate-100 pb-5 sm:flex-row sm:items-center dark:border-slate-800">
-          <div>
-            <p className="text-sm font-semibold text-slate-900 dark:text-white">
-              Mục tiêu mỗi ngày
-            </p>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
-              Số từ/lượt học mỗi ngày để hoàn thành mục tiêu.
-            </p>
+        <div className="space-y-4 border-b border-slate-100 pb-5 dark:border-slate-800">
+          <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+            <div>
+              <p className="text-sm font-semibold text-slate-900 dark:text-white">
+                Mục tiêu mỗi ngày
+              </p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                Số từ/lượt học mỗi ngày để hoàn thành mục tiêu.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              {GOAL_PRESETS.map((preset) => {
+                const active = !autoDailyGoal && settings.dailyGoal === preset;
+                return (
+                  <button
+                    key={preset}
+                    type="button"
+                    onClick={() =>
+                      void updateSettings({
+                        dailyGoal: preset,
+                        autoDailyGoal: false,
+                      })
+                    }
+                    className={`rounded-xl px-3 py-1.5 text-sm font-semibold transition ${
+                      active
+                        ? 'bg-indigo-600 text-white shadow-xs dark:bg-indigo-500'
+                        : 'border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700'
+                    }`}
+                  >
+                    {preset}
+                  </button>
+                );
+              })}
+              <input
+                type="number"
+                min={1}
+                max={500}
+                value={goalInput}
+                onChange={(e) => handleGoalChange(e.target.value)}
+                onBlur={handleGoalBlur}
+                aria-label="Nhập số từ mục tiêu mỗi ngày"
+                className="w-20 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-center text-sm font-semibold text-slate-900 focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+              />
+            </div>
           </div>
-          <div className="flex flex-wrap items-center gap-2">
-            {GOAL_PRESETS.map((preset) => {
-              const active = settings.dailyGoal === preset;
-              return (
-                <button
-                  key={preset}
-                  type="button"
-                  onClick={() => void updateSettings({ dailyGoal: preset })}
-                  className={`rounded-xl px-3 py-1.5 text-sm font-semibold transition ${
-                    active
-                      ? 'bg-indigo-600 text-white shadow-xs dark:bg-indigo-500'
-                      : 'border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700'
-                  }`}
-                >
-                  {preset}
-                </button>
-              );
-            })}
-            <input
-              type="number"
-              min={1}
-              max={500}
-              value={goalInput}
-              onChange={(e) => handleGoalChange(e.target.value)}
-              onBlur={handleGoalBlur}
-              aria-label="Nhập số từ mục tiêu mỗi ngày"
-              className="w-20 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-center text-sm font-semibold text-slate-900 focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
-            />
+
+          <div className="flex items-start justify-between gap-4 rounded-2xl border border-teal-100/80 bg-teal-50/50 p-3.5 dark:border-teal-500/20 dark:bg-teal-500/10">
+            <div className="space-y-1">
+              <div className="flex flex-wrap items-center gap-2">
+                <p className="text-sm font-semibold text-slate-900 dark:text-white">
+                  Tự động theo cấp độ hiện tại
+                </p>
+                {autoDailyGoal && (
+                  <span className="rounded-full bg-teal-100 px-2 py-0.5 text-[11px] font-bold text-teal-800 dark:bg-teal-500/20 dark:text-teal-300">
+                    Cấp {currentLevel}: {autoGoalValue} từ/ngày
+                  </span>
+                )}
+              </div>
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                Cấp 0: 10 · Cấp 1: 15 · Cấp 2: 20 · Cấp 3: 25 · Cấp 4: 30 · Cấp 5: 35 · Cấp 6: 40 từ/ngày
+              </p>
+            </div>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={autoDailyGoal}
+              aria-label="Tự động theo cấp độ hiện tại"
+              onClick={() =>
+                void updateSettings({ autoDailyGoal: !autoDailyGoal })
+              }
+              className={`relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full transition-colors ${
+                autoDailyGoal
+                  ? 'bg-indigo-600 dark:bg-indigo-500'
+                  : 'bg-slate-300 dark:bg-slate-700'
+              }`}
+            >
+              <span
+                className={`inline-block h-5 w-5 transform rounded-full bg-white shadow-xs transition-transform ${
+                  autoDailyGoal ? 'translate-x-6' : 'translate-x-1'
+                }`}
+              />
+            </button>
           </div>
         </div>
 

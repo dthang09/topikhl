@@ -68,6 +68,7 @@ describe('backup export/import', () => {
     await db.days.put(day);
     await saveSettings({
       dailyGoal: 20,
+      autoDailyGoal: false,
       theme: 'dark',
       fontScale: 1.2,
       showRomanization: false,
@@ -88,6 +89,7 @@ describe('backup export/import', () => {
     expect(parsed.days).toEqual([day]);
     expect(parsed.settings).toEqual({
       dailyGoal: 20,
+      autoDailyGoal: false,
       theme: 'dark',
       fontScale: 1.2,
       showRomanization: false,
@@ -111,6 +113,7 @@ describe('backup export/import', () => {
     expect(await db.days.toArray()).toEqual([day]);
     expect(await getSettings()).toEqual({
       dailyGoal: 20,
+      autoDailyGoal: false,
       theme: 'dark',
       fontScale: 1.2,
       showRomanization: false,

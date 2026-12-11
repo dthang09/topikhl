@@ -34,12 +34,13 @@ describe('TopikDB settings', () => {
     });
   });
 
-  it('normalizes missing unlockedLevels from legacy saved settings to []', async () => {
+  it('normalizes missing unlockedLevels and autoDailyGoal from legacy saved settings', async () => {
     await db.kv.put({
       key: 'settings',
       value: { dailyGoal: 15, theme: 'dark', fontScale: 1, showRomanization: true, unlockAll: false },
     });
     const settings = await getSettings();
     expect(settings.unlockedLevels).toEqual([]);
+    expect(settings.autoDailyGoal).toBe(true);
   });
 });

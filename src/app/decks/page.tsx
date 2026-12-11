@@ -96,16 +96,26 @@ export default function DecksPage() {
   const unlockedBuiltinCount = useMemo(
     () =>
       BUILTIN_DECKS.filter((deck) =>
-        isDeckUnlocked(deck, progressMap, settings.unlockAll),
+        isDeckUnlocked(
+          deck,
+          progressMap,
+          settings.unlockAll,
+          settings.unlockedLevels ?? [],
+        ),
       ).length,
-    [progressMap, settings.unlockAll],
+    [progressMap, settings.unlockAll, settings.unlockedLevels],
   );
 
   const filteredBuiltinDecks = useMemo(() => {
     return BUILTIN_DECKS.filter((deck) => {
       if (builtinFilter === 'all') return true;
       if (builtinFilter === 'unlocked') {
-        return isDeckUnlocked(deck, progressMap, settings.unlockAll);
+        return isDeckUnlocked(
+          deck,
+          progressMap,
+          settings.unlockAll,
+          settings.unlockedLevels ?? [],
+        );
       }
       const unit = getUnit(deck.id);
       if (builtinFilter === 'hangul') {
@@ -113,7 +123,7 @@ export default function DecksPage() {
       }
       return unit?.kind === 'vocab' && String(unit.level) === builtinFilter;
     });
-  }, [builtinFilter, progressMap, settings.unlockAll]);
+  }, [builtinFilter, progressMap, settings.unlockAll, settings.unlockedLevels]);
 
   const handleConfirmDelete = async () => {
     if (!deleteTarget || deleting) return;
@@ -296,6 +306,7 @@ export default function DecksPage() {
                 deck,
                 progressMap,
                 settings.unlockAll,
+                settings.unlockedLevels ?? [],
               );
               const unit = getUnit(deck.id);
               const roadmapUnlocked = unit

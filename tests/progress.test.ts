@@ -1,12 +1,14 @@
 import 'fake-indexeddb/auto';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { UNITS } from '@/data/roadmap';
+import { BUILTIN_DECKS, UNITS } from '@/data/roadmap';
 import { db } from '@/lib/db';
 import {
+  getCurrentLevel,
   isDeckUnlocked,
   isUnlocked,
   markUnitLearned,
   orderedUnits,
+  recommendedDailyGoal,
   saveQuizScore,
 } from '@/lib/progress';
 import type { Deck, Unit, UnitProgress } from '@/lib/types';
@@ -88,14 +90,53 @@ describe('isUnlocked', () => {
     expect(isUnlocked(l1u2, passed, false, UNITS, [1])).toBe(true);
   });
 
-  it('unlocks Level 2 unit 1 when unlockedLevels includes 2 without requiring Level 0 or Level 1 completion', () => {
+  it('unlocks all skipped-over levels and Level 2 unit 1 when unlockedLevels includes 2', () => {
+    const level0Units = sorted.filter((u) => u.level === 0);
+    const level1Units = sorted.filter((u) => u.level === 1);
     const level2Units = sorted.filter((u) => u.level === 2);
     const l2u1 = level2Units[0];
     const l2u2 = level2Units[1];
 
+    for (const unit of [...level0Units, ...level1Units]) {
+      expect(isUnlocked(unit, {}, false, UNITS, [2])).toBe(true);
+    }
     expect(isUnlocked(l2u1, {}, false, UNITS, [2])).toBe(true);
     expect(isUnlocked(l2u2, {}, false, UNITS, [2])).toBe(false);
-    expect(isUnlocked(firstLevel1Unit, {}, false, UNITS, [2])).toBe(false);
+  });
+});
+
+describe('recommendedDailyGoal', () => {
+  it('scales daily goal by level from 10 at level 0 to 40 at level 6', () => {
+    expect(recommendedDailyGoal(0)).toBe(10);
+    expect(recommendedDailyGoal(1)).toBe(15);
+    expect(recommendedDailyGoal(2)).toBe(20);
+    expect(recommendedDailyGoal(3)).toBe(25);
+    expect(recommendedDailyGoal(4)).toBe(30);
+    expect(recommendedDailyGoal(5)).toBe(35);
+    expect(recommendedDailyGoal(6)).toBe(40);
+    expect(recommendedDailyGoal(-1)).toBe(10);
+    expect(recommendedDailyGoal(9)).toBe(40);
+  });
+});
+
+describe('getCurrentLevel', () => {
+  const sorted = orderedUnits(UNITS);
+  const level0Units = sorted.filter((u) => u.level === 0);
+
+  it('returns 0 initially with empty progress and no skipped levels', () => {
+    expect(getCurrentLevel({}, [])).toBe(0);
+  });
+
+  it('returns 3 when unlockedLevels is [3]', () => {
+    expect(getCurrentLevel({}, [3])).toBe(3);
+  });
+
+  it('returns 1 when all Level 0 units are passed', () => {
+    const progress: Record<string, UnitProgress> = {};
+    for (const unit of level0Units) {
+      progress[unit.id] = { unitId: unit.id, learned: true, bestScore: 0.9 };
+    }
+    expect(getCurrentLevel(progress, [])).toBe(1);
   });
 });
 
@@ -155,6 +196,24 @@ describe('isDeckUnlocked', () => {
 
   it('unlocks builtin decks when unlockAll is true', () => {
     expect(isDeckUnlocked(builtinDeck, {}, true)).toBe(true);
+  });
+
+  it('unlocks all decks in skipped-over levels while keeping target-level decks locked until passed', () => {
+    const level0UnitIds = new Set(UNITS.filter((u) => u.level === 0).map((u) => u.id));
+    const level1UnitIds = new Set(UNITS.filter((u) => u.level === 1).map((u) => u.id));
+    const level2UnitIds = new Set(UNITS.filter((u) => u.level === 2).map((u) => u.id));
+
+    const level0Decks = BUILTIN_DECKS.filter((d) => level0UnitIds.has(d.id));
+    const level1Decks = BUILTIN_DECKS.filter((d) => level1UnitIds.has(d.id));
+    const level2Decks = BUILTIN_DECKS.filter((d) => level2UnitIds.has(d.id));
+
+    for (const deck of [...level0Decks, ...level1Decks]) {
+      expect(isDeckUnlocked(deck, {}, false, [2])).toBe(true);
+    }
+    for (const deck of level2Decks) {
+      expect(isDeckUnlocked(deck, {}, false, [2])).toBe(false);
+      expect(isDeckUnlocked(deck, {}, false, [3])).toBe(true);
+    }
   });
 });
 

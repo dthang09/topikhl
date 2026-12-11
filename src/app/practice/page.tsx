@@ -244,7 +244,12 @@ function PracticeContent() {
         setAllDecks(hydratedDecks);
 
         const initialUnlocked = hydratedDecks.filter((d) =>
-          isDeckUnlocked(d, nextProgress, settings.unlockAll),
+          isDeckUnlocked(
+            d,
+            nextProgress,
+            settings.unlockAll,
+            settings.unlockedLevels ?? [],
+          ),
         );
 
         setStarredIds(allCards.filter((c) => c.starred).map((c) => c.wordId));
@@ -298,14 +303,19 @@ function PracticeContent() {
     return () => {
       active = false;
     };
-  }, [deckIdParam, sourceParam, settings.unlockAll]);
+  }, [deckIdParam, sourceParam, settings.unlockAll, settings.unlockedLevels]);
 
   const unlockedDecks = useMemo(
     () =>
       allDecks.filter((d) =>
-        isDeckUnlocked(d, progressMap, settings.unlockAll),
+        isDeckUnlocked(
+          d,
+          progressMap,
+          settings.unlockAll,
+          settings.unlockedLevels ?? [],
+        ),
       ),
-    [allDecks, progressMap, settings.unlockAll],
+    [allDecks, progressMap, settings.unlockAll, settings.unlockedLevels],
   );
 
   const filteredUnlockedDecks = useMemo(() => {

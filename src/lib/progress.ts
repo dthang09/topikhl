@@ -1,4 +1,4 @@
-import { UNITS } from '@/data/roadmap';
+import { getUnit, UNITS } from '@/data/roadmap';
 import { db } from './db';
 import type { Deck, Unit, UnitProgress } from './types';
 
@@ -6,6 +6,41 @@ export const UNLOCK_THRESHOLD = 0.8;
 
 export function orderedUnits(units: Unit[] = UNITS): Unit[] {
   return [...units].sort((a, b) => a.level - b.level || a.order - b.order);
+}
+
+export function getCurrentLevel(
+  progress: Record<string, UnitProgress>,
+  unlockedLevels: number[] = [],
+  units: Unit[] = UNITS,
+): number {
+  let highest = 0;
+
+  for (const level of unlockedLevels) {
+    if (Number.isFinite(level) && level > highest) {
+      highest = level;
+    }
+  }
+
+  const sorted = orderedUnits(units);
+  for (let i = 0; i < sorted.length; i++) {
+    const unit = sorted[i];
+    if ((progress[unit.id]?.bestScore ?? 0) >= UNLOCK_THRESHOLD) {
+      if (unit.level > highest) {
+        highest = unit.level;
+      }
+      const next = sorted[i + 1];
+      if (next && next.level > highest) {
+        highest = next.level;
+      }
+    }
+  }
+
+  return highest;
+}
+
+export function recommendedDailyGoal(level: number): number {
+  const clamped = Math.min(6, Math.max(0, Math.floor(Number.isFinite(level) ? level : 0)));
+  return 10 + clamped * 5;
 }
 
 export function isUnlocked(
@@ -16,6 +51,10 @@ export function isUnlocked(
   unlockedLevels: number[] = [],
 ): boolean {
   if (unlockAll) return true;
+
+  const maxSkippedLevel =
+    unlockedLevels.length > 0 ? Math.max(...unlockedLevels) : -1;
+  if (unit.level < maxSkippedLevel) return true;
 
   const sorted = orderedUnits(units);
   const index = sorted.findIndex((u) => u.id === unit.id);
@@ -35,9 +74,14 @@ export function isDeckUnlocked(
   deck: Deck,
   progress: Record<string, UnitProgress>,
   unlockAll: boolean,
+  unlockedLevels: number[] = [],
 ): boolean {
   if (deck.source === 'upload') return true;
   if (unlockAll) return true;
+  const unit = getUnit(deck.id);
+  const maxSkippedLevel =
+    unlockedLevels.length > 0 ? Math.max(...unlockedLevels) : -1;
+  if (unit && unit.level < maxSkippedLevel) return true;
   return (progress[deck.id]?.bestScore ?? 0) >= UNLOCK_THRESHOLD;
 }
 

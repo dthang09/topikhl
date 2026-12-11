@@ -211,9 +211,14 @@ function WorksheetBuilderContent() {
   const unlockedDecks = useMemo(
     () =>
       allDecks.filter((d) =>
-        isDeckUnlocked(d, progressMap, settings.unlockAll),
+        isDeckUnlocked(
+          d,
+          progressMap,
+          settings.unlockAll,
+          settings.unlockedLevels ?? [],
+        ),
       ),
-    [allDecks, progressMap, settings.unlockAll],
+    [allDecks, progressMap, settings.unlockAll, settings.unlockedLevels],
   );
 
   // Respect ?deckId= when unlocked once data is loaded

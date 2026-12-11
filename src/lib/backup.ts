@@ -22,6 +22,10 @@ function sanitizeSettings(raw: Record<string, unknown>): Settings {
     typeof raw.dailyGoal === 'number' && Number.isFinite(raw.dailyGoal) && raw.dailyGoal > 0
       ? Math.round(raw.dailyGoal)
       : DEFAULT_SETTINGS.dailyGoal;
+  const autoDailyGoal =
+    typeof raw.autoDailyGoal === 'boolean'
+      ? raw.autoDailyGoal
+      : (DEFAULT_SETTINGS.autoDailyGoal ?? true);
   const theme = raw.theme === 'dark' || raw.theme === 'light' ? raw.theme : DEFAULT_SETTINGS.theme;
   const fontScale =
     typeof raw.fontScale === 'number' && Number.isFinite(raw.fontScale)
@@ -45,6 +49,7 @@ function sanitizeSettings(raw: Record<string, unknown>): Settings {
 
   return {
     dailyGoal,
+    autoDailyGoal,
     theme,
     fontScale,
     showRomanization,

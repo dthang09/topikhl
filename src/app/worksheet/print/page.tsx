@@ -6,7 +6,8 @@ import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { WorksheetSheet } from '@/components/worksheet/WorksheetSection';
 import { getDeckAsync } from '@/data/roadmap';
 import { db } from '@/lib/db';
-import type { Deck, ReadingResult } from '@/lib/types';
+import type { Deck, ReadingResult, Word } from '@/lib/types';
+import { hydrateWords } from '@/lib/wordMedia';
 import { buildWorksheet, decodeConfig } from '@/lib/worksheet';
 
 function isReadingResult(val: unknown): val is ReadingResult {
@@ -77,7 +78,26 @@ function WorksheetPrintContent() {
       setNotFound(false);
 
       try {
-        const loadedDeck = await getDeckAsync(config.deckId);
+        let loadedDeck: Deck | undefined;
+        if (config.deckId.startsWith('ws-merged:')) {
+          const row = await db.kv.get(config.deckId);
+          if (row && Array.isArray(row.value)) {
+            const words = await hydrateWords(row.value as Word[]);
+            loadedDeck = {
+              id: config.deckId,
+              name: config.title,
+              source: 'upload',
+              words,
+              createdAt: 0,
+            };
+          }
+        } else {
+          const rawDeck = await getDeckAsync(config.deckId);
+          if (rawDeck) {
+            const hydratedWords = await hydrateWords(rawDeck.words);
+            loadedDeck = { ...rawDeck, words: hydratedWords };
+          }
+        }
         if (!active) return;
 
         if (!loadedDeck) {
@@ -198,7 +218,11 @@ function WorksheetPrintContent() {
       <div className="sticky top-0 z-20 mb-6 border-b border-slate-200 bg-white/95 px-4 py-3 shadow-xs backdrop-blur-md print:hidden">
         <div className="mx-auto flex max-w-[210mm] flex-wrap items-center justify-between gap-3">
           <Link
-            href={`/worksheet?deckId=${encodeURIComponent(config.deckId)}`}
+            href={
+              config.deckId.startsWith('ws-merged:')
+                ? '/worksheet'
+                : `/worksheet?deckId=${encodeURIComponent(config.deckId)}`
+            }
             className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-700 transition hover:bg-slate-50"
           >
             ← Quay lại chỉnh sửa

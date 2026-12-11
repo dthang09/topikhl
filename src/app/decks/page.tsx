@@ -1,10 +1,35 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
-import { BUILTIN_DECKS, getUnit } from '@/data/roadmap';
+import { useEffect, useMemo, useState } from 'react';
+import { useSettings } from '@/components/SettingsProvider';
+import { BUILTIN_DECKS, getUnit, UNITS } from '@/data/roadmap';
 import { db } from '@/lib/db';
-import type { Deck } from '@/lib/types';
+import { isDeckUnlocked, isUnlocked } from '@/lib/progress';
+import type { Deck, UnitProgress } from '@/lib/types';
+
+type BuiltinFilter =
+  | 'all'
+  | 'unlocked'
+  | 'hangul'
+  | '1'
+  | '2'
+  | '3'
+  | '4'
+  | '5'
+  | '6';
+
+const BUILTIN_FILTERS: { key: BuiltinFilter; label: string }[] = [
+  { key: 'all', label: 'Tất cả' },
+  { key: 'unlocked', label: 'Đã mở khoá' },
+  { key: 'hangul', label: 'Hangul' },
+  { key: '1', label: 'Cấp 1' },
+  { key: '2', label: 'Cấp 2' },
+  { key: '3', label: 'Cấp 3' },
+  { key: '4', label: 'Cấp 4' },
+  { key: '5', label: 'Cấp 5' },
+  { key: '6', label: 'Cấp 6' },
+];
 
 function formatDate(timestamp: number): string {
   if (!timestamp) return '';
@@ -27,7 +52,12 @@ function getLevelLabel(deckId: string): string {
 }
 
 export default function DecksPage() {
+  const { settings } = useSettings();
   const [uploadedDecks, setUploadedDecks] = useState<Deck[]>([]);
+  const [progressMap, setProgressMap] = useState<Record<string, UnitProgress>>(
+    {},
+  );
+  const [builtinFilter, setBuiltinFilter] = useState<BuiltinFilter>('all');
   const [loading, setLoading] = useState(true);
   const [deleteTarget, setDeleteTarget] = useState<Deck | null>(null);
   const [deleting, setDeleting] = useState(false);
@@ -37,12 +67,20 @@ export default function DecksPage() {
     async function loadDecks() {
       setLoading(true);
       try {
-        const all = await db.decks.toArray();
+        const [all, progressRows] = await Promise.all([
+          db.decks.toArray(),
+          db.progress.toArray(),
+        ]);
         if (!active) return;
         const custom = all
           .filter((d) => d.source === 'upload')
           .sort((a, b) => b.createdAt - a.createdAt);
         setUploadedDecks(custom);
+        const nextProgress: Record<string, UnitProgress> = {};
+        for (const row of progressRows) {
+          nextProgress[row.unitId] = row;
+        }
+        setProgressMap(nextProgress);
       } catch {
         // IndexedDB unavailable
       } finally {
@@ -54,6 +92,28 @@ export default function DecksPage() {
       active = false;
     };
   }, []);
+
+  const unlockedBuiltinCount = useMemo(
+    () =>
+      BUILTIN_DECKS.filter((deck) =>
+        isDeckUnlocked(deck, progressMap, settings.unlockAll),
+      ).length,
+    [progressMap, settings.unlockAll],
+  );
+
+  const filteredBuiltinDecks = useMemo(() => {
+    return BUILTIN_DECKS.filter((deck) => {
+      if (builtinFilter === 'all') return true;
+      if (builtinFilter === 'unlocked') {
+        return isDeckUnlocked(deck, progressMap, settings.unlockAll);
+      }
+      const unit = getUnit(deck.id);
+      if (builtinFilter === 'hangul') {
+        return unit?.kind === 'hangul';
+      }
+      return unit?.kind === 'vocab' && String(unit.level) === builtinFilter;
+    });
+  }, [builtinFilter, progressMap, settings.unlockAll]);
 
   const handleConfirmDelete = async () => {
     if (!deleteTarget || deleting) return;
@@ -186,68 +246,166 @@ export default function DecksPage() {
 
       {/* Built-in decks */}
       <section className="space-y-4">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-lg font-bold text-slate-900 dark:text-white">
             Bộ từ có sẵn
           </h2>
           <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
-            {BUILTIN_DECKS.length} bộ từ
+            {unlockedBuiltinCount}/{BUILTIN_DECKS.length} đã mở khoá
           </span>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2">
-          {BUILTIN_DECKS.map((deck) => (
-            <div
-              key={deck.id}
-              className="flex flex-col justify-between gap-4 rounded-3xl border border-slate-200/90 bg-white p-5 shadow-xs transition hover:border-indigo-200 hover:shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:hover:border-indigo-500/40"
-            >
-              <div className="flex items-start justify-between gap-3">
-                <div className="min-w-0">
-                  <Link
-                    href={`/decks/${encodeURIComponent(deck.id)}`}
-                    className="block truncate text-base font-bold text-slate-900 hover:text-indigo-600 dark:text-white dark:hover:text-indigo-400"
-                  >
-                    {deck.name}
-                  </Link>
-                  <p className="mt-1 text-xs font-medium text-slate-500 dark:text-slate-400">
-                    {deck.words.length} từ
-                  </p>
-                </div>
-
-                <span className="shrink-0 rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
-                  {getLevelLabel(deck.id)}
-                </span>
-              </div>
-
-              <div className="flex flex-wrap gap-2">
-                <Link
-                  href={`/decks/${encodeURIComponent(deck.id)}`}
-                  className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
-                >
-                  Xem bộ từ
-                </Link>
-                <Link
-                  href={`/learn/${encodeURIComponent(deck.id)}`}
-                  className="rounded-xl bg-indigo-50 px-3 py-1.5 text-xs font-bold text-indigo-700 transition hover:bg-indigo-100 dark:bg-indigo-500/15 dark:text-indigo-300 dark:hover:bg-indigo-500/25"
-                >
-                  Flashcard
-                </Link>
-                <Link
-                  href={`/practice?deckId=${encodeURIComponent(deck.id)}`}
-                  className="rounded-xl bg-teal-50 px-3 py-1.5 text-xs font-bold text-teal-700 transition hover:bg-teal-100 dark:bg-teal-500/15 dark:text-teal-300 dark:hover:bg-teal-500/25"
-                >
-                  Luyện tập
-                </Link>
-                <Link
-                  href={`/worksheet?deckId=${encodeURIComponent(deck.id)}`}
-                  className="rounded-xl bg-amber-50 px-3 py-1.5 text-xs font-bold text-amber-800 transition hover:bg-amber-100 dark:bg-amber-500/15 dark:text-amber-300 dark:hover:bg-amber-500/25"
-                >
-                  Tạo phiếu
-                </Link>
-              </div>
-            </div>
-          ))}
+        {/* Filter bar */}
+        <div className="flex flex-wrap gap-1.5">
+          {BUILTIN_FILTERS.map((f) => {
+            const active = builtinFilter === f.key;
+            return (
+              <button
+                key={f.key}
+                type="button"
+                onClick={() => setBuiltinFilter(f.key)}
+                className={`rounded-xl border px-3 py-1.5 text-xs font-bold transition ${
+                  active
+                    ? 'border-indigo-600 bg-indigo-600 text-white dark:border-indigo-500 dark:bg-indigo-500'
+                    : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800'
+                }`}
+              >
+                {f.label}
+              </button>
+            );
+          })}
         </div>
+
+        {filteredBuiltinDecks.length === 0 ? (
+          <div className="rounded-3xl border border-dashed border-slate-300 bg-white/70 p-8 text-center dark:border-slate-700 dark:bg-slate-900/60">
+            <p className="text-sm font-bold text-slate-700 dark:text-slate-200">
+              {builtinFilter === 'unlocked'
+                ? 'Bạn chưa mở khoá bộ từ có sẵn nào'
+                : 'Không có bộ từ nào trong mục này'}
+            </p>
+            {builtinFilter === 'unlocked' && (
+              <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                Vượt qua bài kiểm tra ≥ 80% trên lộ trình học để mở khoá bộ từ tương ứng.
+              </p>
+            )}
+          </div>
+        ) : (
+          <div className="grid gap-4 sm:grid-cols-2">
+            {filteredBuiltinDecks.map((deck) => {
+              const unlocked = isDeckUnlocked(
+                deck,
+                progressMap,
+                settings.unlockAll,
+              );
+              const unit = getUnit(deck.id);
+              const roadmapUnlocked = unit
+                ? isUnlocked(
+                    unit,
+                    progressMap,
+                    settings.unlockAll,
+                    UNITS,
+                    settings.unlockedLevels,
+                  )
+                : false;
+
+              if (!unlocked) {
+                return (
+                  <div
+                    key={deck.id}
+                    className="flex flex-col justify-between gap-4 rounded-3xl border border-slate-200/70 bg-slate-50/80 p-5 opacity-75 dark:border-slate-800/80 dark:bg-slate-900/50"
+                  >
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <p className="truncate text-base font-bold text-slate-600 dark:text-slate-300">
+                          {deck.name}
+                        </p>
+                        <p className="mt-1 text-xs font-medium text-slate-400 dark:text-slate-500">
+                          {deck.words.length} từ
+                        </p>
+                      </div>
+
+                      <div className="flex shrink-0 items-center gap-1.5">
+                        <span className="rounded-full bg-amber-100/80 px-2.5 py-1 text-[11px] font-bold text-amber-800 dark:bg-amber-500/15 dark:text-amber-300">
+                          🔒 Chưa vượt qua
+                        </span>
+                        <span className="rounded-full bg-slate-200/80 px-2.5 py-1 text-[11px] font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-400">
+                          {getLevelLabel(deck.id)}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div>
+                      {roadmapUnlocked ? (
+                        <Link
+                          href={`/learn/${encodeURIComponent(deck.id)}`}
+                          className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-50 px-3 py-1.5 text-xs font-bold text-indigo-700 transition hover:bg-indigo-100 dark:bg-indigo-500/15 dark:text-indigo-300 dark:hover:bg-indigo-500/25"
+                        >
+                          Học bài này để mở khoá →
+                        </Link>
+                      ) : (
+                        <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                          Vượt qua bài kiểm tra ≥ 80% trên lộ trình để mở khoá
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                );
+              }
+
+              return (
+                <div
+                  key={deck.id}
+                  className="flex flex-col justify-between gap-4 rounded-3xl border border-slate-200/90 bg-white p-5 shadow-xs transition hover:border-indigo-200 hover:shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:hover:border-indigo-500/40"
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <Link
+                        href={`/decks/${encodeURIComponent(deck.id)}`}
+                        className="block truncate text-base font-bold text-slate-900 hover:text-indigo-600 dark:text-white dark:hover:text-indigo-400"
+                      >
+                        {deck.name}
+                      </Link>
+                      <p className="mt-1 text-xs font-medium text-slate-500 dark:text-slate-400">
+                        {deck.words.length} từ
+                      </p>
+                    </div>
+
+                    <span className="shrink-0 rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                      {getLevelLabel(deck.id)}
+                    </span>
+                  </div>
+
+                  <div className="flex flex-wrap gap-2">
+                    <Link
+                      href={`/decks/${encodeURIComponent(deck.id)}`}
+                      className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+                    >
+                      Xem bộ từ
+                    </Link>
+                    <Link
+                      href={`/learn/${encodeURIComponent(deck.id)}`}
+                      className="rounded-xl bg-indigo-50 px-3 py-1.5 text-xs font-bold text-indigo-700 transition hover:bg-indigo-100 dark:bg-indigo-500/15 dark:text-indigo-300 dark:hover:bg-indigo-500/25"
+                    >
+                      Flashcard
+                    </Link>
+                    <Link
+                      href={`/practice?deckId=${encodeURIComponent(deck.id)}`}
+                      className="rounded-xl bg-teal-50 px-3 py-1.5 text-xs font-bold text-teal-700 transition hover:bg-teal-100 dark:bg-teal-500/15 dark:text-teal-300 dark:hover:bg-teal-500/25"
+                    >
+                      Luyện tập
+                    </Link>
+                    <Link
+                      href={`/worksheet?deckId=${encodeURIComponent(deck.id)}`}
+                      className="rounded-xl bg-amber-50 px-3 py-1.5 text-xs font-bold text-amber-800 transition hover:bg-amber-100 dark:bg-amber-500/15 dark:text-amber-300 dark:hover:bg-amber-500/25"
+                    >
+                      Tạo phiếu
+                    </Link>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
       </section>
 
       {/* Delete confirmation modal */}

@@ -3,12 +3,13 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { UNITS } from '@/data/roadmap';
 import { db } from '@/lib/db';
 import {
+  isDeckUnlocked,
   isUnlocked,
   markUnitLearned,
   orderedUnits,
   saveQuizScore,
 } from '@/lib/progress';
-import type { Unit, UnitProgress } from '@/lib/types';
+import type { Deck, Unit, UnitProgress } from '@/lib/types';
 
 describe('orderedUnits', () => {
   it('sorts units by level ascending, then order ascending', () => {
@@ -95,6 +96,65 @@ describe('isUnlocked', () => {
     expect(isUnlocked(l2u1, {}, false, UNITS, [2])).toBe(true);
     expect(isUnlocked(l2u2, {}, false, UNITS, [2])).toBe(false);
     expect(isUnlocked(firstLevel1Unit, {}, false, UNITS, [2])).toBe(false);
+  });
+});
+
+describe('isDeckUnlocked', () => {
+  const uploadDeck: Deck = {
+    id: 'upload-1',
+    name: 'My Uploaded Deck',
+    source: 'upload',
+    words: [],
+    createdAt: 1,
+  };
+
+  const builtinDeck: Deck = {
+    id: 'u1-greetings',
+    name: 'Chào hỏi',
+    source: 'builtin',
+    words: [],
+    createdAt: 0,
+  };
+
+  it('always unlocks uploaded decks regardless of progress or unlockAll', () => {
+    expect(isDeckUnlocked(uploadDeck, {}, false)).toBe(true);
+  });
+
+  it('keeps builtin decks locked when unpassed or below 0.8', () => {
+    expect(isDeckUnlocked(builtinDeck, {}, false)).toBe(false);
+    expect(
+      isDeckUnlocked(
+        builtinDeck,
+        {
+          [builtinDeck.id]: {
+            unitId: builtinDeck.id,
+            learned: true,
+            bestScore: 0.7,
+          },
+        },
+        false,
+      ),
+    ).toBe(false);
+  });
+
+  it('unlocks builtin decks when bestScore reaches 0.8 or higher', () => {
+    expect(
+      isDeckUnlocked(
+        builtinDeck,
+        {
+          [builtinDeck.id]: {
+            unitId: builtinDeck.id,
+            learned: true,
+            bestScore: 0.8,
+          },
+        },
+        false,
+      ),
+    ).toBe(true);
+  });
+
+  it('unlocks builtin decks when unlockAll is true', () => {
+    expect(isDeckUnlocked(builtinDeck, {}, true)).toBe(true);
   });
 });
 

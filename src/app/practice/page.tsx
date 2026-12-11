@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useMemo, useState } from 'react';
 import { AiDeckGenerator } from '@/components/AiDeckGenerator';
@@ -20,10 +21,12 @@ import {
   type Section,
 } from '@/lib/exercises';
 import { getRecentMistakeIds } from '@/lib/mistakes';
+import { isDeckUnlocked } from '@/lib/progress';
 import { localDate } from '@/lib/srs';
 import { logActivity } from '@/lib/streak';
 import { hasKoreanVoice } from '@/lib/tts';
-import type { Deck, ReadingResult, Word } from '@/lib/types';
+import type { Deck, ReadingResult, UnitProgress, Word } from '@/lib/types';
+import { getWordMediaMap, hydrateWords } from '@/lib/wordMedia';
 
 type SourceKind = 'deck' | 'starred' | 'due' | 'mistakes' | 'ai';
 
@@ -54,13 +57,45 @@ function isReadingResult(val: unknown): val is ReadingResult {
   return typeof obj.passage === 'string' && Array.isArray(obj.questions);
 }
 
-function inferDeckLevel(deck?: Deck): 1 | 2 | 3 | 4 | 5 | 6 {
-  if (!deck) return 1;
+function inferDecksLevel(decks: Deck[]): 1 | 2 | 3 | 4 | 5 | 6 {
+  let maxLevel = 1;
+  for (const deck of decks) {
+    const unit = getUnit(deck.id);
+    if (unit && unit.level > maxLevel) {
+      maxLevel = unit.level;
+    } else {
+      const match = deck.name.match(/TOPIK\s+([1-6])/i);
+      if (match) {
+        const lvl = Number(match[1]);
+        if (lvl > maxLevel) maxLevel = lvl;
+      }
+    }
+  }
+  return Math.min(6, Math.max(1, maxLevel)) as 1 | 2 | 3 | 4 | 5 | 6;
+}
+
+function getDeckBadge(deck: Deck): string {
+  if (deck.source === 'upload') return 'Của bạn';
   const unit = getUnit(deck.id);
-  if (unit) return Math.min(6, Math.max(1, unit.level)) as 1 | 2 | 3 | 4 | 5 | 6;
-  const match = deck.name.match(/TOPIK\s+([1-6])/i);
-  if (match) return Number(match[1]) as 1 | 2 | 3 | 4 | 5 | 6;
-  return 1;
+  if (!unit) return 'Có sẵn';
+  if (unit.kind === 'hangul') return 'Hangul';
+  return `Cấp ${unit.level}`;
+}
+
+function mergeUniqueWords(decks: Deck[]): Word[] {
+  const seenIds = new Set<string>();
+  const seenKorean = new Set<string>();
+  const result: Word[] = [];
+  for (const deck of decks) {
+    for (const w of deck.words) {
+      const koKey = w.korean.trim();
+      if (seenIds.has(w.id) || (koKey && seenKorean.has(koKey))) continue;
+      seenIds.add(w.id);
+      if (koKey) seenKorean.add(koKey);
+      result.push(w);
+    }
+  }
+  return result;
 }
 
 function defaultSectionsFor(words: Word[], hasVoice: boolean): Section[] {
@@ -113,6 +148,9 @@ function PracticeContent() {
   const sourceParam = searchParams.get('source');
 
   const [allDecks, setAllDecks] = useState<Deck[]>(BUILTIN_DECKS);
+  const [progressMap, setProgressMap] = useState<Record<string, UnitProgress>>(
+    {},
+  );
   const [starredIds, setStarredIds] = useState<string[]>([]);
   const [dueIds, setDueIds] = useState<string[]>([]);
   const [mistakeIds, setMistakeIds] = useState<string[]>([]);
@@ -122,9 +160,8 @@ function PracticeContent() {
   const [voiceChecked, setVoiceChecked] = useState(false);
 
   const [sourceKind, setSourceKind] = useState<SourceKind>('deck');
-  const [selectedDeckId, setSelectedDeckId] = useState<string>(
-    BUILTIN_DECKS[0]?.id ?? '',
-  );
+  const [selectedDeckIds, setSelectedDeckIds] = useState<string[]>([]);
+  const [deckSearch, setDeckSearch] = useState('');
   const [customWordIds, setCustomWordIds] = useState<string[] | null>(null);
   const [showWordPicker, setShowWordPicker] = useState(false);
 
@@ -163,23 +200,52 @@ function PracticeContent() {
     async function load() {
       try {
         const today = localDate();
-        const [uploadedDecks, allCards, recentMistakes, savedRow] =
-          await Promise.all([
-            db.decks.toArray(),
-            db.cards.toArray(),
-            getRecentMistakeIds(today),
-            db.kv.get(LAST_PRACTICE_KEY),
-          ]);
+        const [
+          uploadedDecks,
+          allCards,
+          recentMistakes,
+          savedRow,
+          progressRows,
+          mediaMap,
+        ] = await Promise.all([
+          db.decks.toArray(),
+          db.cards.toArray(),
+          getRecentMistakeIds(today),
+          db.kv.get(LAST_PRACTICE_KEY),
+          db.progress.toArray(),
+          getWordMediaMap(),
+        ]);
 
         if (!active) return;
 
-        const mergedDecks = [
-          ...BUILTIN_DECKS,
+        const nextProgress: Record<string, UnitProgress> = {};
+        for (const row of progressRows) {
+          nextProgress[row.unitId] = row;
+        }
+        setProgressMap(nextProgress);
+
+        const rawMerged = [
           ...uploadedDecks.filter(
-            (d) => !BUILTIN_DECKS.some((b) => b.id === d.id),
+            (d) =>
+              d.source === 'upload' &&
+              !BUILTIN_DECKS.some((b) => b.id === d.id),
           ),
+          ...BUILTIN_DECKS,
         ];
-        setAllDecks(mergedDecks);
+
+        const hydratedDecks = await Promise.all(
+          rawMerged.map(async (d) => ({
+            ...d,
+            words: await hydrateWords(d.words, mediaMap),
+          })),
+        );
+        if (!active) return;
+
+        setAllDecks(hydratedDecks);
+
+        const initialUnlocked = hydratedDecks.filter((d) =>
+          isDeckUnlocked(d, nextProgress, settings.unlockAll),
+        );
 
         setStarredIds(allCards.filter((c) => c.starred).map((c) => c.wordId));
         setDueIds(allCards.filter((c) => c.due <= today).map((c) => c.wordId));
@@ -196,9 +262,9 @@ function PracticeContent() {
           setOrder(saved.order);
         }
 
-        if (deckIdParam && mergedDecks.some((d) => d.id === deckIdParam)) {
+        if (deckIdParam && initialUnlocked.some((d) => d.id === deckIdParam)) {
           setSourceKind('deck');
-          setSelectedDeckId(deckIdParam);
+          setSelectedDeckIds([deckIdParam]);
           setCustomWordIds(null);
         } else if (
           sourceParam === 'starred' ||
@@ -211,11 +277,15 @@ function PracticeContent() {
           setSourceKind(savedSource.kind);
           if (
             savedSource.kind === 'deck' &&
-            mergedDecks.some((d) => d.id === savedSource.deckId)
+            initialUnlocked.some((d) => d.id === savedSource.deckId)
           ) {
-            setSelectedDeckId(savedSource.deckId);
+            setSelectedDeckIds([savedSource.deckId]);
             setCustomWordIds(savedSource.wordIds ?? null);
+          } else if (initialUnlocked.length > 0) {
+            setSelectedDeckIds([initialUnlocked[0].id]);
           }
+        } else if (initialUnlocked.length > 0) {
+          setSelectedDeckIds([initialUnlocked[0].id]);
         }
       } catch {
         // IndexedDB unavailable; keep defaults
@@ -228,7 +298,21 @@ function PracticeContent() {
     return () => {
       active = false;
     };
-  }, [deckIdParam, sourceParam]);
+  }, [deckIdParam, sourceParam, settings.unlockAll]);
+
+  const unlockedDecks = useMemo(
+    () =>
+      allDecks.filter((d) =>
+        isDeckUnlocked(d, progressMap, settings.unlockAll),
+      ),
+    [allDecks, progressMap, settings.unlockAll],
+  );
+
+  const filteredUnlockedDecks = useMemo(() => {
+    const q = deckSearch.trim().toLowerCase();
+    if (!q) return unlockedDecks;
+    return unlockedDecks.filter((d) => d.name.toLowerCase().includes(q));
+  }, [unlockedDecks, deckSearch]);
 
   const wordLookup = useMemo(() => {
     const map = new Map<string, Word>();
@@ -242,18 +326,24 @@ function PracticeContent() {
     return map;
   }, [allDecks]);
 
-  const activeDeck = useMemo(
-    () => allDecks.find((d) => d.id === selectedDeckId) ?? allDecks[0],
-    [allDecks, selectedDeckId],
-  );
+  const activeSelectedDecks = useMemo(() => {
+    const idSet = new Set(selectedDeckIds);
+    return unlockedDecks.filter((d) => idSet.has(d.id));
+  }, [unlockedDecks, selectedDeckIds]);
+
+  const activeDeck =
+    activeSelectedDecks.length === 1 ? activeSelectedDecks[0] : undefined;
 
   const selectedWords = useMemo<Word[]>(() => {
     if (sourceKind === 'ai') return [];
     if (sourceKind === 'deck') {
-      if (!activeDeck) return [];
-      if (!customWordIds) return activeDeck.words;
-      const allowed = new Set(customWordIds);
-      return activeDeck.words.filter((w) => allowed.has(w.id));
+      if (activeSelectedDecks.length === 0) return [];
+      if (activeDeck) {
+        if (!customWordIds) return activeDeck.words;
+        const allowed = new Set(customWordIds);
+        return activeDeck.words.filter((w) => allowed.has(w.id));
+      }
+      return mergeUniqueWords(activeSelectedDecks);
     }
 
     const ids =
@@ -271,6 +361,7 @@ function PracticeContent() {
     return result;
   }, [
     sourceKind,
+    activeSelectedDecks,
     activeDeck,
     customWordIds,
     starredIds,
@@ -314,6 +405,17 @@ function PracticeContent() {
     }
   };
 
+  const handleToggleDeck = (deckId: string) => {
+    setSelectedDeckIds((prev) =>
+      prev.includes(deckId)
+        ? prev.filter((id) => id !== deckId)
+        : [...prev, deckId],
+    );
+    setCustomWordIds(null);
+    setShowWordPicker(false);
+    setEnrichError(null);
+  };
+
   const handleToggleWord = (wordId: string) => {
     if (!activeDeck) return;
     const currentSet = new Set(
@@ -329,11 +431,14 @@ function PracticeContent() {
 
   const handleStart = async () => {
     if (sourceKind === 'ai' || starting) return;
+    const hydratedSelectedWords = await hydrateWords(selectedWords);
     const chosenSections =
       validSections.length > 0
         ? validSections
-        : defaultSectionsFor(selectedWords, hasVoice);
-    if (selectedWords.length === 0 || chosenSections.length === 0) return;
+        : defaultSectionsFor(hydratedSelectedWords, hasVoice);
+    if (hydratedSelectedWords.length === 0 || chosenSections.length === 0) {
+      return;
+    }
 
     setStartError(null);
     const wantsReading = chosenSections.some((s) => s.type === 'reading');
@@ -343,17 +448,24 @@ function PracticeContent() {
       setStarting(true);
       try {
         const cacheId =
-          sourceKind === 'deck' && activeDeck ? activeDeck.id : sourceKind;
+          sourceKind === 'deck' && activeSelectedDecks.length > 0
+            ? activeSelectedDecks
+                .map((d) => d.id)
+                .sort()
+                .join('+')
+            : sourceKind;
         const readingKey = `reading:${cacheId}`;
         const cachedRow = await db.kv.get(readingKey);
         let readingResult: ReadingResult;
         if (cachedRow && isReadingResult(cachedRow.value)) {
           readingResult = cachedRow.value;
         } else {
-          const level = inferDeckLevel(
-            sourceKind === 'deck' ? activeDeck : undefined,
+          const level = inferDecksLevel(
+            sourceKind === 'deck' ? activeSelectedDecks : [],
           );
-          const koreanWords = selectedWords.slice(0, 12).map((w) => w.korean);
+          const koreanWords = hydratedSelectedWords
+            .slice(0, 12)
+            .map((w) => w.korean);
           readingResult = await aiReading(koreanWords, level);
           await db.kv.put({ key: readingKey, value: readingResult });
         }
@@ -384,8 +496,8 @@ function PracticeContent() {
         sourceKind === 'deck'
           ? {
               kind: 'deck',
-              deckId: activeDeck?.id ?? '',
-              ...(customWordIds ? { wordIds: customWordIds } : {}),
+              deckId: activeDeck?.id ?? activeSelectedDecks[0]?.id ?? '',
+              ...(activeDeck && customWordIds ? { wordIds: customWordIds } : {}),
             }
           : { kind: sourceKind },
       sections: chosenSections,
@@ -396,7 +508,7 @@ function PracticeContent() {
 
     await db.kv.put({ key: LAST_PRACTICE_KEY, value: config });
 
-    const generated = generateExercises(selectedWords, chosenSections, {
+    const generated = generateExercises(hydratedSelectedWords, chosenSections, {
       seed,
       direction,
       order,
@@ -508,8 +620,8 @@ function PracticeContent() {
         {sourceKind === 'ai' && (
           <AiDeckGenerator
             onDeckCreated={(deck, reading) => {
-              setAllDecks((prev) => [...prev, deck]);
-              setSelectedDeckId(deck.id);
+              setAllDecks((prev) => [deck, ...prev]);
+              setSelectedDeckIds([deck.id]);
               setCustomWordIds(null);
               setSourceKind('deck');
               setSections(
@@ -519,117 +631,227 @@ function PracticeContent() {
           />
         )}
 
-        {sourceKind === 'deck' && activeDeck && (
+        {sourceKind === 'deck' && (
           <div className="space-y-3 pt-1">
-            <div className="flex flex-wrap items-center gap-3">
-              <select
-                value={activeDeck.id}
-                onChange={(e) => {
-                  setSelectedDeckId(e.target.value);
-                  setCustomWordIds(null);
-                  setEnrichError(null);
-                }}
-                aria-label="Chọn bộ từ vựng"
-                className="min-w-0 flex-1 rounded-2xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-900 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
-              >
-                {allDecks.map((deck) => (
-                  <option key={deck.id} value={deck.id}>
-                    {deck.name} ({deck.words.length} từ)
-                  </option>
-                ))}
-              </select>
-
-              <button
-                type="button"
-                onClick={() => setShowWordPicker((prev) => !prev)}
-                className="rounded-2xl border border-slate-200 px-3.5 py-2.5 text-xs font-bold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
-              >
-                {showWordPicker ? 'Ẩn chọn từng từ' : 'Chọn từng từ'}
-              </button>
-            </div>
-
-            {activeDeckNeedsEnrich && (
-              <div className="space-y-1.5">
-                <button
-                  type="button"
-                  disabled={enrichLoading}
-                  onClick={() => {
-                    void handleEnrichActiveDeck();
-                  }}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-bold text-indigo-700 transition hover:bg-indigo-100 disabled:opacity-60 dark:border-indigo-500/30 dark:bg-indigo-500/15 dark:text-indigo-200"
-                >
-                  {enrichLoading ? (
-                    <>
-                      <span
-                        aria-hidden="true"
-                        className="inline-block h-3 w-3 animate-spin rounded-full border-2 border-indigo-600 border-t-transparent dark:border-indigo-300"
-                      />
-                      <span>Đang bổ sung câu điền từ &amp; gợi ý tranh...</span>
-                    </>
-                  ) : (
-                    <span>✨ Tự động bổ sung câu điền từ &amp; gợi ý tranh</span>
-                  )}
-                </button>
-                {enrichError && (
-                  <p
-                    role="alert"
-                    className="text-xs font-semibold text-rose-600 dark:text-rose-400"
+            {unlockedDecks.length === 0 ? (
+              <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50/80 p-5 text-center dark:border-slate-700 dark:bg-slate-950/40">
+                <p className="text-sm font-bold text-slate-800 dark:text-slate-100">
+                  Bạn chưa có bộ từ nào được mở khoá
+                </p>
+                <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                  Vượt qua bài kiểm tra ≥ 80% trên lộ trình học, tải lên bộ từ
+                  riêng hoặc tự động sinh bộ từ mới.
+                </p>
+                <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+                  <Link
+                    href="/"
+                    className="rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-bold text-white transition hover:bg-indigo-700"
                   >
-                    {enrichError}
-                  </p>
-                )}
+                    Học lộ trình
+                  </Link>
+                  <Link
+                    href="/decks/import"
+                    className="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                  >
+                    Tải lên bộ từ
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() => setSourceKind('ai')}
+                    className="rounded-xl bg-amber-50 px-3.5 py-2 text-xs font-bold text-amber-800 transition hover:bg-amber-100 dark:bg-amber-500/15 dark:text-amber-300"
+                  >
+                    ✨ Tự động sinh từ mới
+                  </button>
+                </div>
               </div>
-            )}
+            ) : (
+              <>
+                <div className="flex flex-wrap items-center gap-2">
+                  <input
+                    type="search"
+                    value={deckSearch}
+                    onChange={(e) => setDeckSearch(e.target.value)}
+                    placeholder="Tìm bộ từ đã mở khoá..."
+                    className="min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-900 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSelectedDeckIds(unlockedDecks.map((d) => d.id));
+                      setCustomWordIds(null);
+                      setShowWordPicker(false);
+                    }}
+                    className="rounded-xl border border-indigo-200 bg-indigo-50 px-3 py-2 text-xs font-bold text-indigo-700 transition hover:bg-indigo-100 dark:border-indigo-500/30 dark:bg-indigo-500/15 dark:text-indigo-300"
+                  >
+                    Chọn tất cả đã mở khoá
+                  </button>
+                  <button
+                    type="button"
+                    disabled={selectedDeckIds.length === 0}
+                    onClick={() => {
+                      setSelectedDeckIds([]);
+                      setCustomWordIds(null);
+                      setShowWordPicker(false);
+                    }}
+                    className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-600 transition hover:bg-slate-50 disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
+                  >
+                    Bỏ chọn
+                  </button>
+                </div>
 
-            {showWordPicker && (
-              <div className="space-y-2 rounded-2xl border border-slate-200 bg-slate-50/70 p-3 dark:border-slate-800 dark:bg-slate-800/50">
-                <div className="flex items-center justify-between text-xs">
-                  <span className="font-semibold text-slate-600 dark:text-slate-300">
-                    Đánh dấu các từ muốn luyện:
+                <div className="max-h-52 space-y-1.5 overflow-y-auto rounded-2xl border border-slate-200 bg-slate-50/70 p-2.5 dark:border-slate-800 dark:bg-slate-950/40">
+                  {filteredUnlockedDecks.length === 0 ? (
+                    <p className="py-4 text-center text-xs text-slate-500 dark:text-slate-400">
+                      Không tìm thấy bộ từ phù hợp.
+                    </p>
+                  ) : (
+                    filteredUnlockedDecks.map((deck) => {
+                      const checked = selectedDeckIds.includes(deck.id);
+                      return (
+                        <label
+                          key={deck.id}
+                          className={`flex cursor-pointer items-center justify-between gap-2 rounded-xl border px-3 py-2 text-xs transition ${
+                            checked
+                              ? 'border-indigo-300 bg-indigo-50/70 dark:border-indigo-500/40 dark:bg-indigo-500/15'
+                              : 'border-transparent bg-white hover:border-slate-200 dark:bg-slate-900 dark:hover:border-slate-700'
+                          }`}
+                        >
+                          <span className="flex min-w-0 items-center gap-2">
+                            <input
+                              type="checkbox"
+                              checked={checked}
+                              onChange={() => handleToggleDeck(deck.id)}
+                              className="h-4 w-4 shrink-0 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+                            />
+                            <span className="truncate font-bold text-slate-900 dark:text-white">
+                              {deck.name}
+                            </span>
+                          </span>
+                          <span className="flex shrink-0 items-center gap-1.5">
+                            <span className="rounded-md bg-slate-100 px-1.5 py-0.5 text-[10px] font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                              {getDeckBadge(deck)}
+                            </span>
+                            <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                              {deck.words.length} từ
+                            </span>
+                          </span>
+                        </label>
+                      );
+                    })
+                  )}
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    Đã chọn{' '}
+                    <strong className="text-indigo-700 dark:text-indigo-300">
+                      {activeSelectedDecks.length} bộ từ
+                    </strong>{' '}
+                    ·{' '}
+                    <strong className="text-slate-900 dark:text-white">
+                      {selectedWords.length} từ vựng
+                    </strong>
                   </span>
-                  <div className="flex gap-2">
+                  {activeDeck && (
                     <button
                       type="button"
-                      onClick={() => setCustomWordIds(null)}
-                      className="font-bold text-indigo-600 hover:underline dark:text-indigo-400"
+                      onClick={() => setShowWordPicker((prev) => !prev)}
+                      className="rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-bold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
                     >
-                      Chọn tất cả
+                      {showWordPicker ? 'Ẩn chọn từng từ' : 'Chọn từng từ'}
                     </button>
-                    <button
-                      type="button"
-                      onClick={() => setCustomWordIds([])}
-                      className="font-bold text-slate-500 hover:underline dark:text-slate-400"
-                    >
-                      Bỏ chọn hết
-                    </button>
-                  </div>
+                  )}
                 </div>
-                <div className="grid max-h-48 grid-cols-2 gap-1.5 overflow-y-auto sm:grid-cols-3">
-                  {activeDeck.words.map((w) => {
-                    const checked =
-                      customWordIds === null || customWordIds.includes(w.id);
-                    return (
-                      <label
-                        key={w.id}
-                        className="flex cursor-pointer items-center gap-2 rounded-xl bg-white px-2.5 py-1.5 text-xs dark:bg-slate-900"
+
+                {activeDeckNeedsEnrich && (
+                  <div className="space-y-1.5">
+                    <button
+                      type="button"
+                      disabled={enrichLoading}
+                      onClick={() => {
+                        void handleEnrichActiveDeck();
+                      }}
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-bold text-indigo-700 transition hover:bg-indigo-100 disabled:opacity-60 dark:border-indigo-500/30 dark:bg-indigo-500/15 dark:text-indigo-200"
+                    >
+                      {enrichLoading ? (
+                        <>
+                          <span
+                            aria-hidden="true"
+                            className="inline-block h-3 w-3 animate-spin rounded-full border-2 border-indigo-600 border-t-transparent dark:border-indigo-300"
+                          />
+                          <span>
+                            Đang bổ sung câu điền từ &amp; gợi ý tranh...
+                          </span>
+                        </>
+                      ) : (
+                        <span>
+                          ✨ Tự động bổ sung câu điền từ &amp; gợi ý tranh
+                        </span>
+                      )}
+                    </button>
+                    {enrichError && (
+                      <p
+                        role="alert"
+                        className="text-xs font-semibold text-rose-600 dark:text-rose-400"
                       >
-                        <input
-                          type="checkbox"
-                          checked={checked}
-                          onChange={() => handleToggleWord(w.id)}
-                          className="h-3.5 w-3.5 rounded border-slate-300 text-indigo-600"
-                        />
-                        <span lang="ko" className="truncate font-bold">
-                          {w.korean}
-                        </span>
-                        <span className="truncate text-slate-500 dark:text-slate-400">
-                          {w.meaning}
-                        </span>
-                      </label>
-                    );
-                  })}
-                </div>
-              </div>
+                        {enrichError}
+                      </p>
+                    )}
+                  </div>
+                )}
+
+                {showWordPicker && activeDeck && (
+                  <div className="space-y-2 rounded-2xl border border-slate-200 bg-slate-50/70 p-3 dark:border-slate-800 dark:bg-slate-800/50">
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="font-semibold text-slate-600 dark:text-slate-300">
+                        Đánh dấu các từ muốn luyện:
+                      </span>
+                      <div className="flex gap-2">
+                        <button
+                          type="button"
+                          onClick={() => setCustomWordIds(null)}
+                          className="font-bold text-indigo-600 hover:underline dark:text-indigo-400"
+                        >
+                          Chọn tất cả
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setCustomWordIds([])}
+                          className="font-bold text-slate-500 hover:underline dark:text-slate-400"
+                        >
+                          Bỏ chọn hết
+                        </button>
+                      </div>
+                    </div>
+                    <div className="grid max-h-48 grid-cols-2 gap-1.5 overflow-y-auto sm:grid-cols-3">
+                      {activeDeck.words.map((w) => {
+                        const checked =
+                          customWordIds === null ||
+                          customWordIds.includes(w.id);
+                        return (
+                          <label
+                            key={w.id}
+                            className="flex cursor-pointer items-center gap-2 rounded-xl bg-white px-2.5 py-1.5 text-xs dark:bg-slate-900"
+                          >
+                            <input
+                              type="checkbox"
+                              checked={checked}
+                              onChange={() => handleToggleWord(w.id)}
+                              className="h-3.5 w-3.5 rounded border-slate-300 text-indigo-600"
+                            />
+                            <span lang="ko" className="truncate font-bold">
+                              {w.korean}
+                            </span>
+                            <span className="truncate text-slate-500 dark:text-slate-400">
+                              {w.meaning}
+                            </span>
+                          </label>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+              </>
             )}
           </div>
         )}

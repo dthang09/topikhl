@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useMemo, useState } from 'react';
 import { ExercisePicker } from '@/components/ExercisePicker';
+import { useSettings } from '@/components/SettingsProvider';
 import { AnswerKey } from '@/components/worksheet/AnswerKey';
 import { WorksheetSheet } from '@/components/worksheet/WorksheetSection';
 import { BUILTIN_DECKS, getUnit } from '@/data/roadmap';
@@ -11,13 +12,14 @@ import {
   AiClientError,
   aiGenerateVocab,
   aiReading,
-  enrichDeck,
   generateDeckImages,
+  prepareWordsForExam,
 } from '@/lib/aiClient';
 import { db } from '@/lib/db';
 import type { Direction, Section } from '@/lib/exercises';
+import { isDeckUnlocked } from '@/lib/progress';
 import { localDate } from '@/lib/srs';
-import type { Deck, ReadingResult } from '@/lib/types';
+import type { Deck, ReadingResult, UnitProgress, Word } from '@/lib/types';
 import {
   buildWorksheet,
   encodeConfig,
@@ -49,6 +51,70 @@ const DEFAULT_PLANNED_SECTIONS: Section[] = [
   { type: 'cloze', count: 4 },
 ];
 
+type DeckFilterKey =
+  | 'all'
+  | 'upload'
+  | 'hangul'
+  | '1'
+  | '2'
+  | '3'
+  | '4'
+  | '5'
+  | '6';
+
+const DECK_FILTER_OPTIONS: { key: DeckFilterKey; label: string }[] = [
+  { key: 'all', label: 'Tất cả' },
+  { key: 'upload', label: 'Của bạn' },
+  { key: 'hangul', label: 'Hangul' },
+  { key: '1', label: 'Cấp 1' },
+  { key: '2', label: 'Cấp 2' },
+  { key: '3', label: 'Cấp 3' },
+  { key: '4', label: 'Cấp 4' },
+  { key: '5', label: 'Cấp 5' },
+  { key: '6', label: 'Cấp 6' },
+];
+
+function getDeckBadge(deck: Deck): string {
+  if (deck.source === 'upload') return 'Của bạn';
+  const unit = getUnit(deck.id);
+  if (!unit) return 'Có sẵn';
+  if (unit.kind === 'hangul') return 'Hangul';
+  return `Cấp ${unit.level}`;
+}
+
+function mergeUniqueWords(decks: Deck[]): Word[] {
+  const seenIds = new Set<string>();
+  const seenKorean = new Set<string>();
+  const merged: Word[] = [];
+  for (const deck of decks) {
+    for (const w of deck.words) {
+      const koKey = w.korean.trim();
+      if (seenIds.has(w.id) || (koKey && seenKorean.has(koKey))) continue;
+      seenIds.add(w.id);
+      if (koKey) seenKorean.add(koKey);
+      merged.push(w);
+    }
+  }
+  return merged;
+}
+
+function inferDecksLevel(decks: Deck[]): 1 | 2 | 3 | 4 | 5 | 6 {
+  let maxLevel = 1;
+  for (const d of decks) {
+    const unit = getUnit(d.id);
+    if (unit && unit.level > maxLevel) {
+      maxLevel = unit.level;
+    } else {
+      const match = d.name.match(/TOPIK\s+([1-6])/i);
+      if (match) {
+        const lvl = Number(match[1]);
+        if (lvl > maxLevel) maxLevel = lvl;
+      }
+    }
+  }
+  return Math.min(6, Math.max(1, maxLevel)) as 1 | 2 | 3 | 4 | 5 | 6;
+}
+
 function randomSeed(): number {
   return Math.floor(100000 + Math.random() * 899999);
 }
@@ -61,12 +127,18 @@ function isReadingResult(val: unknown): val is ReadingResult {
 
 function WorksheetBuilderContent() {
   const searchParams = useSearchParams();
+  const { settings } = useSettings();
   const deckIdParam = searchParams.get('deckId');
 
   const [allDecks, setAllDecks] = useState<Deck[]>(BUILTIN_DECKS);
-  const [selectedDeckId, setSelectedDeckId] = useState<string>(
-    BUILTIN_DECKS[0]?.id ?? '',
+  const [progressMap, setProgressMap] = useState<Record<string, UnitProgress>>(
+    {},
   );
+  const [decksLoaded, setDecksLoaded] = useState(false);
+
+  const [selectedDeckIds, setSelectedDeckIds] = useState<string[]>([]);
+  const [deckSearch, setDeckSearch] = useState('');
+  const [deckFilter, setDeckFilter] = useState<DeckFilterKey>('all');
   const [customWordIds, setCustomWordIds] = useState<string[] | null>(null);
   const [showWordPicker, setShowWordPicker] = useState(false);
 
@@ -77,9 +149,7 @@ function WorksheetBuilderContent() {
   const [structureLocked, setStructureLocked] = useState<boolean>(false);
 
   // Step 2: Source & generation state
-  const [title, setTitle] = useState<string>(
-    `Phiếu bài tập Tiếng Hàn – ${BUILTIN_DECKS[0]?.name ?? 'Từ vựng'}`,
-  );
+  const [title, setTitle] = useState<string>('Phiếu bài tập Tiếng Hàn');
   const [titleCustomized, setTitleCustomized] = useState(false);
   const [sourceTab, setSourceTab] = useState<'ai' | 'deck'>(
     deckIdParam ? 'deck' : 'ai',
@@ -96,71 +166,105 @@ function WorksheetBuilderContent() {
 
   // Preview & print state
   const [examGenerated, setExamGenerated] = useState(false);
+  const [examDeck, setExamDeck] = useState<Deck | null>(null);
+  const [examReadingKey, setExamReadingKey] = useState<string | undefined>(
+    undefined,
+  );
   const [seed, setSeed] = useState<number>(() => 246810);
   const [previewTab, setPreviewTab] = useState<'all' | 'answer'>('all');
   const [cachedReading, setCachedReading] = useState<ReadingResult | null>(
     null,
   );
 
-  // Load uploaded decks & respect ?deckId=
+  // Load uploaded decks & progress
   useEffect(() => {
     let active = true;
     async function loadDecks() {
       try {
-        const uploaded = await db.decks.toArray();
+        const [uploaded, progressRows] = await Promise.all([
+          db.decks.toArray(),
+          db.progress.toArray(),
+        ]);
         if (!active) return;
-        const merged = [...BUILTIN_DECKS, ...uploaded];
-        setAllDecks(merged);
 
-        if (deckIdParam) {
-          const matched = merged.find((d) => d.id === deckIdParam);
-          if (matched) {
-            setSelectedDeckId(matched.id);
-            setTitle(`Phiếu bài tập Tiếng Hàn – ${matched.name}`);
-            setCustomWordIds(null);
-            setSourceTab('deck');
-          }
+        const merged = [
+          ...uploaded.filter((d) => d.source === 'upload'),
+          ...BUILTIN_DECKS,
+        ];
+        const nextProgress: Record<string, UnitProgress> = {};
+        for (const row of progressRows) {
+          nextProgress[row.unitId] = row;
         }
+        setAllDecks(merged);
+        setProgressMap(nextProgress);
+        setDecksLoaded(true);
       } catch {
-        // IndexedDB unavailable; keep built-in decks
+        if (active) setDecksLoaded(true);
       }
     }
     void loadDecks();
     return () => {
       active = false;
     };
-  }, [deckIdParam]);
+  }, []);
 
-  // Load any cached AI reading for the selected deck
-  const readingKey = `ws-reading:${selectedDeckId}`;
-  useEffect(() => {
-    let active = true;
-    async function loadCachedReading() {
-      try {
-        const row = await db.kv.get(readingKey);
-        if (!active) return;
-        setCachedReading(row && isReadingResult(row.value) ? row.value : null);
-      } catch {
-        if (active) setCachedReading(null);
-      }
-    }
-    void loadCachedReading();
-    return () => {
-      active = false;
-    };
-  }, [readingKey]);
-
-  const currentDeck = useMemo(
-    () => allDecks.find((d) => d.id === selectedDeckId) ?? allDecks[0],
-    [allDecks, selectedDeckId],
+  const unlockedDecks = useMemo(
+    () =>
+      allDecks.filter((d) =>
+        isDeckUnlocked(d, progressMap, settings.unlockAll),
+      ),
+    [allDecks, progressMap, settings.unlockAll],
   );
 
-  const selectedWords = useMemo(() => {
-    const deckWords = currentDeck?.words ?? [];
-    if (!customWordIds) return deckWords;
-    const allowed = new Set(customWordIds);
-    return deckWords.filter((w) => allowed.has(w.id));
-  }, [currentDeck, customWordIds]);
+  // Respect ?deckId= when unlocked once data is loaded
+  useEffect(() => {
+    if (!decksLoaded || !deckIdParam) return;
+    const matched = unlockedDecks.find((d) => d.id === deckIdParam);
+    if (matched) {
+      setSelectedDeckIds([matched.id]);
+      setCustomWordIds(null);
+      setSourceTab('deck');
+      if (!titleCustomized) {
+        setTitle(`Phiếu bài tập Tiếng Hàn – ${matched.name}`);
+      }
+    }
+  }, [decksLoaded, deckIdParam, unlockedDecks, titleCustomized]);
+
+  // Keep selectedDeckIds valid against unlockedDecks
+  const activeSelectedDecks = useMemo(() => {
+    const idSet = new Set(selectedDeckIds);
+    return unlockedDecks.filter((d) => idSet.has(d.id));
+  }, [unlockedDecks, selectedDeckIds]);
+
+  const singleSelectedDeck =
+    activeSelectedDecks.length === 1 ? activeSelectedDecks[0] : null;
+
+  const mergedSelectedWords = useMemo(() => {
+    if (singleSelectedDeck) {
+      if (!customWordIds) return singleSelectedDeck.words;
+      const allowed = new Set(customWordIds);
+      return singleSelectedDeck.words.filter((w) => allowed.has(w.id));
+    }
+    return mergeUniqueWords(activeSelectedDecks);
+  }, [singleSelectedDeck, customWordIds, activeSelectedDecks]);
+
+  const filteredUnlockedDecks = useMemo(() => {
+    const q = deckSearch.trim().toLowerCase();
+    return unlockedDecks.filter((deck) => {
+      if (deckFilter === 'upload' && deck.source !== 'upload') return false;
+      if (deckFilter === 'hangul') {
+        const unit = getUnit(deck.id);
+        if (unit?.kind !== 'hangul') return false;
+      } else if (deckFilter !== 'all' && deckFilter !== 'upload') {
+        const unit = getUnit(deck.id);
+        if (unit?.kind !== 'vocab' || String(unit.level) !== deckFilter) {
+          return false;
+        }
+      }
+      if (q && !deck.name.toLowerCase().includes(q)) return false;
+      return true;
+    });
+  }, [unlockedDecks, deckFilter, deckSearch]);
 
   const hasReadingChecked = sections.some((s) => s.type === 'reading');
   const totalPlanned = useMemo(
@@ -170,19 +274,16 @@ function WorksheetBuilderContent() {
 
   const config: WorksheetConfig = useMemo(
     () => ({
-      deckId: currentDeck?.id ?? selectedDeckId,
-      wordIds: customWordIds ?? undefined,
+      deckId: examDeck?.id ?? '',
       title,
       sections,
       direction,
       seed,
       answerKey,
-      readingKey: hasReadingChecked && cachedReading ? readingKey : undefined,
+      readingKey: hasReadingChecked && cachedReading ? examReadingKey : undefined,
     }),
     [
-      currentDeck,
-      selectedDeckId,
-      customWordIds,
+      examDeck,
       title,
       sections,
       direction,
@@ -190,25 +291,18 @@ function WorksheetBuilderContent() {
       answerKey,
       hasReadingChecked,
       cachedReading,
-      readingKey,
+      examReadingKey,
     ],
   );
 
   const builtSections = useMemo(() => {
-    if (!examGenerated || selectedWords.length === 0) return [];
+    if (!examGenerated || !examDeck || examDeck.words.length === 0) return [];
     return buildWorksheet(
-      currentDeck?.words ?? [],
+      examDeck.words,
       config,
       hasReadingChecked ? (cachedReading ?? undefined) : undefined,
     );
-  }, [
-    examGenerated,
-    selectedWords.length,
-    currentDeck,
-    config,
-    hasReadingChecked,
-    cachedReading,
-  ]);
+  }, [examGenerated, examDeck, config, hasReadingChecked, cachedReading]);
 
   const printHref = useMemo(
     () => `/worksheet/print?c=${encodeConfig(config)}`,
@@ -226,24 +320,62 @@ function WorksheetBuilderContent() {
     if (generating) return;
     setStructureLocked(false);
     setExamGenerated(false);
+    setExamDeck(null);
     setGenError(null);
     setGenWarning(null);
   };
 
-  const handleDeckChange = (nextId: string) => {
-    setSelectedDeckId(nextId);
-    setCustomWordIds(null);
-    setExamGenerated(false);
-    setGenError(null);
-    setGenWarning(null);
-    const nextDeck = allDecks.find((d) => d.id === nextId);
-    if (nextDeck && !titleCustomized) {
-      setTitle(`Phiếu bài tập Tiếng Hàn – ${nextDeck.name}`);
+  const updateTitleForSelection = (nextDecks: Deck[]) => {
+    if (titleCustomized) return;
+    if (nextDecks.length === 1) {
+      setTitle(`Phiếu bài tập Tiếng Hàn – ${nextDecks[0].name}`);
+    } else if (nextDecks.length > 1) {
+      setTitle(`Phiếu bài tập tích hợp (${nextDecks.length} bộ từ)`);
+    } else {
+      setTitle('Phiếu bài tập Tiếng Hàn');
     }
   };
 
+  const handleToggleDeckId = (deckId: string) => {
+    setSelectedDeckIds((prev) => {
+      const next = prev.includes(deckId)
+        ? prev.filter((id) => id !== deckId)
+        : [...prev, deckId];
+      const nextSet = new Set(next);
+      updateTitleForSelection(unlockedDecks.filter((d) => nextSet.has(d.id)));
+      return next;
+    });
+    setCustomWordIds(null);
+    setShowWordPicker(false);
+    setExamGenerated(false);
+    setGenError(null);
+    setGenWarning(null);
+  };
+
+  const handleSelectAllUnlocked = () => {
+    const nextIds = unlockedDecks.map((d) => d.id);
+    setSelectedDeckIds(nextIds);
+    updateTitleForSelection(unlockedDecks);
+    setCustomWordIds(null);
+    setShowWordPicker(false);
+    setExamGenerated(false);
+    setGenError(null);
+    setGenWarning(null);
+  };
+
+  const handleClearSelection = () => {
+    setSelectedDeckIds([]);
+    updateTitleForSelection([]);
+    setCustomWordIds(null);
+    setShowWordPicker(false);
+    setExamGenerated(false);
+    setGenError(null);
+    setGenWarning(null);
+  };
+
   const toggleWordId = (wordId: string) => {
-    const allIds = (currentDeck?.words ?? []).map((w) => w.id);
+    if (!singleSelectedDeck) return;
+    const allIds = singleSelectedDeck.words.map((w) => w.id);
     const currentSet = new Set(customWordIds ?? allIds);
     if (currentSet.has(wordId)) {
       currentSet.delete(wordId);
@@ -362,12 +494,14 @@ function WorksheetBuilderContent() {
         }
       }
 
-      setAllDecks((prev) => [...prev, finalDeck]);
-      setSelectedDeckId(finalDeck.id);
+      setAllDecks((prev) => [finalDeck, ...prev]);
+      setSelectedDeckIds([finalDeck.id]);
       setCustomWordIds(null);
       if (!titleCustomized) {
         setTitle(`Phiếu bài tập Tiếng Hàn – ${finalDeck.name}`);
       }
+      setExamDeck(finalDeck);
+      setExamReadingKey(reading ? `ws-reading:${deckId}` : undefined);
       setCachedReading(reading);
       setSeed(randomSeed());
       setPreviewTab('all');
@@ -393,8 +527,8 @@ function WorksheetBuilderContent() {
     if (
       generating ||
       !structureLocked ||
-      !currentDeck ||
-      selectedWords.length === 0
+      activeSelectedDecks.length === 0 ||
+      mergedSelectedWords.length === 0
     ) {
       return;
     }
@@ -403,115 +537,74 @@ function WorksheetBuilderContent() {
     setGenWarning(null);
 
     try {
-      let workingDeck: Deck = currentDeck;
       const warnings: string[] = [];
-
-      const needsCloze = sections.some((s) => s.type === 'cloze');
+      const hasCloze = sections.some((s) => s.type === 'cloze');
       const pictureSection = sections.find((s) => s.type === 'picture-write');
 
-      if (workingDeck.source === 'upload') {
-        const missingNeededCloze =
-          needsCloze && workingDeck.words.some((w) => !w.cloze);
-        const missingNeededEnglish =
-          Boolean(pictureSection) && workingDeck.words.some((w) => !w.english);
-
-        if (missingNeededCloze || missingNeededEnglish) {
-          setStatusText('Đang bổ sung câu điền từ & gợi ý tranh...');
-          const enriched = await enrichDeck(workingDeck.id);
-          if (enriched) {
-            workingDeck = enriched;
-            setAllDecks((prev) =>
-              prev.map((d) => (d.id === enriched.id ? enriched : d)),
-            );
-          }
+      let preparedWords = mergedSelectedWords;
+      try {
+        const prep = await prepareWordsForExam(mergedSelectedWords, {
+          needCloze: hasCloze,
+          maxImages: pictureSection?.count,
+          onProgress: (text) => setStatusText(text),
+        });
+        preparedWords = prep.words;
+        if (prep.stoppedByQuota) {
+          warnings.push(
+            'Hết lượt tạo tranh hôm nay, một số câu tranh có thể bị thiếu.',
+          );
         }
-
-        if (pictureSection) {
-          const existingImageCount = workingDeck.words.filter((w) =>
-            Boolean(w.image),
-          ).length;
-          if (existingImageCount < pictureSection.count) {
-            const needed = pictureSection.count - existingImageCount;
-            setStatusText(`Đang vẽ tranh 0/${needed}...`);
-            try {
-              const imgRes = await generateDeckImages(
-                workingDeck.id,
-                (done, total) => {
-                  setStatusText(`Đang vẽ tranh ${done}/${total}...`);
-                },
-                pictureSection.count,
-              );
-              const refreshed = await db.decks.get(workingDeck.id);
-              if (refreshed) {
-                workingDeck = refreshed;
-                setAllDecks((prev) =>
-                  prev.map((d) => (d.id === refreshed.id ? refreshed : d)),
-                );
-              }
-              if (imgRes.stoppedByQuota) {
-                warnings.push(
-                  'Hết lượt tạo tranh hôm nay, một số câu tranh có thể bị thiếu.',
-                );
-              }
-            } catch (imgErr) {
-              if (
-                !(
-                  imgErr instanceof AiClientError &&
-                  imgErr.code === 'cancelled'
-                )
-              ) {
-                warnings.push('Không tạo được đầy đủ tranh minh hoạ.');
-              }
-            }
-          }
+      } catch (prepErr) {
+        if (
+          !(prepErr instanceof AiClientError && prepErr.code === 'cancelled')
+        ) {
+          warnings.push(
+            prepErr instanceof AiClientError
+              ? `Chưa bổ sung đủ dữ liệu (${prepErr.message}).`
+              : 'Chưa bổ sung đủ câu điền từ / tranh minh hoạ.',
+          );
         }
       }
 
+      const mergedId = crypto.randomUUID();
+      const mergedKey = `ws-merged:${mergedId}`;
+      await db.kv.put({ key: mergedKey, value: preparedWords });
+
+      let reading: ReadingResult | null = null;
+      let readingKeyForExam: string | undefined;
+
       if (hasReadingChecked) {
-        let reading = cachedReading;
-        if (!reading) {
+        const singleId =
+          activeSelectedDecks.length === 1 ? activeSelectedDecks[0].id : null;
+        const wsKey = singleId
+          ? `ws-reading:${singleId}`
+          : `ws-reading:${mergedId}`;
+
+        if (singleId) {
           const [wsRow, sharedRow] = await Promise.all([
-            db.kv.get(`ws-reading:${workingDeck.id}`),
-            db.kv.get(`reading:${workingDeck.id}`),
+            db.kv.get(wsKey),
+            db.kv.get(`reading:${singleId}`),
           ]);
           if (wsRow && isReadingResult(wsRow.value)) {
             reading = wsRow.value;
           } else if (sharedRow && isReadingResult(sharedRow.value)) {
             reading = sharedRow.value;
-            await db.kv.put({
-              key: `ws-reading:${workingDeck.id}`,
-              value: reading,
-            });
+            await db.kv.put({ key: wsKey, value: reading });
           }
         }
 
         if (!reading) {
           setStatusText('Đang soạn bài đọc hiểu...');
           try {
-            const unit = getUnit(workingDeck.id);
-            const rawLevel = unit?.level ?? 1;
-            const level = Math.min(6, Math.max(1, rawLevel)) as
-              | 1
-              | 2
-              | 3
-              | 4
-              | 5
-              | 6;
-            const allowedIds = customWordIds ? new Set(customWordIds) : null;
-            const activeWords = allowedIds
-              ? workingDeck.words.filter((w) => allowedIds.has(w.id))
-              : workingDeck.words;
+            const level = inferDecksLevel(activeSelectedDecks);
             reading = await aiReading(
-              activeWords.slice(0, 12).map((w) => w.korean),
+              preparedWords.slice(0, 16).map((w) => w.korean),
               level,
             );
-            await Promise.all([
-              db.kv.put({ key: `reading:${workingDeck.id}`, value: reading }),
-              db.kv.put({
-                key: `ws-reading:${workingDeck.id}`,
-                value: reading,
-              }),
-            ]);
+            await db.kv.put({ key: wsKey, value: reading });
+            if (singleId) {
+              await db.kv.put({ key: `reading:${singleId}`, value: reading });
+            }
           } catch (readErr) {
             if (
               !(
@@ -529,10 +622,38 @@ function WorksheetBuilderContent() {
         }
 
         if (reading) {
-          setCachedReading(reading);
+          readingKeyForExam = wsKey;
         }
       }
 
+      const deckDisplayName =
+        activeSelectedDecks.length === 1
+          ? activeSelectedDecks[0].name
+          : `Tích hợp ${activeSelectedDecks.length} bộ từ`;
+
+      const snapshotDeck: Deck = {
+        id: mergedKey,
+        name: deckDisplayName,
+        source: 'upload',
+        words: preparedWords,
+        createdAt: Date.now(),
+      };
+
+      // Refresh uploaded decks in state so newly enriched/imaged fields are reflected
+      try {
+        const uploaded = await db.decks.toArray();
+        setAllDecks([
+          ...uploaded.filter((d) => d.source === 'upload'),
+          ...BUILTIN_DECKS,
+        ]);
+      } catch {
+        // ignore refresh failure
+      }
+
+      setExamDeck(snapshotDeck);
+      setExamReadingKey(readingKeyForExam);
+      setCachedReading(reading);
+      setSeed(randomSeed());
       setPreviewTab('all');
       if (warnings.length > 0) {
         setGenWarning(warnings.join(' '));
@@ -552,8 +673,6 @@ function WorksheetBuilderContent() {
     }
   };
 
-  const builtinDecks = allDecks.filter((d) => d.source === 'builtin');
-  const uploadedDecks = allDecks.filter((d) => d.source === 'upload');
   const canPrint = examGenerated && builtSections.length > 0;
 
   return (
@@ -610,7 +729,7 @@ function WorksheetBuilderContent() {
             <ExercisePicker
               value={sections}
               onChange={setSections}
-              words={selectedWords}
+              words={mergedSelectedWords}
               allowedTypes={PRINTABLE_TYPES}
               allowReading
               allowAllPlanned={true}
@@ -763,7 +882,7 @@ function WorksheetBuilderContent() {
                         : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
                     }`}
                   >
-                    📂 Bộ từ có sẵn / đã tải lên
+                    📂 Chọn bộ từ đã mở khoá (Tạo đề tích hợp)
                   </button>
                 </div>
 
@@ -888,150 +1007,260 @@ function WorksheetBuilderContent() {
                   </div>
                 ) : (
                   <div className="space-y-3">
-                    <div>
-                      <label
-                        htmlFor="worksheet-deck"
-                        className="mb-1 block text-xs font-semibold text-slate-600 dark:text-slate-400"
-                      >
-                        Bộ từ vựng
-                      </label>
-                      <select
-                        id="worksheet-deck"
-                        disabled={generating}
-                        value={currentDeck?.id ?? ''}
-                        onChange={(e) => handleDeckChange(e.target.value)}
-                        className="w-full rounded-2xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-900 outline-none focus:border-indigo-500 disabled:opacity-60 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
-                      >
-                        <optgroup label="Lộ trình có sẵn">
-                          {builtinDecks.map((d) => (
-                            <option key={d.id} value={d.id}>
-                              {d.name} ({d.words.length} từ)
-                            </option>
-                          ))}
-                        </optgroup>
-                        {uploadedDecks.length > 0 && (
-                          <optgroup label="Bộ từ đã tải lên">
-                            {uploadedDecks.map((d) => (
-                              <option key={d.id} value={d.id}>
-                                {d.name} ({d.words.length} từ)
-                              </option>
-                            ))}
-                          </optgroup>
-                        )}
-                      </select>
-                    </div>
-
-                    <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-                      <span className="text-xs font-medium text-slate-600 dark:text-slate-400">
-                        Đang dùng{' '}
-                        <strong className="text-slate-900 dark:text-white">
-                          {selectedWords.length}
-                        </strong>
-                        /{currentDeck?.words.length ?? 0} từ
-                      </span>
-                      <button
-                        type="button"
-                        disabled={generating}
-                        onClick={() => setShowWordPicker((v) => !v)}
-                        className="text-xs font-bold text-indigo-600 hover:underline disabled:opacity-50 dark:text-indigo-400"
-                      >
-                        {showWordPicker
-                          ? 'Ẩn danh sách từ'
-                          : 'Chọn từng từ cụ thể'}
-                      </button>
-                    </div>
-
-                    {showWordPicker && currentDeck && (
-                      <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-3 dark:border-slate-800 dark:bg-slate-950/40">
-                        <div className="mb-2 flex items-center justify-between">
-                          <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
-                            Tích chọn từ muốn đưa vào phiếu
-                          </span>
-                          <div className="flex gap-2">
+                    {unlockedDecks.length === 0 ? (
+                      <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50/80 p-5 text-center dark:border-slate-700 dark:bg-slate-950/40">
+                        <p className="text-sm font-bold text-slate-800 dark:text-slate-100">
+                          Bạn chưa có bộ từ nào được mở khoá
+                        </p>
+                        <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                          Vượt qua bài kiểm tra ≥ 80% trên lộ trình học, tải lên bộ
+                          từ riêng hoặc dùng tab tự động sinh bộ từ mới.
+                        </p>
+                        <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+                          <Link
+                            href="/"
+                            className="rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-bold text-white transition hover:bg-indigo-700"
+                          >
+                            Học lộ trình
+                          </Link>
+                          <Link
+                            href="/decks/import"
+                            className="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                          >
+                            Tải lên bộ từ
+                          </Link>
+                          <button
+                            type="button"
+                            onClick={() => setSourceTab('ai')}
+                            className="rounded-xl bg-amber-50 px-3.5 py-2 text-xs font-bold text-amber-800 transition hover:bg-amber-100 dark:bg-amber-500/15 dark:text-amber-300"
+                          >
+                            ✨ Tự động sinh bộ từ mới
+                          </button>
+                        </div>
+                      </div>
+                    ) : (
+                      <>
+                        {/* Search + quick actions */}
+                        <div className="space-y-2">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <input
+                              type="search"
+                              value={deckSearch}
+                              disabled={generating}
+                              onChange={(e) => setDeckSearch(e.target.value)}
+                              placeholder="Tìm kiếm bộ từ đã mở khoá..."
+                              className="min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-900 outline-none focus:border-indigo-500 disabled:opacity-60 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                            />
                             <button
                               type="button"
                               disabled={generating}
-                              onClick={() => setCustomWordIds(null)}
-                              className="text-xs font-bold text-indigo-600 hover:underline dark:text-indigo-400"
+                              onClick={handleSelectAllUnlocked}
+                              className="rounded-xl border border-indigo-200 bg-indigo-50 px-2.5 py-2 text-xs font-bold text-indigo-700 transition hover:bg-indigo-100 disabled:opacity-50 dark:border-indigo-500/30 dark:bg-indigo-500/15 dark:text-indigo-300"
                             >
-                              Chọn tất cả
+                              Chọn tất cả đã mở khoá
                             </button>
                             <button
                               type="button"
-                              disabled={generating}
-                              onClick={() => setCustomWordIds([])}
-                              className="text-xs font-bold text-slate-500 hover:underline dark:text-slate-400"
+                              disabled={generating || selectedDeckIds.length === 0}
+                              onClick={handleClearSelection}
+                              className="rounded-xl border border-slate-200 bg-white px-2.5 py-2 text-xs font-bold text-slate-600 transition hover:bg-slate-50 disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
                             >
                               Bỏ chọn
                             </button>
                           </div>
-                        </div>
 
-                        <div className="grid max-h-48 gap-1.5 overflow-y-auto pr-1 sm:grid-cols-2">
-                          {currentDeck.words.map((w) => {
-                            const checked =
-                              customWordIds === null ||
-                              customWordIds.includes(w.id);
-                            return (
-                              <label
-                                key={w.id}
-                                className="flex cursor-pointer items-center gap-2 rounded-xl bg-white px-2.5 py-1.5 text-xs dark:bg-slate-900"
-                              >
-                                <input
-                                  type="checkbox"
-                                  checked={checked}
+                          {/* Level filter pills */}
+                          <div className="flex flex-wrap gap-1">
+                            {DECK_FILTER_OPTIONS.map((f) => {
+                              const active = deckFilter === f.key;
+                              return (
+                                <button
+                                  key={f.key}
+                                  type="button"
                                   disabled={generating}
-                                  onChange={() => toggleWordId(w.id)}
-                                  className="h-3.5 w-3.5 rounded border-slate-300 text-indigo-600"
-                                />
-                                <span className="font-kr font-bold text-slate-900 dark:text-white">
-                                  {w.korean}
-                                </span>
-                                <span className="truncate text-slate-500 dark:text-slate-400">
-                                  – {w.meaning}
-                                </span>
-                              </label>
-                            );
-                          })}
+                                  onClick={() => setDeckFilter(f.key)}
+                                  className={`rounded-lg border px-2 py-1 text-[11px] font-bold transition ${
+                                    active
+                                      ? 'border-indigo-600 bg-indigo-600 text-white dark:border-indigo-500 dark:bg-indigo-500'
+                                      : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300'
+                                  }`}
+                                >
+                                  {f.label}
+                                </button>
+                              );
+                            })}
+                          </div>
                         </div>
-                      </div>
-                    )}
 
-                    {genWarning && (
-                      <p className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-medium text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/15 dark:text-amber-200">
-                        {genWarning}
-                      </p>
-                    )}
+                        {/* Multi-deck checklist */}
+                        <div className="max-h-56 space-y-1.5 overflow-y-auto rounded-2xl border border-slate-200 bg-slate-50/70 p-2.5 dark:border-slate-800 dark:bg-slate-950/40">
+                          {filteredUnlockedDecks.length === 0 ? (
+                            <p className="py-4 text-center text-xs text-slate-500 dark:text-slate-400">
+                              Không tìm thấy bộ từ phù hợp.
+                            </p>
+                          ) : (
+                            filteredUnlockedDecks.map((deck) => {
+                              const checked = selectedDeckIds.includes(deck.id);
+                              return (
+                                <label
+                                  key={deck.id}
+                                  className={`flex cursor-pointer items-center justify-between gap-2 rounded-xl border px-3 py-2 text-xs transition ${
+                                    checked
+                                      ? 'border-indigo-300 bg-indigo-50/70 dark:border-indigo-500/40 dark:bg-indigo-500/15'
+                                      : 'border-transparent bg-white hover:border-slate-200 dark:bg-slate-900 dark:hover:border-slate-700'
+                                  }`}
+                                >
+                                  <span className="flex min-w-0 items-center gap-2">
+                                    <input
+                                      type="checkbox"
+                                      checked={checked}
+                                      disabled={generating}
+                                      onChange={() =>
+                                        handleToggleDeckId(deck.id)
+                                      }
+                                      className="h-4 w-4 shrink-0 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+                                    />
+                                    <span className="truncate font-bold text-slate-900 dark:text-white">
+                                      {deck.name}
+                                    </span>
+                                  </span>
+                                  <span className="flex shrink-0 items-center gap-1.5">
+                                    <span className="rounded-md bg-slate-100 px-1.5 py-0.5 text-[10px] font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                                      {getDeckBadge(deck)}
+                                    </span>
+                                    <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                                      {deck.words.length} từ
+                                    </span>
+                                  </span>
+                                </label>
+                              );
+                            })
+                          )}
+                        </div>
 
-                    {genError && (
-                      <p
-                        role="alert"
-                        className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-700 dark:border-rose-500/30 dark:bg-rose-500/15 dark:text-rose-300"
-                      >
-                        {genError}
-                      </p>
-                    )}
+                        {/* Live summary + optional word picker when 1 deck selected */}
+                        <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+                          <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                            Đã chọn{' '}
+                            <strong className="text-indigo-700 dark:text-indigo-300">
+                              {activeSelectedDecks.length} bộ từ
+                            </strong>{' '}
+                            ·{' '}
+                            <strong className="text-slate-900 dark:text-white">
+                              {mergedSelectedWords.length} từ vựng
+                            </strong>
+                          </span>
+                          {singleSelectedDeck && (
+                            <button
+                              type="button"
+                              disabled={generating}
+                              onClick={() => setShowWordPicker((v) => !v)}
+                              className="text-xs font-bold text-indigo-600 hover:underline disabled:opacity-50 dark:text-indigo-400"
+                            >
+                              {showWordPicker
+                                ? 'Ẩn danh sách từ'
+                                : 'Chọn từng từ cụ thể'}
+                            </button>
+                          )}
+                        </div>
 
-                    <button
-                      type="button"
-                      disabled={generating || selectedWords.length === 0}
-                      onClick={() => {
-                        void handleExistingDeckGenerate();
-                      }}
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-bold text-white shadow-xs transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-indigo-500 dark:hover:bg-indigo-400"
-                    >
-                      {generating ? (
-                        <>
-                          <span
-                            aria-hidden="true"
-                            className="inline-block h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent"
-                          />
-                          <span>{statusText || 'Đang tạo đề...'}</span>
-                        </>
-                      ) : (
-                        <span>✨ Tạo đề từ bộ từ này</span>
-                      )}
-                    </button>
+                        {showWordPicker && singleSelectedDeck && (
+                          <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-3 dark:border-slate-800 dark:bg-slate-950/40">
+                            <div className="mb-2 flex items-center justify-between">
+                              <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                                Tích chọn từ muốn đưa vào phiếu
+                              </span>
+                              <div className="flex gap-2">
+                                <button
+                                  type="button"
+                                  disabled={generating}
+                                  onClick={() => setCustomWordIds(null)}
+                                  className="text-xs font-bold text-indigo-600 hover:underline dark:text-indigo-400"
+                                >
+                                  Chọn tất cả
+                                </button>
+                                <button
+                                  type="button"
+                                  disabled={generating}
+                                  onClick={() => setCustomWordIds([])}
+                                  className="text-xs font-bold text-slate-500 hover:underline dark:text-slate-400"
+                                >
+                                  Bỏ chọn
+                                </button>
+                              </div>
+                            </div>
+
+                            <div className="grid max-h-48 gap-1.5 overflow-y-auto pr-1 sm:grid-cols-2">
+                              {singleSelectedDeck.words.map((w) => {
+                                const checked =
+                                  customWordIds === null ||
+                                  customWordIds.includes(w.id);
+                                return (
+                                  <label
+                                    key={w.id}
+                                    className="flex cursor-pointer items-center gap-2 rounded-xl bg-white px-2.5 py-1.5 text-xs dark:bg-slate-900"
+                                  >
+                                    <input
+                                      type="checkbox"
+                                      checked={checked}
+                                      disabled={generating}
+                                      onChange={() => toggleWordId(w.id)}
+                                      className="h-3.5 w-3.5 rounded border-slate-300 text-indigo-600"
+                                    />
+                                    <span className="font-kr font-bold text-slate-900 dark:text-white">
+                                      {w.korean}
+                                    </span>
+                                    <span className="truncate text-slate-500 dark:text-slate-400">
+                                      – {w.meaning}
+                                    </span>
+                                  </label>
+                                );
+                              })}
+                            </div>
+                          </div>
+                        )}
+
+                        {genWarning && (
+                          <p className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-medium text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/15 dark:text-amber-200">
+                            {genWarning}
+                          </p>
+                        )}
+
+                        {genError && (
+                          <p
+                            role="alert"
+                            className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-700 dark:border-rose-500/30 dark:bg-rose-500/15 dark:text-rose-300"
+                          >
+                            {genError}
+                          </p>
+                        )}
+
+                        <button
+                          type="button"
+                          disabled={
+                            generating ||
+                            activeSelectedDecks.length === 0 ||
+                            mergedSelectedWords.length === 0
+                          }
+                          onClick={() => {
+                            void handleExistingDeckGenerate();
+                          }}
+                          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-bold text-white shadow-xs transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-indigo-500 dark:hover:bg-indigo-400"
+                        >
+                          {generating ? (
+                            <>
+                              <span
+                                aria-hidden="true"
+                                className="inline-block h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent"
+                              />
+                              <span>{statusText || 'Đang tạo đề...'}</span>
+                            </>
+                          ) : (
+                            <span>✨ Tạo đề từ các bộ từ đã chọn</span>
+                          )}
+                        </button>
+                      </>
+                    )}
                   </div>
                 )}
               </div>
@@ -1110,7 +1339,7 @@ function WorksheetBuilderContent() {
                 <div className="origin-top scale-[0.72] sm:scale-[0.82] xl:scale-[0.74]">
                   <WorksheetSheet
                     title={title}
-                    deckName={currentDeck?.name}
+                    deckName={examDeck?.name}
                     sections={builtSections}
                     seed={seed}
                     answerKey={answerKey}

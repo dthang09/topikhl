@@ -1,6 +1,6 @@
 import { UNITS } from '@/data/roadmap';
 import { db } from './db';
-import type { Unit, UnitProgress } from './types';
+import type { Deck, Unit, UnitProgress } from './types';
 
 export const UNLOCK_THRESHOLD = 0.8;
 
@@ -29,6 +29,16 @@ export function isUnlocked(
   const prev = sorted[index - 1];
   const prevProgress = progress[prev.id];
   return (prevProgress?.bestScore ?? 0) >= UNLOCK_THRESHOLD;
+}
+
+export function isDeckUnlocked(
+  deck: Deck,
+  progress: Record<string, UnitProgress>,
+  unlockAll: boolean,
+): boolean {
+  if (deck.source === 'upload') return true;
+  if (unlockAll) return true;
+  return (progress[deck.id]?.bestScore ?? 0) >= UNLOCK_THRESHOLD;
 }
 
 export async function saveQuizScore(

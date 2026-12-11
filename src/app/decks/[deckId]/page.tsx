@@ -4,8 +4,9 @@ import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { VoiceGuideBanner } from '@/components/Flashcard';
+import { useSettings } from '@/components/SettingsProvider';
 import { WordImage } from '@/components/WordImage';
-import { getDeckAsync } from '@/data/roadmap';
+import { getDeckAsync, getUnit, UNITS } from '@/data/roadmap';
 import {
   AiClientError,
   aiEnrich,
@@ -14,8 +15,10 @@ import {
 } from '@/lib/aiClient';
 import { normalizeKo } from '@/lib/answer';
 import { db } from '@/lib/db';
+import { isDeckUnlocked, isUnlocked } from '@/lib/progress';
 import { hasKoreanVoice, speak } from '@/lib/tts';
-import type { Deck, Word } from '@/lib/types';
+import type { Deck, UnitProgress, Word } from '@/lib/types';
+import { hydrateWords } from '@/lib/wordMedia';
 
 type ToastState = {
   kind: 'success' | 'error' | 'info';
@@ -56,9 +59,13 @@ function mergeEnriched(word: Word, enriched: EnrichedWord): Word {
 export default function DeckDetailPage() {
   const params = useParams<{ deckId: string }>();
   const router = useRouter();
+  const { settings } = useSettings();
   const deckId = decodeURIComponent(params?.deckId ?? '');
 
   const [deck, setDeck] = useState<Deck | null>(null);
+  const [progressMap, setProgressMap] = useState<Record<string, UnitProgress>>(
+    {},
+  );
   const [loading, setLoading] = useState(true);
   const [hasVoice, setHasVoice] = useState(false);
   const [voiceChecked, setVoiceChecked] = useState(false);
@@ -97,9 +104,25 @@ export default function DeckDetailPage() {
     async function load() {
       setLoading(true);
       try {
-        const found = deckId ? await getDeckAsync(deckId) : undefined;
+        const [found, progressRows] = await Promise.all([
+          deckId ? getDeckAsync(deckId) : Promise.resolve(undefined),
+          db.progress.toArray(),
+        ]);
         if (!active) return;
-        setDeck(found ?? null);
+
+        const nextProgress: Record<string, UnitProgress> = {};
+        for (const row of progressRows) {
+          nextProgress[row.unitId] = row;
+        }
+        setProgressMap(nextProgress);
+
+        if (found) {
+          const hydratedWords = await hydrateWords(found.words);
+          if (!active) return;
+          setDeck({ ...found, words: hydratedWords });
+        } else {
+          setDeck(null);
+        }
       } catch {
         if (active) setDeck(null);
       } finally {
@@ -302,6 +325,51 @@ export default function DeckDetailPage() {
         >
           ← Quay về danh sách bộ từ
         </Link>
+      </div>
+    );
+  }
+
+  if (
+    deck.source === 'builtin' &&
+    !isDeckUnlocked(deck, progressMap, settings.unlockAll)
+  ) {
+    const unit = getUnit(deck.id);
+    const roadmapUnlocked = unit
+      ? isUnlocked(
+          unit,
+          progressMap,
+          settings.unlockAll,
+          UNITS,
+          settings.unlockedLevels,
+        )
+      : false;
+
+    return (
+      <div className="mx-auto max-w-xl rounded-3xl border border-amber-200/80 bg-white p-8 text-center shadow-sm dark:border-amber-500/30 dark:bg-slate-900">
+        <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-50 text-2xl dark:bg-amber-500/15">
+          🔒
+        </div>
+        <h1 className="text-xl font-bold text-slate-900 dark:text-white">
+          Bộ từ &ldquo;{deck.name}&rdquo; chưa mở khoá
+        </h1>
+        <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
+          Hãy vượt qua bài kiểm tra đạt từ 80% trở lên trên lộ trình học để mở
+          khoá bộ từ này.
+        </p>
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+          <Link
+            href={roadmapUnlocked ? `/learn/${encodeURIComponent(deck.id)}` : '/'}
+            className="inline-flex items-center justify-center rounded-2xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-400"
+          >
+            {roadmapUnlocked ? 'Học bài này để mở khoá →' : 'Về lộ trình học →'}
+          </Link>
+          <Link
+            href="/decks"
+            className="inline-flex items-center justify-center rounded-2xl border border-slate-200 bg-slate-50 px-5 py-2.5 text-sm font-bold text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+          >
+            ← Danh sách bộ từ
+          </Link>
+        </div>
       </div>
     );
   }

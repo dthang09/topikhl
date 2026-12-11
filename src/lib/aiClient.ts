@@ -1,5 +1,6 @@
 import { db } from './db';
 import type { Deck, ReadingResult, Word } from './types';
+import { hydrateWords, saveWordMedia } from './wordMedia';
 
 export type AiClientErrorCode = 'password' | 'quota' | 'cancelled' | 'upstream';
 
@@ -313,4 +314,188 @@ export async function generateDeckImages(
   }
 
   return { generated, stoppedByQuota };
+}
+
+export async function prepareWordsForExam(
+  words: Word[],
+  opts: {
+    needCloze: boolean;
+    maxImages?: number;
+    onProgress?: (text: string) => void;
+  },
+): Promise<{ words: Word[]; stoppedByQuota: boolean }> {
+  let working = await hydrateWords(words);
+  if (working.length === 0) {
+    return { words: working, stoppedByQuota: false };
+  }
+
+  const uploadedDecks = await db.decks.toArray();
+  const wordToDeckId = new Map<string, string>();
+  for (const deck of uploadedDecks) {
+    if (deck.source !== 'upload') continue;
+    for (const w of deck.words) {
+      wordToDeckId.set(w.id, deck.id);
+    }
+  }
+
+  const persistPatches = async (patches: Map<string, Partial<Word>>) => {
+    if (patches.size === 0) return;
+
+    const builtinUpdates: Record<string, Partial<Word>> = {};
+    const deckUpdates = new Map<string, Map<string, Partial<Word>>>();
+
+    for (const [wordId, patch] of patches.entries()) {
+      const deckId = wordToDeckId.get(wordId);
+      if (deckId) {
+        let bucket = deckUpdates.get(deckId);
+        if (!bucket) {
+          bucket = new Map();
+          deckUpdates.set(deckId, bucket);
+        }
+        bucket.set(wordId, patch);
+      } else {
+        builtinUpdates[wordId] = patch;
+      }
+    }
+
+    if (Object.keys(builtinUpdates).length > 0) {
+      await saveWordMedia(builtinUpdates);
+    }
+
+    for (const [deckId, wordPatches] of deckUpdates.entries()) {
+      const latest = await db.decks.get(deckId);
+      if (!latest) continue;
+      let changed = false;
+      const updatedWords = latest.words.map((w) => {
+        const patch = wordPatches.get(w.id);
+        if (!patch) return w;
+        changed = true;
+        return {
+          ...w,
+          romanization: w.romanization?.trim()
+            ? w.romanization
+            : patch.romanization || w.romanization,
+          english: w.english?.trim()
+            ? w.english
+            : patch.english || w.english,
+          example: w.example?.trim()
+            ? w.example
+            : patch.example || w.example,
+          exampleVi: w.exampleVi?.trim()
+            ? w.exampleVi
+            : patch.exampleVi || w.exampleVi,
+          cloze: w.cloze?.trim() ? w.cloze : patch.cloze || w.cloze,
+          image: patch.image || w.image,
+        };
+      });
+      if (changed) {
+        await db.decks.put({ ...latest, words: updatedWords });
+      }
+    }
+  };
+
+  const wantImages = typeof opts.maxImages === 'number' && opts.maxImages > 0;
+  const needEnrich =
+    opts.needCloze ||
+    (wantImages && working.some((w) => !w.english?.trim() && !w.image?.trim()));
+
+  if (needEnrich) {
+    const missing = working.filter(
+      (w) =>
+        (opts.needCloze && !w.cloze?.trim()) ||
+        (wantImages && !w.english?.trim() && !w.image?.trim()) ||
+        (!w.cloze?.trim() || !w.english?.trim()),
+    );
+    if (missing.length > 0) {
+      opts.onProgress?.('Đang bổ sung câu điền từ & gợi ý tranh...');
+      const enrichedPatches = new Map<string, Partial<Word>>();
+
+      for (let i = 0; i < missing.length; i += 30) {
+        const batch = missing.slice(i, i + 30);
+        const result = await aiEnrich(
+          batch.map((w) => ({ korean: w.korean, meaning: w.meaning })),
+        );
+        for (let j = 0; j < batch.length; j += 1) {
+          const e = result[j];
+          if (e) {
+            enrichedPatches.set(batch[j].id, {
+              romanization: e.romanization,
+              english: e.english,
+              example: e.example,
+              exampleVi: e.exampleVi,
+              cloze: e.cloze,
+            });
+          }
+        }
+      }
+
+      if (enrichedPatches.size > 0) {
+        working = working.map((w) => {
+          const patch = enrichedPatches.get(w.id);
+          if (!patch) return w;
+          return {
+            ...w,
+            romanization: w.romanization?.trim()
+              ? w.romanization
+              : patch.romanization || w.romanization,
+            english: w.english?.trim()
+              ? w.english
+              : patch.english || w.english,
+            example: w.example?.trim()
+              ? w.example
+              : patch.example || w.example,
+            exampleVi: w.exampleVi?.trim()
+              ? w.exampleVi
+              : patch.exampleVi || w.exampleVi,
+            cloze: w.cloze?.trim() ? w.cloze : patch.cloze || w.cloze,
+          };
+        });
+        await persistPatches(enrichedPatches);
+      }
+    }
+  }
+
+  let stoppedByQuota = false;
+
+  if (wantImages && opts.maxImages) {
+    const existingCount = working.filter((w) => Boolean(w.image?.trim())).length;
+    const needed = Math.max(0, opts.maxImages - existingCount);
+
+    if (needed > 0) {
+      const targets = working
+        .filter((w) => Boolean(w.english?.trim()) && !w.image?.trim())
+        .slice(0, needed);
+      const total = targets.length;
+
+      if (total > 0) {
+        let done = 0;
+        opts.onProgress?.(`Đang vẽ tranh 0/${total}...`);
+
+        for (const target of targets) {
+          try {
+            const url = await aiImage(target.english!.trim());
+            working = working.map((w) =>
+              w.id === target.id ? { ...w, image: url } : w,
+            );
+            await persistPatches(new Map([[target.id, { image: url }]]));
+            done += 1;
+            opts.onProgress?.(`Đang vẽ tranh ${done}/${total}...`);
+          } catch (err) {
+            if (err instanceof AiClientError) {
+              if (err.code === 'quota') {
+                stoppedByQuota = true;
+                break;
+              }
+              if (err.code === 'cancelled') {
+                break;
+              }
+            }
+            throw err;
+          }
+        }
+      }
+    }
+  }
+
+  return { words: working, stoppedByQuota };
 }

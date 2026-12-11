@@ -220,7 +220,7 @@ export function KoreanKeyboard({
         disabled={disabled}
         onClick={() => handleKey(keyDef)}
         title={`Phím ${keyDef.latin} → ${label}`}
-        className={`relative flex h-11 min-w-0 flex-1 items-center justify-center rounded-xl border shadow-xs transition active:scale-95 disabled:opacity-40 sm:h-12 ${colorClass}`}
+        className={`relative flex h-11 min-w-0 flex-1 items-center justify-center rounded-lg border shadow-xs transition active:scale-95 disabled:opacity-40 sm:h-12 sm:rounded-xl ${colorClass}`}
       >
         <span
           aria-hidden="true"
@@ -236,7 +236,7 @@ export function KoreanKeyboard({
   };
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-slate-50/90 p-3 dark:border-slate-700 dark:bg-slate-800/60">
+    <div className="rounded-2xl border border-slate-200 bg-slate-50/90 p-2 dark:border-slate-700 dark:bg-slate-800/60 sm:p-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">
           ⌨️ Bàn phím tiếng Hàn
@@ -268,20 +268,20 @@ export function KoreanKeyboard({
 
       {open && (
         <div className="mt-3 space-y-1.5 select-none">
-          <div className="flex gap-1 sm:gap-1.5">{ROW_1.map(renderKey)}</div>
+          <div className="flex gap-0.5 sm:gap-1.5">{ROW_1.map(renderKey)}</div>
 
-          <div className="flex gap-1 px-2 sm:gap-1.5 sm:px-3">
+          <div className="flex gap-0.5 px-1 sm:gap-1.5 sm:px-3">
             {ROW_2.map(renderKey)}
           </div>
 
-          <div className="flex gap-1 sm:gap-1.5">
+          <div className="flex gap-0.5 sm:gap-1.5">
             <button
               type="button"
               disabled={disabled}
               onClick={() => setShifted((prev) => !prev)}
               aria-label="Chuyển phụ âm đôi (Shift)"
               aria-pressed={effectiveShift}
-              className={`relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border text-base font-bold shadow-xs transition active:scale-95 disabled:opacity-40 sm:h-12 sm:w-12 ${
+              className={`relative flex h-11 w-9 shrink-0 items-center justify-center rounded-lg border text-base font-bold shadow-xs transition active:scale-95 disabled:opacity-40 sm:h-12 sm:w-12 sm:rounded-xl ${
                 effectiveShift
                   ? 'border-indigo-500 bg-indigo-600 text-white dark:border-indigo-400 dark:bg-indigo-500'
                   : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-100 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800'
@@ -305,7 +305,7 @@ export function KoreanKeyboard({
               disabled={disabled || !value}
               onClick={handleBackspace}
               aria-label="Xoá một nét (Backspace)"
-              className={`relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border text-base font-bold shadow-xs transition active:scale-95 disabled:opacity-40 sm:h-12 sm:w-12 ${
+              className={`relative flex h-11 w-9 shrink-0 items-center justify-center rounded-lg border text-base font-bold shadow-xs transition active:scale-95 disabled:opacity-40 sm:h-12 sm:w-12 sm:rounded-xl ${
                 activeCode === 'Backspace'
                   ? 'scale-95 border-slate-500 bg-slate-200 text-slate-900 dark:bg-slate-700 dark:text-white'
                   : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-100 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800'

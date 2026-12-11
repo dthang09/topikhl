@@ -159,9 +159,9 @@ export function AppShell({ children }: { children: ReactNode }) {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--background)] text-[var(--foreground)] transition-colors">
+    <div className="min-h-screen w-full overflow-x-clip bg-[var(--background)] text-[var(--foreground)] transition-colors">
       {/* Mobile top bar */}
-      <header className="sticky top-0 z-30 flex items-center justify-between border-b border-slate-200/80 bg-white/90 px-4 py-3 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/90 md:hidden print:hidden">
+      <header className="sticky top-0 z-30 flex w-full items-center justify-between border-b border-slate-200/80 bg-white/90 px-4 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))] backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/90 md:hidden print:hidden">
         <Link href="/" className="flex items-center gap-2.5">
           <BrandLogo size={36} className="rounded-xl" />
           <div className="leading-tight">
@@ -187,7 +187,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         </button>
       </header>
 
-      <div className="mx-auto flex min-h-screen max-w-6xl">
+      <div className="mx-auto flex min-h-screen w-full max-w-6xl">
         {/* Desktop sidebar */}
         <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col justify-between border-r border-slate-200/80 bg-white/85 px-4 py-6 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/85 md:flex print:hidden">
           <div>
@@ -251,7 +251,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         </aside>
 
         {/* Main content */}
-        <main className="min-w-0 flex-1 px-4 pt-5 pb-24 sm:px-6 md:px-8 md:py-8">
+        <main className="min-w-0 w-full flex-1 px-3.5 pt-4 pb-24 sm:px-6 md:px-8 md:py-8">
           {children}
         </main>
       </div>
@@ -259,7 +259,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       {/* Mobile bottom navigation */}
       <nav
         aria-label="Điều hướng di động"
-        className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200/90 bg-white/95 px-1.5 pt-1.5 pb-2 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/95 md:hidden print:hidden"
+        className="fixed inset-x-0 bottom-0 z-30 w-full border-t border-slate-200/90 bg-white/95 px-1.5 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/95 md:hidden print:hidden"
       >
         <ul className="grid grid-cols-6 gap-0.5">
           {NAV_ITEMS.map((item) => {

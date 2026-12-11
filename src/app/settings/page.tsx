@@ -244,7 +244,7 @@ export default function SettingsPage() {
       </header>
 
       {/* 1. Thống kê học tập */}
-      <section className="space-y-5 rounded-3xl border border-slate-200/80 bg-white p-5 shadow-sm sm:p-6 dark:border-slate-800 dark:bg-slate-900">
+      <section className="min-w-0 space-y-5 overflow-hidden rounded-3xl border border-slate-200/80 bg-white p-5 shadow-sm sm:p-6 dark:border-slate-800 dark:bg-slate-900">
         <div>
           <h2 className="text-lg font-bold text-slate-900 dark:text-white">
             Thống kê học tập

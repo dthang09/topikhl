@@ -99,9 +99,9 @@ const ZIGZAG_CLASSES = [
 
 const MOBILE_ZIGZAG_CLASSES = [
   'translate-x-0',
-  'translate-x-3',
+  'translate-x-1.5',
   'translate-x-0',
-  '-translate-x-3',
+  '-translate-x-1.5',
 ];
 
 type RoadmapMapProps = {
@@ -156,14 +156,14 @@ export function RoadmapMap({
       <div
         role="tablist"
         aria-label="Lọc theo cấp độ"
-        className="flex flex-wrap gap-2"
+        className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0"
       >
         <button
           type="button"
           role="tab"
           aria-selected={selectedLevel === 'all'}
           onClick={() => setSelectedLevel('all')}
-          className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-bold transition sm:text-sm ${
+          className={`shrink-0 cursor-pointer whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-bold transition sm:text-sm ${
             selectedLevel === 'all'
               ? 'bg-slate-900 text-white shadow-xs dark:bg-white dark:text-slate-900'
               : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800'
@@ -180,7 +180,7 @@ export function RoadmapMap({
               role="tab"
               aria-selected={active}
               onClick={() => setSelectedLevel(meta.level)}
-              className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-bold transition sm:text-sm ${
+              className={`shrink-0 cursor-pointer whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-bold transition sm:text-sm ${
                 active
                   ? `${meta.accentBg} text-white shadow-xs`
                   : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800'
@@ -218,7 +218,7 @@ export function RoadmapMap({
           return (
             <div
               key={meta.level}
-              className="overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900"
+              className="min-w-0 overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900"
             >
               {/* Level header banner */}
               <div
@@ -312,10 +312,10 @@ export function RoadmapMap({
                     const offsetClass = `${MOBILE_ZIGZAG_CLASSES[idx % MOBILE_ZIGZAG_CLASSES.length]} ${ZIGZAG_CLASSES[idx % ZIGZAG_CLASSES.length]}`;
 
                     const cardBody = (
-                      <div className="flex items-center gap-3.5">
+                      <div className="flex items-center gap-2.5 sm:gap-3.5">
                         {/* Status node circle */}
                         <div
-                          className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-lg font-bold shadow-xs ${
+                          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl text-base font-bold shadow-xs sm:h-12 sm:w-12 sm:text-lg ${
                             completed
                               ? 'bg-emerald-500 text-white shadow-emerald-500/25'
                               : unlocked
@@ -381,7 +381,7 @@ export function RoadmapMap({
                         {/* Action indicator */}
                         {unlocked && (
                           <span
-                            className={`shrink-0 rounded-xl px-3 py-1.5 text-xs font-bold ${
+                            className={`shrink-0 rounded-xl px-2.5 py-1.5 text-xs font-bold sm:px-3 ${
                               completed
                                 ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300'
                                 : 'bg-indigo-50 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300'
@@ -396,12 +396,12 @@ export function RoadmapMap({
                     return (
                       <li
                         key={unit.id}
-                        className={`w-full max-w-md transition-transform ${offsetClass}`}
+                        className={`w-full min-w-0 max-w-md transition-transform ${offsetClass}`}
                       >
                         {unlocked ? (
                           <Link
                             href={`/learn/${unit.id}`}
-                            className={`block rounded-2xl border p-4 transition hover:-translate-y-0.5 hover:shadow-md ${
+                            className={`block rounded-2xl border p-3.5 transition hover:-translate-y-0.5 hover:shadow-md sm:p-4 ${
                               completed
                                 ? 'border-emerald-200/90 bg-emerald-50/40 hover:border-emerald-300 dark:border-emerald-500/30 dark:bg-emerald-500/5'
                                 : 'border-slate-200 bg-white shadow-xs hover:border-indigo-300 dark:border-slate-700/80 dark:bg-slate-800/80 dark:hover:border-indigo-500/60'
@@ -413,7 +413,7 @@ export function RoadmapMap({
                           <div
                             aria-disabled="true"
                             title="Hoàn thành bài trước ≥ 80% để mở"
-                            className="cursor-not-allowed rounded-2xl border border-dashed border-slate-200 bg-slate-50/90 p-4 opacity-75 dark:border-slate-800 dark:bg-slate-900/60"
+                            className="cursor-not-allowed rounded-2xl border border-dashed border-slate-200 bg-slate-50/90 p-3.5 opacity-75 dark:border-slate-800 dark:bg-slate-900/60 sm:p-4"
                           >
                             {cardBody}
                           </div>

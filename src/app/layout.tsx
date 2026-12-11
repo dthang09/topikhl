@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Be_Vietnam_Pro, Noto_Sans_KR } from 'next/font/google';
 import { AppShell } from '@/components/AppShell';
 import { SettingsProvider } from '@/components/SettingsProvider';
@@ -17,6 +17,12 @@ const notoSansKR = Noto_Sans_KR({
   weight: ['400', '500', '700'],
   display: 'swap',
 });
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+};
 
 export const metadata: Metadata = {
   title: 'HLFlashTopik — Học Tiếng Hàn thông minh',

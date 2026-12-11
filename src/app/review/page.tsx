@@ -198,14 +198,14 @@ export default function ReviewPage() {
       <div
         role="tablist"
         aria-label="Lọc thẻ ôn tập"
-        className="inline-flex rounded-2xl border border-slate-200/90 bg-white p-1 shadow-xs dark:border-slate-800 dark:bg-slate-900"
+        className="flex w-full rounded-2xl border border-slate-200/90 bg-white p-1 shadow-xs dark:border-slate-800 dark:bg-slate-900 sm:inline-flex sm:w-auto"
       >
         <button
           type="button"
           role="tab"
           aria-selected={filter === 'all'}
           onClick={() => handleFilterChange('all')}
-          className={`rounded-xl px-4 py-2 text-xs font-bold transition sm:text-sm ${
+          className={`flex-1 rounded-xl px-2.5 py-2 text-xs font-bold transition sm:flex-initial sm:px-4 sm:text-sm ${
             filter === 'all'
               ? 'bg-indigo-600 text-white shadow-sm dark:bg-indigo-500'
               : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'
@@ -218,7 +218,7 @@ export default function ReviewPage() {
           role="tab"
           aria-selected={filter === 'starred'}
           onClick={() => handleFilterChange('starred')}
-          className={`rounded-xl px-4 py-2 text-xs font-bold transition sm:text-sm ${
+          className={`flex-1 rounded-xl px-2.5 py-2 text-xs font-bold transition sm:flex-initial sm:px-4 sm:text-sm ${
             filter === 'starred'
               ? 'bg-amber-500 text-white shadow-sm dark:bg-amber-500'
               : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'
@@ -247,7 +247,7 @@ export default function ReviewPage() {
           hasVoice={hasVoice}
         />
       ) : filter === 'starred' && dueItems.length > 0 ? (
-        <div className="mx-auto max-w-xl rounded-3xl border border-slate-200 bg-white p-8 text-center shadow-sm dark:border-slate-800 dark:bg-slate-900">
+        <div className="mx-auto max-w-xl rounded-3xl border border-slate-200 bg-white p-5 text-center shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-8">
           <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-amber-50 text-3xl dark:bg-amber-500/15">
             ⭐
           </div>
@@ -267,7 +267,7 @@ export default function ReviewPage() {
           </button>
         </div>
       ) : (
-        <div className="mx-auto max-w-xl rounded-3xl border border-emerald-200/90 bg-white p-8 text-center shadow-md dark:border-emerald-500/30 dark:bg-slate-900">
+        <div className="mx-auto max-w-xl rounded-3xl border border-emerald-200/90 bg-white p-5 text-center shadow-md dark:border-emerald-500/30 dark:bg-slate-900 sm:p-8">
           <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-50 text-3xl dark:bg-emerald-500/15">
             🎉
           </div>

@@ -594,7 +594,7 @@ function PracticeContent() {
           </span>
         </div>
 
-        <div className="flex flex-wrap gap-2">
+        <div className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
           {SOURCE_TABS.map((tab) => {
             const active = sourceKind === tab.kind;
             return (
@@ -605,7 +605,7 @@ function PracticeContent() {
                   setSourceKind(tab.kind);
                   setEnrichError(null);
                 }}
-                className={`rounded-2xl border px-3.5 py-2 text-xs font-bold transition sm:text-sm ${
+                className={`shrink-0 whitespace-nowrap rounded-2xl border px-3.5 py-2 text-xs font-bold transition sm:text-sm ${
                   active
                     ? 'border-indigo-600 bg-indigo-600 text-white shadow-xs dark:border-indigo-500 dark:bg-indigo-500'
                     : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700'
@@ -672,7 +672,7 @@ function PracticeContent() {
                     value={deckSearch}
                     onChange={(e) => setDeckSearch(e.target.value)}
                     placeholder="Tìm bộ từ đã mở khoá..."
-                    className="min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-900 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                    className="w-full min-w-0 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-900 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white sm:w-auto sm:flex-1"
                   />
                   <button
                     type="button"
@@ -823,7 +823,7 @@ function PracticeContent() {
                         </button>
                       </div>
                     </div>
-                    <div className="grid max-h-48 grid-cols-2 gap-1.5 overflow-y-auto sm:grid-cols-3">
+                    <div className="grid max-h-48 grid-cols-1 gap-1.5 overflow-y-auto sm:grid-cols-2 md:grid-cols-3">
                       {activeDeck.words.map((w) => {
                         const checked =
                           customWordIds === null ||
@@ -831,7 +831,7 @@ function PracticeContent() {
                         return (
                           <label
                             key={w.id}
-                            className="flex cursor-pointer items-center gap-2 rounded-xl bg-white px-2.5 py-1.5 text-xs dark:bg-slate-900"
+                            className="flex min-w-0 cursor-pointer items-center gap-2 rounded-xl bg-white px-2.5 py-1.5 text-xs dark:bg-slate-900"
                           >
                             <input
                               type="checkbox"

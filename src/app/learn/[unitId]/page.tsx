@@ -460,7 +460,7 @@ function LearnContent() {
           >
             ← Về lộ trình học
           </Link>
-          <h1 className="mt-1 text-2xl font-bold text-slate-900 dark:text-white">
+          <h1 className="mt-1 break-words text-2xl font-bold text-slate-900 dark:text-white">
             {unit ? unit.title : deck.name}
           </h1>
           <p className="text-sm text-slate-500 dark:text-slate-400">
@@ -478,7 +478,7 @@ function LearnContent() {
       {/* 3-stage stepper */}
       <nav
         aria-label="Các bước học bài"
-        className="grid grid-cols-3 gap-2 rounded-2xl border border-slate-200/90 bg-white p-1.5 shadow-xs dark:border-slate-800 dark:bg-slate-900"
+        className="grid grid-cols-3 gap-1 rounded-2xl border border-slate-200/90 bg-white p-1.5 shadow-xs dark:border-slate-800 dark:bg-slate-900 sm:gap-2"
       >
         {STAGES.map((item) => {
           const active = stage === item.id;
@@ -487,7 +487,7 @@ function LearnContent() {
               key={item.id}
               type="button"
               onClick={() => handleStageSelect(item.id)}
-              className={`flex items-center justify-center gap-1.5 rounded-xl px-2 py-2.5 text-xs font-bold transition sm:text-sm ${
+              className={`flex min-w-0 items-center justify-center gap-1 rounded-xl px-1.5 py-2.5 text-xs font-bold transition sm:gap-1.5 sm:px-2 sm:text-sm ${
                 active
                   ? 'bg-indigo-600 text-white shadow-sm dark:bg-indigo-500'
                   : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'
@@ -532,7 +532,7 @@ function LearnContent() {
           </div>
 
           {finished || !currentWord ? (
-            <div className="mx-auto max-w-xl rounded-3xl border border-emerald-200/90 bg-white p-8 text-center shadow-md dark:border-emerald-500/30 dark:bg-slate-900">
+            <div className="mx-auto max-w-xl rounded-3xl border border-emerald-200/90 bg-white p-5 text-center shadow-md dark:border-emerald-500/30 dark:bg-slate-900 sm:p-8">
               <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-50 text-3xl dark:bg-emerald-500/15">
                 🎉
               </div>
@@ -639,7 +639,7 @@ function LearnContent() {
                 <span className="font-semibold text-slate-600 dark:text-slate-300">
                   Luyện tập nhanh các từ trong bài này
                 </span>
-                <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-center gap-2 sm:gap-3">
                   <button
                     type="button"
                     onClick={startPracticeStage}

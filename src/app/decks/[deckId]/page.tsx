@@ -393,7 +393,7 @@ export default function DeckDetailPage() {
             ← Tất cả bộ từ
           </Link>
           <div className="mt-1 flex flex-wrap items-center gap-2.5">
-            <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
+            <h1 className="break-words text-2xl font-bold text-slate-900 dark:text-white">
               {deck.name}
             </h1>
             <span
@@ -458,7 +458,7 @@ export default function DeckDetailPage() {
                 type="button"
                 disabled={aiBusy}
                 onClick={() => setConfirmDelete(true)}
-                className="ml-auto inline-flex items-center justify-center rounded-2xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-sm font-bold text-rose-700 transition hover:bg-rose-100 disabled:opacity-50 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-300 dark:hover:bg-rose-500/20"
+                className="inline-flex items-center justify-center rounded-2xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-sm font-bold text-rose-700 transition hover:bg-rose-100 disabled:opacity-50 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-300 dark:hover:bg-rose-500/20 sm:ml-auto"
               >
                 Xoá bộ từ
               </button>

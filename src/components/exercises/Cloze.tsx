@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, type FormEvent } from 'react';
+import { KoreanKeyboard } from '@/components/KoreanKeyboard';
 import { isCorrectKo } from '@/lib/answer';
 import type { Exercise } from '@/lib/exercises';
 import { speak } from '@/lib/tts';
@@ -83,6 +84,14 @@ export function Cloze({
           placeholder="Gõ từ còn thiếu..."
           className="w-full rounded-2xl border-2 border-slate-200 bg-white px-4 py-3 text-center text-xl font-semibold text-slate-900 outline-none transition focus:border-indigo-500 disabled:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:focus:border-indigo-400 dark:disabled:bg-slate-800"
         />
+
+        {!locked && (
+          <KoreanKeyboard
+            value={value}
+            onChange={setValue}
+            disabled={locked}
+          />
+        )}
 
         {!locked && (
           <button

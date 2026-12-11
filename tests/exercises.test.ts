@@ -174,6 +174,31 @@ describe('generateExercises', () => {
     expect(list).toHaveLength(50);
   });
 
+  it('generates shuffled Korean options for listen-write when words.length >= 2', () => {
+    const list = generateExercises(
+      SAMPLE_WORDS,
+      [{ type: 'listen-write', count: 3 }],
+      { seed: 19 },
+    );
+    expect(list).toHaveLength(3);
+    for (const ex of list) {
+      expect(ex.type).toBe('listen-write');
+      if (ex.type === 'listen-write') {
+        expect(ex.options).toBeDefined();
+        expect(ex.options).toHaveLength(3);
+        expect(ex.options).toContain(ex.word.korean);
+        expect(new Set(ex.options).size).toBe(3);
+      }
+    }
+
+    const single = generateExercises(
+      [SAMPLE_WORDS[0]],
+      [{ type: 'listen-write', count: 1 }],
+      { seed: 19 },
+    );
+    expect(single[0].type === 'listen-write' && single[0].options).toBeUndefined();
+  });
+
   it('produces solvable Hangul-only tiles for multi-word Korean phrases', () => {
     const phrase: Word[] = [
       { id: 'p-1', korean: '안녕히 가세요', meaning: 'tạm biệt' },

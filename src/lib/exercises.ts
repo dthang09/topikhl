@@ -41,7 +41,7 @@ export type Exercise =
     }
   | { type: 'match'; pairs: Word[] }
   | { type: 'scramble'; word: Word; tiles: string[] }
-  | { type: 'listen-write'; word: Word }
+  | { type: 'listen-write'; word: Word; options?: string[] }
   | { type: 'picture-write'; word: Word }
   | { type: 'cloze'; word: Word; sentence: string }
   | {
@@ -250,7 +250,24 @@ export function generateExercises(
         if (words.length === 0) break;
         const picked = pickWords(words, count, rand);
         for (const word of picked) {
-          exercises.push({ type: 'listen-write', word });
+          if (words.length >= 2) {
+            const distractorCandidates = Array.from(
+              new Set(
+                words
+                  .filter((w) => w.id !== word.id)
+                  .map((w) => w.korean)
+                  .filter((text) => text !== word.korean),
+              ),
+            );
+            const distractors = shuffle(distractorCandidates, rand).slice(0, 3);
+            const options =
+              distractors.length > 0
+                ? shuffle([word.korean, ...distractors], rand)
+                : undefined;
+            exercises.push({ type: 'listen-write', word, options });
+          } else {
+            exercises.push({ type: 'listen-write', word });
+          }
         }
         break;
       }
